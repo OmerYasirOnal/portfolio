@@ -59,8 +59,8 @@ export const cv = {
     },
     {
       slug: 'a2reklam',
-      en: 'Built a multi-language corporate website with Astro and Cloudflare, established SEO and GTM/GA4 analytics infrastructure, and manage Google Ads campaigns (a2reklam.com).',
-      tr: 'Astro ve Cloudflare ile çok dilli kurumsal web sitesi geliştirdim; SEO ve GTM/GA4 ölçüm altyapısını kurdum. Google Ads kampanya yönetimini sürdürüyorum (a2reklam.com).',
+      en: 'Built a corporate website with Astro and Cloudflare, established SEO and GTM/GA4 analytics infrastructure, and manage Google Ads campaigns (a2reklam.com).',
+      tr: 'Astro ve Cloudflare ile kurumsal web sitesi geliştirdim; SEO ve GTM/GA4 ölçüm altyapısını kurdum. Google Ads kampanya yönetimini sürdürüyorum (a2reklam.com).',
     },
     {
       slug: 'parladeniz',

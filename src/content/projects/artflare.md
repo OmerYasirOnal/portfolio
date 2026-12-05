@@ -7,10 +7,8 @@ stack:
   - Flutter
   - Dart
   - OpenAI
-status_en: Open source
-status_tr: Açık kaynak
-links:
-  repo: https://github.com/OmerYasirOnal/ArtFlare_OpenAI_API_Integration
+status_en: Personal project
+status_tr: Kişisel proje
 highlights_en:
   - Flutter app that turns text prompts into images via OpenAI DALL·E 2.
 highlights_tr:
