@@ -48,8 +48,8 @@ highlights_tr:
   - Görüntüler gerçek projeden; bazı sahneler yapay zekâ ile hareketlendirildi ve bu açıklamada belirtildi. Seslendirme, hareketli yazı ve kurgu uçtan uca benden.
   - Aynı marka için önceki işler - sanal sunuculu tanıtım ve logo animasyonu - hepsi Reels, Hikâye ve WhatsApp durumu için dikey 9:16.
   - Marka zaten kurduğum ve yönettiğim site, dönüşüm ölçümü ve Google Ads ile çalışıyor; Reels'ler bu sistemin içinde duruyor.
-problem_en: A signage company with a working website and Google Ads account had almost no video on Instagram, and no film crew or budget for one. Its best proof - finished signs on real storefronts - was sitting in a phone gallery.
-problem_tr: Sitesi ve Google Ads hesabı çalışan tabela firmasının Instagram'da neredeyse hiç videosu yoktu; çekim ekibi ya da bütçesi de yoktu. En güçlü kanıtı, gerçek dükkânlara asılmış tabelalar, telefon galerisinde duruyordu.
+problem_en: A signage company with a working website and Google Ads account had almost no video on Instagram. Its best proof - finished signs on real storefronts - was sitting in a phone gallery.
+problem_tr: Sitesi ve Google Ads hesabı çalışan tabela firmasının Instagram'da neredeyse hiç videosu yoktu. En güçlü kanıtı, gerçek dükkânlara asılmış tabelalar, telefon galerisinde duruyordu.
 what_i_did_en: I plan, script, voice and edit the brand's Reels from real project material and AI-assisted scenes, and write the captions and calls to action, so content, website and measurement work as one system.
 what_i_did_tr: Markanın Reels'lerini gerçek proje malzemesi ve yapay zekâ destekli sahnelerle planlıyor, senaryo, seslendirme ve kurgusunu yapıyor, açıklama ve çağrı metinlerini yazıyorum; içerik, site ve ölçüm tek sistem gibi çalışıyor.
 featured: true

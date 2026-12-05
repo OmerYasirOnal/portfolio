@@ -92,7 +92,7 @@ export const landings: Landing[] = [
     ],
     proof: [
       { title: 'Öz & Saye Psikoloji', text: 'A Next.js + PostgreSQL site for a psychotherapy clinic, with an admin panel for articles, FAQs, scales and applications.', href: '/en/projects/ozsaye/' },
-      { title: 'A2 Reklam', text: 'A 3-language website, Google Ads management and AI-assisted Instagram Reels for a signage company.', href: '/en/projects/a2reklam-video/' },
+      { title: 'A2 Reklam', text: 'A corporate website, Google Ads management and AI-assisted Instagram Reels for a signage company.', href: '/en/projects/a2reklam-video/' },
       { title: 'A Reel for a clinical psychologist', text: 'An educational video on how children show anxiety: script, AI visuals, voice-over, captions and a medical disclaimer.', href: '/en/projects/ozsaye/' },
     ],
     faqs: [
@@ -173,7 +173,7 @@ export const landings: Landing[] = [
     ],
     proof: [
       { title: 'Parla Deniz Güzellik Merkezi', text: 'Türkçe / İngilizce kurumsal site, alan adı ve kurumsal e-posta kurulumu, yayına alma.', href: '/projects/parladeniz/' },
-      { title: 'A2 Reklam', text: 'Çok dilli site, Google Ads yönetimi ve Instagram Reels üretimi; aynı yöntem salonlara uygulanır.', href: '/projects/a2reklam-video/' },
+      { title: 'A2 Reklam', text: 'Kurumsal site, Google Ads yönetimi ve Instagram Reels üretimi; aynı yöntem salonlara uygulanır.', href: '/projects/a2reklam-video/' },
     ],
     faqs: [
       { q: 'Instagram hesabımızı siz mi yöneteceksiniz?', a: 'İsterseniz yalnız içerik üretiyorum ve paylaşımı siz yapıyorsunuz; isterseniz hesap yönetimini de üstleniyorum. Her içerik yayından önce onayınıza gelir.' },
@@ -210,7 +210,7 @@ export const landings: Landing[] = [
     ],
     proof: [
       { title: 'Bir tabela firması için, kahveci müşterisinin hikâyesini anlatan Reels', text: '1972’den bu yana süren bir kuru kahvecinin tabelasını anlatan Reels; A2 Reklam için üretildi ve yayında.', href: '/projects/a2reklam-video/' },
-      { title: 'A2 Reklam', text: '3 dilli site, 341 yerel SEO sayfası, Google Ads yönetimi ve düzenli Instagram Reels üretimi.', href: '/projects/a2reklam-video/' },
+      { title: 'A2 Reklam', text: '170+ sayfalık yerel SEO yapılı site, Google Ads yönetimi ve düzenli Instagram Reels üretimi.', href: '/projects/a2reklam-video/' },
     ],
     faqs: [
       { q: 'Mekâna gelip çekim yapıyor musunuz?', a: 'Videoları sizin telefonla çektiğiniz kısa görüntüler ve fotoğraflarla hazırlıyorum; nasıl çekmeniz gerektiğini kısa bir listeyle anlatıyorum. Gerekirse sahneler yapay zekâ ile hareketlendirilir ve etiketlenir.' },
