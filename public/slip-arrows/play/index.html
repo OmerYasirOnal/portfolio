@@ -1,0 +1,803 @@
+<!doctype html>
+<!-- Slip Arrows web build. Do not edit here: this file is a copy of slip-arrows/dist/index.html
+     (built by `npm run build:game` in the game repo). Refresh with: node scripts/sync-slip-arrows.mjs -->
+<html lang="en">
+<head>
+<link rel="canonical" href="https://omeryasironal.com/slip-arrows/">
+<meta name="robots" content="noindex, follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6EA">
+<title>Slip Arrows: Arrow Puzzle Escape</title>
+<meta name="description" content="Slip Arrows is a free arrow escape puzzle. Tap an arrow to slide it off the board, clear every arrow, and solve a new daily puzzle each day. No sign-up, works offline.">
+<style>
+  :root {
+    --bg: #FFF6EA; --ink: #3B3355; --muted: #8C84A3; --card: #FFFFFF; --dot: #E8DCCB;
+    --accent: #FF7A59; --good: #3BB273; --bad: #E5484D;
+    --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+    overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  #app { position: fixed; inset: 0; display: flex; flex-direction: column;
+    padding: calc(var(--sat) + 8px) 14px calc(var(--sab) + 10px); }
+  header { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  .hearts { display: flex; gap: 4px; min-width: 96px; font-size: 22px; }
+  .heart { transition: transform .2s, opacity .2s; }
+  .heart.lost { opacity: .18; transform: scale(.8); filter: grayscale(1); }
+  #title { text-align: center; font-weight: 800; font-size: 20px; letter-spacing: .2px; }
+  #subtitle { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .iconbtn { width: 44px; height: 44px; border-radius: 14px; border: 0; background: var(--card);
+    box-shadow: 0 2px 0 rgba(59,51,85,.08); font-size: 20px; color: var(--ink); }
+  .right { display: flex; gap: 8px; min-width: 96px; justify-content: flex-end; }
+  #stage { flex: 1; position: relative; min-height: 0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #shake.on { animation: shake .32s; }
+  @keyframes shake { 20%{transform:translateX(-7px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(2px)} }
+  footer { display: flex; gap: 10px; justify-content: center; padding-top: 8px; }
+  .btn { flex: 1; max-width: 170px; height: 56px; border: 0; border-radius: 18px; background: var(--card);
+    color: var(--ink); font-weight: 800; font-size: 16px; box-shadow: 0 3px 0 rgba(59,51,85,.10);
+    display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn:active, .iconbtn:active { transform: translateY(2px); box-shadow: none; }
+  .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 3px 0 #D9573A; }
+  .badge { min-width: 22px; height: 22px; border-radius: 11px; background: var(--ink); color: #fff;
+    font-size: 12px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; }
+  .badge.ad { background: var(--good); }
+  .overlay { position: fixed; inset: 0; background: rgba(59,51,85,.35); display: none;
+    align-items: center; justify-content: center; padding: 24px; z-index: 10; }
+  .overlay.show { display: flex; animation: fade .18s; }
+  @keyframes fade { from { opacity: 0 } }
+  .panel { background: var(--card); border-radius: 26px; padding: 26px 22px 20px; width: 100%; max-width: 360px;
+    text-align: center; box-shadow: 0 20px 60px rgba(59,51,85,.25); animation: pop .25s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes pop { from { transform: scale(.85) } }
+  .panel h2 { margin: 4px 0 6px; font-size: 26px; }
+  .panel p { margin: 0 0 18px; color: var(--muted); font-weight: 600; line-height: 1.4; }
+  .panel .btn { max-width: none; width: 100%; margin-top: 10px; }
+  .big { font-size: 46px; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px;
+    border-bottom: 1px solid #F1EAE0; font-weight: 700; }
+  .toggle { width: 52px; height: 32px; border-radius: 16px; background: #DDD5C8; position: relative; border: 0; }
+  .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 13px;
+    background: #fff; transition: left .15s; }
+  .toggle.on { background: var(--good); }
+  .toggle.on::after { left: 23px; }
+  #toast { position: fixed; left: 50%; top: calc(var(--sat) + 70px); transform: translateX(-50%);
+    background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 14px; font-weight: 700;
+    opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; white-space: nowrap; }
+  #toast.show { opacity: 1; }
+  .seo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="hearts" id="hearts" aria-label="lives"></div>
+    <div id="title"><span id="titleText">Level 1</span><span id="subtitle"></span></div>
+    <div class="right">
+      <button class="iconbtn" id="btnDaily" aria-label="daily">📅</button>
+      <button class="iconbtn" id="btnSettings" aria-label="settings">⚙️</button>
+    </div>
+  </header>
+  <div id="stage"><div id="shake" style="position:absolute;inset:0"><canvas id="cv"></canvas></div></div>
+  <footer>
+    <button class="btn" id="btnRestart">↺ <span data-t="restart">Restart</span></button>
+    <button class="btn" id="btnHint">💡 <span data-t="hint">Hint</span> <span class="badge" id="hintBadge">3</span></button>
+  </footer>
+</div>
+
+<div class="overlay" id="ovWin"><div class="panel">
+  <div class="big" id="winEmoji">🎉</div><h2 id="winTitle">Cleared!</h2><p id="winText"></p>
+  <button class="btn primary" id="btnNext">Next level</button>
+</div></div>
+
+<div class="overlay" id="ovLose"><div class="panel">
+  <div class="big">💔</div><h2 data-t="loseTitle">Out of hearts</h2><p data-t="loseText">The arrows got tangled. Keep going?</p>
+  <button class="btn primary" id="btnContinue">▶ <span data-t="continueAd">Refill hearts</span></button>
+  <button class="btn" id="btnRetry" data-t="retry">Try again</button>
+</div></div>
+
+<div class="overlay" id="ovSettings"><div class="panel" style="text-align:left">
+  <h2 data-t="settings" style="text-align:center">Settings</h2>
+  <div class="row"><span data-t="sound">Sound</span><button class="toggle" data-set="sound"></button></div>
+  <div class="row"><span data-t="haptics">Vibration</span><button class="toggle" data-set="haptics"></button></div>
+  <div class="row"><span><span data-t="calm">Calm mode</span><br><small style="color:var(--muted);font-weight:600" data-t="calmHint">No hearts, play at your pace</small></span><button class="toggle" data-set="calm"></button></div>
+  <button class="btn primary" id="btnCloseSettings" data-t="done">Done</button>
+</div></div>
+
+<div class="overlay" id="ovHelp"><div class="panel">
+  <div class="big">👆</div><h2 data-t="helpTitle">Slide them out</h2>
+  <p data-t="helpText">Tap an arrow to send it the way it points. If something is in the way, it bumps back and you lose a heart. Clear the board!</p>
+  <button class="btn primary" id="btnHelpOk" data-t="play">Play</button>
+</div></div>
+
+<div id="toast"></div>
+
+<section class="seo">
+  <h1>Slip Arrows: free arrow escape puzzle</h1>
+  <p>Tap each arrow to slide it off the board in the direction it points. Plan the order, avoid collisions and clear every arrow. Hundreds of levels, a new daily puzzle, calm mode with no hearts, works offline.</p>
+</section>
+
+<script>
+/* Slip Arrows core: pure, deterministic puzzle logic (no DOM).
+ * Works as a classic browser script (window.SlipCore) and as a CommonJS module (tests).
+ *
+ * Board: W x H cells. An arrow is a path of cells from tail to head; it points the way
+ * its last segment goes. Tapping an arrow sends it forward, head first, the body
+ * following its own path. It escapes if every cell from the head to the board edge is
+ * free of other arrows; otherwise it bumps into the first blocker and slides back.
+ *
+ * Generator guarantee: arrows are placed one by one so that each new arrow's exit ray
+ * is clear of all arrows already placed. Removing them in reverse placement order is
+ * then always legal, so every generated board is solvable. Removing an arrow only frees
+ * cells, so greedy removal (any free arrow, repeatedly) also always succeeds.
+ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.SlipCore = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const DIRS = [
+    [0, -1], // up
+    [1, 0], // right
+    [0, 1], // down
+    [-1, 0], // left
+  ];
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function hashString(s) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function headDir(arrow) {
+    const c = arrow.cells;
+    const h = c[c.length - 1];
+    const p = c[c.length - 2];
+    return [h[0] - p[0], h[1] - p[1]];
+  }
+
+  function rayCells(W, H, x, y, d) {
+    const out = [];
+    let cx = x + d[0];
+    let cy = y + d[1];
+    while (cx >= 0 && cy >= 0 && cx < W && cy < H) {
+      out.push([cx, cy]);
+      cx += d[0];
+      cy += d[1];
+    }
+    return out;
+  }
+
+  /** Occupancy grid: -1 empty, otherwise arrow index. Removed arrows are skipped. */
+  function occupancy(board) {
+    const g = new Int32Array(board.W * board.H).fill(-1);
+    board.arrows.forEach((a, i) => {
+      if (a.removed) return;
+      for (const [x, y] of a.cells) g[y * board.W + x] = i;
+    });
+    return g;
+  }
+
+  /** How far the arrow can go: {free:true} or {free:false, steps, blocker}. */
+  function probe(board, idx, occ) {
+    const g = occ || occupancy(board);
+    const a = board.arrows[idx];
+    const h = a.cells[a.cells.length - 1];
+    const ray = rayCells(board.W, board.H, h[0], h[1], headDir(a));
+    for (let k = 0; k < ray.length; k++) {
+      const o = g[ray[k][1] * board.W + ray[k][0]];
+      if (o !== -1 && o !== idx) return { free: false, steps: k, blocker: o };
+    }
+    return { free: true, steps: ray.length };
+  }
+
+  function freeArrows(board) {
+    const g = occupancy(board);
+    const out = [];
+    board.arrows.forEach((a, i) => {
+      if (!a.removed && probe(board, i, g).free) out.push(i);
+    });
+    return out;
+  }
+
+  /** Greedy solve in rounds. Returns {solvable, rounds, order, firstFree}. */
+  function analyze(board) {
+    const b = cloneBoard(board);
+    const order = [];
+    let rounds = 0;
+    let firstFree = -1;
+    for (;;) {
+      const f = freeArrows(b);
+      if (firstFree < 0) firstFree = f.length;
+      if (!f.length) break;
+      rounds++;
+      for (const i of f) {
+        b.arrows[i].removed = true;
+        order.push(i);
+      }
+    }
+    const left = b.arrows.filter((a) => !a.removed).length;
+    return { solvable: left === 0, rounds, order, firstFree };
+  }
+
+  function cloneBoard(board) {
+    return {
+      W: board.W,
+      H: board.H,
+      seed: board.seed,
+      arrows: board.arrows.map((a) => ({
+        cells: a.cells.map((c) => [c[0], c[1]]),
+        color: a.color,
+        removed: !!a.removed,
+      })),
+    };
+  }
+
+  /** Level parameters by level number (1-based). Pure function, tested. */
+  function levelParams(n) {
+    if (n <= 1) return { W: 4, H: 5, minLen: 2, maxLen: 3, fill: 0.6, turn: 0.2 };
+    if (n === 2) return { W: 5, H: 6, minLen: 2, maxLen: 4, fill: 0.7, turn: 0.3 };
+    if (n === 3) return { W: 5, H: 7, minLen: 2, maxLen: 4, fill: 0.78, turn: 0.35 };
+    const step = Math.min(Math.floor((n - 4) / 5), 6);
+    const W = 6 + Math.min(step, 4);
+    const H = Math.min(Math.round(W * 1.45), 15);
+    const maxLen = Math.min(4 + Math.floor(step / 2) + (n % 3 === 0 ? 1 : 0), 8);
+    return { W, H, minLen: 2, maxLen, fill: Math.min(0.82 + step * 0.02, 0.92), turn: 0.45 };
+  }
+
+  const PALETTE_SIZE = 8;
+
+  /**
+   * Generate a solvable board. Deterministic for (seed, params).
+   * Placement: pick a head cell + direction whose exit ray is clear, then grow the body
+   * backwards from the head with a random walk over empty cells, never into its own ray.
+   */
+  function generate(seed, params) {
+    const p = params;
+    const rnd = mulberry32(seed);
+    const W = p.W;
+    const H = p.H;
+    const occ = new Int8Array(W * H);
+    const arrows = [];
+    const target = Math.floor(W * H * p.fill);
+    let filled = 0;
+    let fails = 0;
+    const ri = (n) => Math.floor(rnd() * n);
+
+    while (filled < target && fails < 900) {
+      const empties = [];
+      for (let i = 0; i < W * H; i++) if (!occ[i]) empties.push(i);
+      if (empties.length < p.minLen) break;
+      // Sample a few head cells and keep the one with the longest clear exit ray:
+      // long rays get covered by later arrows, which creates dependencies (harder boards).
+      let hi = empties[ri(empties.length)];
+      if (p.longRay) {
+        let best = -1;
+        for (let s = 0; s < p.longRay; s++) {
+          const c = empties[ri(empties.length)];
+          const cx = c % W;
+          const cy = (c - cx) / W;
+          let m = 0;
+          for (const d of DIRS) {
+            const r = rayCells(W, H, cx, cy, d);
+            if (!r.some(([x, y]) => occ[y * W + x])) m = Math.max(m, r.length);
+          }
+          if (m > best) {
+            best = m;
+            hi = c;
+          }
+        }
+      }
+      const hx = hi % W;
+      const hy = (hi - hx) / W;
+      // Fisher-Yates, not sort(random): sort order differs between JS engines,
+      // and the daily puzzle must be identical on every device.
+      const dirOrder = [0, 1, 2, 3];
+      for (let i = 3; i > 0; i--) {
+        const j = ri(i + 1);
+        const t = dirOrder[i];
+        dirOrder[i] = dirOrder[j];
+        dirOrder[j] = t;
+      }
+      let placed = false;
+      for (const di of dirOrder) {
+        const d = DIRS[di];
+        const ray = rayCells(W, H, hx, hy, d);
+        if (ray.some(([x, y]) => occ[y * W + x])) continue;
+        const inRay = new Set(ray.map(([x, y]) => y * W + x));
+        // body: cell behind the head must be opposite of d
+        const bx = hx - d[0];
+        const by = hy - d[1];
+        if (bx < 0 || by < 0 || bx >= W || by >= H) continue;
+        if (occ[by * W + bx]) continue;
+        const want = p.minLen + ri(p.maxLen - p.minLen + 1);
+        const path = [[hx, hy], [bx, by]];
+        const used = new Set([hi, by * W + bx]);
+        let cur = [bx, by];
+        let dir = [-d[0], -d[1]];
+        while (path.length < want) {
+          const opts = [];
+          for (const nd of DIRS) {
+            if (nd[0] === -dir[0] && nd[1] === -dir[1]) continue;
+            const nx = cur[0] + nd[0];
+            const ny = cur[1] + nd[1];
+            if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+            const k = ny * W + nx;
+            if (occ[k] || used.has(k) || inRay.has(k)) continue;
+            const straight = nd[0] === dir[0] && nd[1] === dir[1];
+            opts.push({ nd, k, nx, ny, w: straight ? 1 - p.turn : p.turn / 2 });
+          }
+          if (!opts.length) break;
+          let r = rnd() * opts.reduce((s, o) => s + o.w, 0);
+          let pick = opts[0];
+          for (const o of opts) {
+            r -= o.w;
+            if (r <= 0) {
+              pick = o;
+              break;
+            }
+          }
+          path.push([pick.nx, pick.ny]);
+          used.add(pick.k);
+          cur = [pick.nx, pick.ny];
+          dir = pick.nd;
+        }
+        if (path.length < p.minLen) continue;
+        path.reverse(); // tail -> head
+        for (const [x, y] of path) occ[y * W + x] = 1;
+        filled += path.length;
+        arrows.push({ cells: path, color: arrows.length % PALETTE_SIZE, removed: false });
+        placed = true;
+        break;
+      }
+      if (!placed) fails++;
+    }
+    // Shuffle colors deterministically so placement order is not visible.
+    for (let i = arrows.length - 1; i > 0; i--) {
+      const j = ri(i + 1);
+      const t = arrows[i].color;
+      arrows[i].color = arrows[j].color;
+      arrows[j].color = t;
+    }
+    return { W, H, seed, arrows };
+  }
+
+  function levelSeed(n) {
+    return hashString('slip-level-' + n);
+  }
+
+  function dailySeed(isoDate) {
+    return hashString('slip-daily-' + isoDate);
+  }
+
+  /** Target share of arrows free at the start (lower = harder). */
+  function targetFree(n) {
+    if (n <= 3) return 0.6;
+    return Math.max(0.22, 0.55 - (n - 4) * 0.012);
+  }
+
+  /** Generate K candidates and keep the one closest to the difficulty target with good fill. */
+  function pickBest(baseSeed, params, tFree, K) {
+    let best = null;
+    let bestScore = Infinity;
+    for (let k = 0; k < K; k++) {
+      const b = generate(hashString(baseSeed + ':' + k), params);
+      const a = analyze(b);
+      const cells = b.arrows.reduce((s, x) => s + x.cells.length, 0);
+      const fill = cells / (b.W * b.H);
+      const freePct = a.firstFree / b.arrows.length;
+      const score = Math.abs(freePct - tFree) * 3 + Math.max(0, params.fill - fill) * 2 - a.rounds * 0.02;
+      if (score < bestScore) {
+        bestScore = score;
+        best = b;
+      }
+    }
+    best.seed = baseSeed;
+    return best;
+  }
+
+  function buildLevel(n) {
+    const p = Object.assign({ longRay: n <= 3 ? 0 : 4 }, levelParams(n));
+    return pickBest(levelSeed(n), p, targetFree(n), n <= 3 ? 3 : 10);
+  }
+
+  function buildDaily(isoDate) {
+    const p = { W: 8, H: 11, minLen: 2, maxLen: 6, fill: 0.86, turn: 0.45, longRay: 4 };
+    return pickBest(dailySeed(isoDate), p, 0.3, 10);
+  }
+
+  /** Extended path used for the slide animation: own cells then the exit ray (plus 2 off-board). */
+  function slidePath(board, idx) {
+    const a = board.arrows[idx];
+    const h = a.cells[a.cells.length - 1];
+    const d = headDir(a);
+    const ext = a.cells.map((c) => [c[0], c[1]]);
+    const L = Math.max(board.W, board.H) + a.cells.length + 2;
+    for (let k = 1; k <= L; k++) ext.push([h[0] + d[0] * k, h[1] + d[1] * k]);
+    return ext;
+  }
+
+  return {
+    DIRS,
+    PALETTE_SIZE,
+    mulberry32,
+    hashString,
+    headDir,
+    rayCells,
+    occupancy,
+    probe,
+    freeArrows,
+    analyze,
+    cloneBoard,
+    levelParams,
+    generate,
+    levelSeed,
+    targetFree,
+    dailySeed,
+    buildLevel,
+    buildDaily,
+    slidePath,
+  };
+});
+
+</script>
+<script>
+'use strict';
+const C = window.SlipCore;
+const PALETTE = ['#FF6B6B', '#FFA94D', '#F5C518', '#40C057', '#15AABF', '#4C6EF5', '#845EF7', '#F06595'];
+const PARAMS = new URLSearchParams(location.search);
+const IS_APP = !!window.ReactNativeWebView;
+const SAVE_KEY = 'slip_arrows_v1';
+const MAX_HEARTS = 3;
+
+// ---------- i18n ----------
+const STR = {
+  en: { level: 'Level', daily: 'Daily puzzle', restart: 'Restart', hint: 'Hint', loseTitle: 'Out of hearts',
+    loseText: 'The arrows got tangled. Keep going?', continueAd: 'Refill hearts', retry: 'Try again',
+    settings: 'Settings', sound: 'Sound', haptics: 'Vibration', calm: 'Calm mode', calmHint: 'No hearts, play at your pace',
+    done: 'Done', helpTitle: 'Slide them out', play: 'Play',
+    helpText: 'Tap an arrow to send it the way it points. If something is in the way, it bumps back and you lose a heart. Clear the board!',
+    cleared: 'Cleared!', perfect: 'Perfect!', next: 'Next level', mistakes: (n) => n === 0 ? 'No mistakes. Nice planning!' : `${n} bump${n > 1 ? 's' : ''}. Onward!`,
+    dailyDone: 'Daily solved!', streak: (n) => `Streak: ${n} day${n > 1 ? 's' : ''}`, share: 'Share', back: 'Back to levels',
+    noHints: 'No hints left', hintGained: '+1 hint', calmOn: 'Calm mode on', adFail: 'Ad not available, try again soon',
+    dailyAlready: 'Already solved today. Come back tomorrow!' },
+  tr: { level: 'Seviye', daily: 'Günün bulmacası', restart: 'Baştan', hint: 'İpucu', loseTitle: 'Canın bitti',
+    loseText: 'Oklar birbirine girdi. Devam edelim mi?', continueAd: 'Canları doldur', retry: 'Tekrar dene',
+    settings: 'Ayarlar', sound: 'Ses', haptics: 'Titreşim', calm: 'Sakin mod', calmHint: 'Can yok, kendi hızında oyna',
+    done: 'Tamam', helpTitle: 'Okları dışarı kaydır', play: 'Oyna',
+    helpText: 'Bir oka dokun, gösterdiği yöne kaysın. Önünde başka ok varsa çarpıp geri döner ve bir can gider. Tahtayı temizle!',
+    cleared: 'Temizlendi!', perfect: 'Kusursuz!', next: 'Sonraki seviye', mistakes: (n) => n === 0 ? 'Hiç çarpmadın. Güzel plan!' : `${n} çarpma. Devam!`,
+    dailyDone: 'Günün bulmacası çözüldü!', streak: (n) => `Seri: ${n} gün`, share: 'Paylaş', back: 'Seviyelere dön',
+    noHints: 'İpucu kalmadı', hintGained: '+1 ipucu', calmOn: 'Sakin mod açık', adFail: 'Reklam hazır değil, biraz sonra dene',
+    dailyAlready: 'Bugünkü çözüldü. Yarın yenisi var!' },
+};
+const LANG = (PARAMS.get('lang') || navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+const T = STR[LANG];
+document.documentElement.lang = LANG;
+document.querySelectorAll('[data-t]').forEach((el) => { const v = T[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+
+// ---------- save ----------
+const save = Object.assign({
+  level: 1, hints: 3, settings: { sound: true, haptics: true, calm: false },
+  daily: { last: null, streak: 0 }, stats: { cleared: 0, perfect: 0 }, seenHelp: false,
+}, safeParse(localStorage.getItem(SAVE_KEY)));
+// Whether this launch found a local save. The first startLevel() below persists
+// before READY, so restore() must not test localStorage itself.
+const HAD_LOCAL_SAVE = localStorage.getItem(SAVE_KEY) !== null;
+let restored = false;
+function safeParse(s) { try { return JSON.parse(s) || {}; } catch (e) { return {}; } }
+function persist() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  post({ type: 'SAVE', data: save });
+}
+if (PARAMS.get('mute') === '1') save.settings.sound = false;
+
+// ---------- host bridge ----------
+function post(msg) { if (IS_APP) window.ReactNativeWebView.postMessage(JSON.stringify(msg)); }
+function track(name, params) { post({ type: 'EVENT', name, params: params || {} }); }
+const pendingRewards = {};
+// Host calls window.slipHost.reward(kind, ok) after a rewarded ad.
+window.slipHost = {
+  reward(kind, ok) { const cb = pendingRewards[kind]; delete pendingRewards[kind]; if (cb) cb(!!ok); },
+  restore(data) { if (data && typeof data === 'object' && !HAD_LOCAL_SAVE && !restored) { restored = true; Object.assign(save, data); startLevel(save.level); } },
+  setMuted(m) { muted = !!m; },
+};
+function askReward(kind, cb) {
+  if (!IS_APP) { cb(true); return; } // web version: no ads, reward directly
+  pendingRewards[kind] = cb;
+  post({ type: 'SHOW_REWARDED', reward: kind });
+}
+function haptic(style) {
+  if (!save.settings.haptics) return;
+  if (IS_APP) post({ type: 'HAPTIC', style });
+  else if (navigator.vibrate) navigator.vibrate(style === 'heavy' ? 30 : 10);
+}
+
+// ---------- audio (tiny synth) ----------
+let actx = null; let muted = false;
+function tone(freq, dur, type, vol, slide) {
+  if (!save.settings.sound || muted) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+    g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur);
+  } catch (e) {}
+}
+let combo = 0;
+const sfx = {
+  slide() { const f = 420 + Math.min(combo, 10) * 40; tone(f, 0.14, 'triangle', 0.10, f * 1.9); },
+  bump() { tone(140, 0.18, 'square', 0.07, 70); },
+  win() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.22, 'triangle', 0.10), i * 90)); },
+};
+
+// ---------- state ----------
+const cv = document.getElementById('cv'); const ctx = cv.getContext('2d');
+let board = null, mode = 'level', hearts = MAX_HEARTS, mistakes = 0, startedAt = 0;
+let anims = []; // {idx, ext, len, s, target, phase, t0}
+let flashes = []; // {idx, t0}
+let hintIdx = -1, hintT0 = 0, particles = [], finished = false, layout = null, tutorialHand = true;
+
+function todayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+
+function startLevel(n) {
+  mode = 'level'; save.level = n; board = C.buildLevel(n); resetRun();
+  setTitle(`${T.level} ${n}`, ''); track('level_start', { level: n });
+}
+function startDaily() {
+  const d = todayISO();
+  if (save.daily.last === d) { toast(T.dailyAlready); return; }
+  mode = 'daily'; board = C.buildDaily(d); resetRun(); setTitle(T.daily, d); track('daily_start', { date: d });
+}
+function resetRun() {
+  hearts = MAX_HEARTS; mistakes = 0; anims = []; flashes = []; particles = []; hintIdx = -1; finished = false; combo = 0;
+  startedAt = performance.now(); tutorialHand = mode === 'level' && save.level <= 1;
+  renderHearts(); renderHints(); hideAll(); computeLayout(); persist();
+}
+function setTitle(a, b) { document.getElementById('titleText').textContent = a; document.getElementById('subtitle').textContent = b; }
+
+function renderHearts() {
+  const el = document.getElementById('hearts');
+  if (save.settings.calm) { el.innerHTML = '<span style="font-size:14px;font-weight:800;color:var(--muted)">🍃 ' + T.calm + '</span>'; return; }
+  el.innerHTML = '';
+  for (let i = 0; i < MAX_HEARTS; i++) { const s = document.createElement('span'); s.className = 'heart' + (i >= hearts ? ' lost' : ''); s.textContent = '❤️'; el.appendChild(s); }
+}
+function renderHints() {
+  const b = document.getElementById('hintBadge');
+  if (save.hints > 0) { b.textContent = save.hints; b.className = 'badge'; }
+  else { b.textContent = IS_APP ? '▶' : '+'; b.className = 'badge ad'; }
+}
+
+// ---------- layout & drawing ----------
+function computeLayout() {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 3);
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!board) return;
+  const pad = 10, cell = Math.floor(Math.min((r.width - pad * 2) / board.W, (r.height - pad * 2) / board.H));
+  layout = { w: r.width, h: r.height, cell, ox: Math.round((r.width - cell * board.W) / 2), oy: Math.round((r.height - cell * board.H) / 2) };
+}
+window.addEventListener('resize', computeLayout);
+
+function cpos(x, y) { return [layout.ox + (x + 0.5) * layout.cell, layout.oy + (y + 0.5) * layout.cell]; }
+function lerpPt(ext, t) {
+  const i = Math.max(0, Math.min(ext.length - 2, Math.floor(t))), f = t - i;
+  return [ext[i][0] + (ext[i + 1][0] - ext[i][0]) * f, ext[i][1] + (ext[i + 1][1] - ext[i][1]) * f];
+}
+function arrowPoints(ext, s, len) {
+  const pts = [lerpPt(ext, s)];
+  for (let k = Math.floor(s) + 1; k < s + len - 1; k++) pts.push(ext[k]);
+  pts.push(lerpPt(ext, s + len - 1));
+  return pts;
+}
+function drawArrow(ptsCells, color, alpha, glow) {
+  const c = layout.cell, pts = ptsCells.map(([x, y]) => cpos(x, y));
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 18 + 10 * Math.sin(performance.now() / 160); }
+  // shadow line
+  ctx.strokeStyle = 'rgba(59,51,85,0.13)'; ctx.lineWidth = c * 0.36;
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y + 3) : ctx.moveTo(x, y + 3)); ctx.stroke();
+  ctx.strokeStyle = color; ctx.lineWidth = c * 0.34;
+  const tail = pts[0], head = pts[pts.length - 1], pre = pts[pts.length - 2];
+  const dx = head[0] - pre[0], dy = head[1] - pre[1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
+  const neck = [head[0] - ux * c * 0.18, head[1] - uy * c * 0.18];
+  ctx.beginPath(); ctx.moveTo(tail[0], tail[1]);
+  for (let i = 1; i < pts.length - 1; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  ctx.lineTo(neck[0], neck[1]); ctx.stroke();
+  // head
+  const hs = c * 0.36, tip = [head[0] + ux * c * 0.32, head[1] + uy * c * 0.32];
+  ctx.fillStyle = color; ctx.beginPath();
+  ctx.moveTo(tip[0], tip[1]);
+  ctx.lineTo(head[0] - ux * hs * 0.5 - uy * hs, head[1] - uy * hs * 0.5 + ux * hs);
+  ctx.lineTo(head[0] - ux * hs * 0.5 + uy * hs, head[1] - uy * hs * 0.5 - ux * hs);
+  ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = c * 0.08; ctx.stroke(); ctx.fill();
+  // tail dot highlight
+  ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  ctx.beginPath(); ctx.arc(tail[0], tail[1], c * 0.07, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!layout || !board) return;
+  ctx.clearRect(0, 0, layout.w, layout.h);
+  const c = layout.cell;
+  // dot grid
+  ctx.fillStyle = getCss('--dot');
+  for (let y = 0; y < board.H; y++) for (let x = 0; x < board.W; x++) { const [px, py] = cpos(x, y); ctx.beginPath(); ctx.arc(px, py, c * 0.06, 0, 6.283); ctx.fill(); }
+  const animIdx = new Set(anims.map((a) => a.idx));
+  board.arrows.forEach((a, i) => {
+    if (a.removed && !animIdx.has(i)) return;
+    if (animIdx.has(i)) return;
+    let color = PALETTE[a.color];
+    const fl = flashes.find((f) => f.idx === i);
+    if (fl && now - fl.t0 < 400 && Math.floor((now - fl.t0) / 100) % 2 === 0) color = getCss('--bad');
+    drawArrow(a.cells, color, 1, i === hintIdx);
+  });
+  // animations
+  anims = anims.filter((an) => {
+    const dt = (now - an.t0) / 1000;
+    if (an.kind === 'exit') {
+      an.s = 0.5 * 70 * dt * dt + 9 * dt; // accelerate
+      const pts = arrowPoints(an.ext, an.s, an.len);
+      const alpha = Math.max(0, 1 - Math.max(0, an.s - an.fadeFrom) / 3);
+      drawArrow(pts, PALETTE[board.arrows[an.idx].color], alpha, false);
+      return alpha > 0.01;
+    }
+    // bump: go forward 'steps + 0.28', come back
+    const dur = 0.16 + an.steps * 0.035, total = dur * 2;
+    const p = Math.min(dt / total, 1), fwd = p < 0.5 ? easeOut(p * 2) : 1 - easeIn((p - 0.5) * 2);
+    const s = fwd * (an.steps + 0.28);
+    drawArrow(arrowPoints(an.ext, s, an.len), PALETTE[board.arrows[an.idx].color], 1, false);
+    if (p >= 1) return false;
+    return true;
+  });
+  flashes = flashes.filter((f) => now - f.t0 < 450);
+  // particles
+  particles = particles.filter((p) => {
+    p.vy += 900 * (1 / 60); p.x += p.vx / 60; p.y += p.vy / 60; p.life -= 1 / 60;
+    ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r += 0.15); ctx.fillRect(-4, -7, 8, 14); ctx.restore();
+    ctx.globalAlpha = 1; return p.life > 0;
+  });
+  if (tutorialHand && !finished) drawHand(now);
+}
+const cssCache = {};
+function getCss(v) { return cssCache[v] || (cssCache[v] = getComputedStyle(document.documentElement).getPropertyValue(v).trim()); }
+function easeOut(t) { return 1 - (1 - t) * (1 - t); }
+function easeIn(t) { return t * t; }
+function drawHand(now) {
+  const f = C.freeArrows(board); if (!f.length) return;
+  const a = board.arrows[f[0]], [x, y] = cpos(...a.cells[a.cells.length - 1]);
+  const b = Math.sin(now / 220) * 6;
+  ctx.font = `${Math.round(layout.cell * 0.9)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('👆', x + 4, y + layout.cell * 0.25 + b);
+}
+
+// ---------- input ----------
+cv.addEventListener('pointerdown', (e) => {
+  if (!board || finished || !layout) return;
+  const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  const fx = (px - layout.ox) / layout.cell - 0.5, fy = (py - layout.oy) / layout.cell - 0.5;
+  let best = -1, bd = 0.62 * 0.62; // touch tolerance in cells
+  board.arrows.forEach((a, i) => {
+    if (a.removed || anims.some((an) => an.idx === i)) return;
+    for (const [x, y] of a.cells) { const d = (x - fx) ** 2 + (y - fy) ** 2; if (d < bd) { bd = d; best = i; } }
+  });
+  if (best >= 0) tapArrow(best);
+});
+
+function tapArrow(i) {
+  tutorialHand = false;
+  if (i === hintIdx) hintIdx = -1;
+  const pr = C.probe(board, i), a = board.arrows[i], ext = C.slidePath(board, i);
+  if (pr.free) {
+    a.removed = true; combo++;
+    anims.push({ kind: 'exit', idx: i, ext, len: a.cells.length, s: 0, fadeFrom: a.cells.length - 1 + pr.steps + 0.5, t0: performance.now() });
+    sfx.slide(); haptic('light');
+    if (board.arrows.every((x) => x.removed)) setTimeout(onClear, 420);
+  } else {
+    combo = 0; mistakes++;
+    anims.push({ kind: 'bump', idx: i, ext, len: a.cells.length, steps: pr.steps, t0: performance.now() });
+    setTimeout(() => { flashes.push({ idx: pr.blocker, t0: performance.now() }); sfx.bump(); haptic('heavy'); shake(); }, (0.16 + pr.steps * 0.035) * 1000);
+    if (!save.settings.calm) {
+      hearts--; renderHearts();
+      if (hearts <= 0) { finished = true; setTimeout(() => show('ovLose'), 700); track('level_fail', { level: save.level, mode }); }
+    }
+  }
+}
+function shake() { const s = document.getElementById('shake'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); }
+
+function onClear() {
+  finished = true; sfx.win(); haptic('success'); confetti();
+  const ms = Math.round(performance.now() - startedAt);
+  save.stats.cleared++; if (mistakes === 0) save.stats.perfect++;
+  document.getElementById('winEmoji').textContent = mistakes === 0 ? '🌟' : '🎉';
+  document.getElementById('winTitle').textContent = mistakes === 0 ? T.perfect : T.cleared;
+  const nb = document.getElementById('btnNext');
+  if (mode === 'daily') {
+    const d = todayISO(), y = new Date(Date.now() - 864e5);
+    const yIso = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+    save.daily.streak = save.daily.last === yIso ? save.daily.streak + 1 : 1; save.daily.last = d;
+    save.hints++; // daily reward
+    document.getElementById('winTitle').textContent = T.dailyDone;
+    document.getElementById('winText').textContent = `${T.streak(save.daily.streak)} · ${T.hintGained}`;
+    nb.textContent = T.back; track('daily_complete', { date: d, mistakes, ms, streak: save.daily.streak });
+  } else {
+    const n = save.level;
+    if (n % 5 === 0) save.hints++;
+    document.getElementById('winText').textContent = T.mistakes(mistakes) + (n % 5 === 0 ? ` · ${T.hintGained}` : '');
+    save.level = n + 1; nb.textContent = T.next;
+    track('level_complete', { level: n, mistakes, ms });
+    post({ type: 'LEVEL_COMPLETE', level: n, mistakes, ms, perfect: mistakes === 0 });
+  }
+  persist(); renderHints();
+  setTimeout(() => show('ovWin'), 650);
+}
+function confetti() {
+  const w = layout.w;
+  for (let i = 0; i < 70; i++) particles.push({ x: w / 2 + (Math.random() - 0.5) * 60, y: layout.h * 0.45,
+    vx: (Math.random() - 0.5) * 700, vy: -300 - Math.random() * 550, life: 1.4 + Math.random() * 0.6,
+    r: Math.random() * 6, color: PALETTE[i % PALETTE.length] });
+}
+
+// ---------- UI wiring ----------
+function show(id) { hideAll(); document.getElementById(id).classList.add('show'); }
+function hideAll() { document.querySelectorAll('.overlay').forEach((o) => o.classList.remove('show')); }
+let toastTimer = 0;
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1800); }
+
+document.getElementById('btnNext').onclick = () => { hideAll(); startLevel(save.level); };
+document.getElementById('btnRetry').onclick = () => { if (mode === 'daily') { board = C.buildDaily(todayISO()); resetRun(); } else startLevel(save.level); };
+document.getElementById('btnContinue').onclick = () => askReward('continue', (ok) => {
+  if (!ok) { toast(T.adFail); return; }
+  hearts = MAX_HEARTS; finished = false; renderHearts(); hideAll(); track('continue_reward', { level: save.level });
+});
+document.getElementById('btnRestart').onclick = () => { if (mode === 'daily') { board = C.buildDaily(todayISO()); resetRun(); } else startLevel(save.level); };
+document.getElementById('btnHint').onclick = () => {
+  if (finished || !board) return;
+  const give = () => { const f = C.freeArrows(board).filter((i) => !anims.some((a) => a.idx === i)); if (f.length) { hintIdx = f[0]; hintT0 = performance.now(); } };
+  if (save.hints > 0) { save.hints--; persist(); renderHints(); give(); track('hint_use', { level: save.level, paid: false }); return; }
+  askReward('hint', (ok) => { if (!ok) { toast(T.adFail); return; } give(); track('hint_use', { level: save.level, paid: true }); });
+};
+document.getElementById('btnDaily').onclick = () => { if (mode === 'daily') startLevel(save.level); else startDaily(); };
+document.getElementById('btnSettings').onclick = () => { syncToggles(); show('ovSettings'); };
+document.getElementById('btnCloseSettings').onclick = () => { hideAll(); };
+document.getElementById('btnHelpOk').onclick = () => { save.seenHelp = true; persist(); hideAll(); };
+document.querySelectorAll('.toggle').forEach((t) => t.onclick = () => {
+  const k = t.dataset.set; save.settings[k] = !save.settings[k]; persist(); syncToggles();
+  if (k === 'calm') { renderHearts(); if (save.settings.calm) toast(T.calmOn); }
+});
+function syncToggles() { document.querySelectorAll('.toggle').forEach((t) => t.classList.toggle('on', !!save.settings[t.dataset.set])); }
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+
+// expose for tests / host
+window.slipDebug = { get board() { return board; }, get layout() { return layout; }, get hearts() { return hearts; }, tapArrow, startLevel, startDaily, get save() { return save; } };
+
+startLevel(save.level);
+if (!save.seenHelp) show('ovHelp');
+requestAnimationFrame(frame);
+post({ type: 'READY' });
+</script>
+</body>
+</html>

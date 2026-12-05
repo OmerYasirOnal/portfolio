@@ -5,6 +5,8 @@ const raw = readFileSync(new URL('../vercel.json', import.meta.url), 'utf8');
 const config = JSON.parse(raw);
 type HeaderRule = { source: string; headers: { key: string; value: string }[] };
 const rules: HeaderRule[] = config.headers;
+const ALL = '/((?!slip-arrows/play/).*)';
+const PLAY = '/slip-arrows/play/(.*)';
 
 describe('vercel.json', () => {
   it('contains only redirects and headers (no functions/rewrites)', () => {
@@ -23,7 +25,8 @@ describe('vercel.json', () => {
   });
 
   it('applies the full security header set to every route', () => {
-    const all = rules.find((r) => r.source === '/(.*)');
+    // Every route except the embeddable Slip Arrows web game (see the next test).
+    const all = rules.find((r) => r.source === ALL);
     expect(all).toBeDefined();
     const byKey = Object.fromEntries(all!.headers.map((h) => [h.key, h.value]));
     expect(byKey['X-Content-Type-Options']).toBe('nosniff');
@@ -31,6 +34,22 @@ describe('vercel.json', () => {
     expect(byKey['X-Frame-Options']).toBe('DENY');
     expect(byKey['Content-Security-Policy']).toBe("frame-ancestors 'none'");
     expect(byKey['Permissions-Policy']).toBe('camera=(), microphone=(), geolocation=()');
+  });
+
+  it('lets only the site itself frame the Slip Arrows web game (/slip-arrows/ embeds it)', () => {
+    const play = rules.find((r) => r.source === PLAY);
+    expect(play).toBeDefined();
+    const byKey = Object.fromEntries(play!.headers.map((h) => [h.key, h.value]));
+    expect(byKey['X-Frame-Options']).toBe('SAMEORIGIN');
+    expect(byKey['Content-Security-Policy']).toBe("frame-ancestors 'self'");
+    expect(byKey['X-Content-Type-Options']).toBe('nosniff');
+    expect(byKey['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
+    expect(byKey['Permissions-Policy']).toBe('camera=(), microphone=(), geolocation=()');
+    // The catch-all must skip exactly this path, or both frame policies would be sent.
+    const all = new RegExp('^' + ALL.replace('/(', '/(?:') + '$');
+    expect(all.test('/slip-arrows/play/')).toBe(false);
+    expect(all.test('/slip-arrows/')).toBe(true);
+    expect(all.test('/')).toBe(true);
   });
 
   it('gives OG images and CV PDFs a one-hour browser cache (not the /cv/ HTML page)', () => {
@@ -50,8 +69,9 @@ describe('vercel.json', () => {
   });
 
   it('keeps each rule exactly as specified (no stray headers)', () => {
-    expect(rules).toHaveLength(3);
-    expect(rules.find((r) => r.source === '/(.*)')!.headers).toHaveLength(5);
+    expect(rules).toHaveLength(4);
+    expect(rules.find((r) => r.source === ALL)!.headers).toHaveLength(5);
+    expect(rules.find((r) => r.source === PLAY)!.headers).toHaveLength(5);
     expect(rules.find((r) => r.source === '/og/(.*)')!.headers).toHaveLength(1);
     expect(rules.find((r) => r.source === '/cv/(.*\\.pdf)')!.headers).toHaveLength(1);
   });
