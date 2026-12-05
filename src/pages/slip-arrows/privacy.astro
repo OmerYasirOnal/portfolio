@@ -2,7 +2,7 @@
 // Privacy policy for "Slip Arrows: Arrow Puzzle" (iOS app + web version). Bilingual: EN / TR.
 // URL registered in AdMob: https://omeryasironal.com/slip-arrows/privacy/
 // Keep in sync with the App Store privacy label and the game repo's src/adService.ts and
-// src/analytics.ts (Firebase Analytics is planned; this text already covers it).
+// src/analytics.ts (no analytics SDK in v1.0; update this page before adding one).
 const site = Astro.site ?? new URL('https://omeryasironal.com');
 const url = new URL('/slip-arrows/privacy/', site).toString();
 const effective = '5 December 2026';
@@ -14,7 +14,7 @@ const effectiveTR = '5 Aralık 2026';
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Privacy Policy · Slip Arrows: Arrow Puzzle</title>
-  <meta name="description" content="Slip Arrows privacy policy: what data the iPhone app and the web version use (ads and analytics), why, and how to change your choices." />
+  <meta name="description" content="Slip Arrows privacy policy: what data the iPhone app and the web version use (ads), why, and how to change your choices." />
   <link rel="canonical" href={url} />
   <meta name="theme-color" content="#FFF6EA" />
   <link rel="icon" href="/slip-arrows/icon-180.png" />
@@ -56,13 +56,13 @@ const effectiveTR = '5 Aralık 2026';
     <article data-l="en">
       <h1>Privacy Policy</h1>
       <p class="upd">Effective: {effective} · Slip Arrows: Arrow Puzzle (iPhone app and web version)</p>
-      <div class="box">In short: no account needed; we do not collect your name, email, phone number or precise location. Your game progress stays on your device. The iPhone app uses Google AdMob for ads and Google Analytics for Firebase for anonymous usage statistics. The web version has no ads and no analytics. We do not sell your data.</div>
+      <div class="box">In short: no account needed; we do not collect your name, email, phone number or precise location. Your game progress stays on your device. The iPhone app uses Google AdMob for ads and has no separate analytics service. The web version has no ads and no analytics. We do not sell your data.</div>
 
       <h2>1. Data the iPhone app uses</h2>
       <ul>
         <li><b>Advertising identifier (IDFA):</b> only if you allow it when iOS asks (App Tracking Transparency). Used by Google AdMob to show and measure ads. If you do not allow it, ads are not personalised using the IDFA.</li>
         <li><b>Ad data:</b> Google AdMob processes device and ad interaction data (for example IP address, device model, ads shown and tapped) to deliver ads, limit how often they appear and prevent fraud.</li>
-        <li><b>Usage data (analytics):</b> Google Analytics for Firebase; an app instance ID, in-game events (for example a level started or completed, a hint used, the daily puzzle solved), device model, OS version, language and approximate location (country or region derived from the IP address). This data is not linked to your identity.</li>
+        <li><b>Usage statistics:</b> the app has no analytics SDK. Apple may share aggregated, anonymous App Store and app usage statistics with developers from users who chose to share them with app developers in iOS settings.</li>
         <li><b>Game progress:</b> level, hints, streak and settings are stored on your device only and are not sent to our servers. We do not run servers that store player data.</li>
       </ul>
 
@@ -89,7 +89,6 @@ const effectiveTR = '5 Aralık 2026';
       <h2>6. Third parties</h2>
       <ul>
         <li>Google AdMob: <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>, <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from partner apps</a></li>
-        <li>Google Analytics for Firebase: <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase privacy and security</a></li>
         <li>Apple (App Store distribution): <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a></li>
       </ul>
       <p>The developer does not sell your personal data.</p>
@@ -111,13 +110,13 @@ const effectiveTR = '5 Aralık 2026';
     <article data-l="tr">
       <h1>Gizlilik Politikası</h1>
       <p class="upd">Yürürlük: {effectiveTR} · Slip Arrows: Arrow Puzzle (iPhone uygulaması ve web sürümü)</p>
-      <div class="box">Kısaca: hesap açmanızı istemiyoruz; adınızı, e-postanızı, telefon numaranızı ya da kesin konumunuzu toplamıyoruz. Oyun ilerlemeniz cihazınızda kalır. iPhone uygulaması reklam için Google AdMob, anonim kullanım istatistikleri için Google Analytics for Firebase kullanır. Web sürümünde reklam ve analitik yoktur. Verilerinizi satmıyoruz.</div>
+      <div class="box">Kısaca: hesap açmanızı istemiyoruz; adınızı, e-postanızı, telefon numaranızı ya da kesin konumunuzu toplamıyoruz. Oyun ilerlemeniz cihazınızda kalır. iPhone uygulaması reklam için Google AdMob kullanır; ayrı bir analitik hizmeti yoktur. Web sürümünde reklam ve analitik yoktur. Verilerinizi satmıyoruz.</div>
 
       <h2>1. iPhone uygulamasının kullandığı veriler</h2>
       <ul>
         <li><b>Reklam kimliği (IDFA):</b> yalnızca iOS sorduğunda izin verirseniz (App Tracking Transparency). Google AdMob tarafından reklam göstermek ve ölçmek için kullanılır. İzin vermezseniz reklamlar IDFA ile kişiselleştirilmez.</li>
         <li><b>Reklam verileri:</b> Google AdMob, reklam sunmak, gösterim sıklığını sınırlamak ve sahtekârlığı önlemek için cihaz ve reklam etkileşimi verilerini (ör. IP adresi, cihaz modeli, gösterilen ve dokunulan reklamlar) işler.</li>
-        <li><b>Kullanım verileri (analitik):</b> Google Analytics for Firebase; uygulama örneği kimliği, oyun içi olaylar (ör. seviye başlangıcı ya da bitişi, ipucu kullanımı, günün bulmacasının çözülmesi), cihaz modeli, işletim sistemi sürümü, dil ve IP adresinden çıkarılan yaklaşık konum (ülke ya da bölge). Bu veriler kimliğinizle ilişkilendirilmez.</li>
+        <li><b>Kullanım istatistikleri:</b> uygulamada analitik yazılımı yoktur. Apple, iOS ayarlarında geliştiricilerle paylaşmayı seçen kullanıcılardan gelen toplu ve anonim App Store ve kullanım istatistiklerini geliştiriciye gösterebilir.</li>
         <li><b>Oyun ilerlemesi:</b> seviye, ipuçları, seri ve ayarlar yalnızca cihazınızda saklanır; sunucumuza gönderilmez. Oyuncu verisi saklayan bir sunucumuz yoktur.</li>
       </ul>
 
@@ -144,7 +143,6 @@ const effectiveTR = '5 Aralık 2026';
       <h2>6. Üçüncü taraflar</h2>
       <ul>
         <li>Google AdMob: <a href="https://policies.google.com/privacy" rel="noopener">Google Gizlilik Politikası</a>, <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google'ın iş ortağı uygulamalardan gelen verileri nasıl kullandığı</a></li>
-        <li>Google Analytics for Firebase: <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase gizlilik ve güvenlik</a></li>
         <li>Apple (App Store dağıtımı): <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Gizlilik Politikası</a></li>
       </ul>
       <p>Geliştirici kişisel verilerinizi satmaz.</p>
