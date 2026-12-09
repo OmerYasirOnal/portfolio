@@ -1,10 +1,10 @@
 ---
-// Privacy policy for "Snake Grow.io: Battle Arena" (iOS). Bilingual: TR / EN.
-// Keep in sync with the App Store privacy label and src/adService.ts / src/analytics.ts.
+// Privacy policy for "Snake Grow.io: Battle Arena" (iOS and Android). Bilingual: TR / EN.
+// Keep in sync with the App Store privacy label, the Google Play Data safety form and src/adService.ts / src/analytics.ts.
 const site = Astro.site ?? new URL('https://omeryasironal.com');
 const url = new URL('/grow-io/privacy/', site).toString();
-const updated = '15 November 2026';
-const updatedTR = '15 Kasım 2026';
+const updated = '9 December 2026';
+const updatedTR = '9 Aralık 2026';
 ---
 <!doctype html>
 <html lang="tr">
@@ -53,12 +53,12 @@ const updatedTR = '15 Kasım 2026';
     <!-- ───────────── TÜRKÇE ───────────── -->
     <article data-l="tr">
       <h1>Gizlilik Politikası</h1>
-      <p class="upd">Son güncelleme: {updatedTR} · Snake Grow.io: Battle Arena (iOS)</p>
+      <p class="upd">Son güncelleme: {updatedTR} · Snake Grow.io: Battle Arena (iOS ve Android)</p>
       <div class="box">Kısaca: hesap açmanızı istemiyoruz; adınızı, e-postanızı, telefon numaranızı ya da kesin konumunuzu toplamıyoruz. Reklam için Google AdMob, anonim kullanım istatistikleri için Google Analytics for Firebase kullanıyoruz. Verilerinizi satmıyoruz.</div>
 
       <h2>1. Toplanan veriler</h2>
       <ul>
-        <li><b>Reklam kimliği (IDFA):</b> yalnızca iOS'ta izin verirseniz (App Tracking Transparency). Google AdMob tarafından reklam göstermek ve ölçmek için kullanılır.</li>
+        <li><b>Reklam kimliği:</b> iOS'ta IDFA, yalnızca izin verirseniz (App Tracking Transparency); Android'de Google reklam kimliği (Advertising ID). Google AdMob tarafından reklam göstermek ve ölçmek, Google Analytics for Firebase tarafından da analitik için kullanılabilir.</li>
         <li><b>Reklam etkileşimleri:</b> gösterilen ve tıklanan reklamlar, Google AdMob tarafından işlenir.</li>
         <li><b>Kullanım verileri (analitik):</b> Google Analytics for Firebase; uygulama örneği kimliği, oyun içi olaylar (ör. oyun başlangıcı ve bitişi, mod, skor, görünüm satın alma), cihaz modeli, işletim sistemi sürümü, dil ve IP adresinden çıkarılan yaklaşık konum (ülke ya da bölge). Bu veriler kimliğinizle ilişkilendirilmez.</li>
         <li><b>Oyun ilerlemesi:</b> altın, görünümler, skorlar ve ayarlar yalnızca cihazınızda saklanır; sunucumuza gönderilmez.</li>
@@ -75,7 +75,8 @@ const updatedTR = '15 Kasım 2026';
 
       <h2>4. İzinler ve tercihleriniz</h2>
       <ul>
-        <li><b>Takip izni:</b> iOS sizden izin ister. Daha sonra Ayarlar → Gizlilik ve Güvenlik → Takip bölümünden değiştirebilirsiniz.</li>
+        <li><b>Takip izni (iOS):</b> iOS sizden izin ister. Daha sonra Ayarlar → Gizlilik ve Güvenlik → Takip bölümünden değiştirebilirsiniz.</li>
+        <li><b>Reklam kimliği (Android):</b> Ayarlar → Google → Reklamlar bölümünden reklam kimliğinizi sıfırlayabilir ya da silebilirsiniz (menü adları cihaza göre değişebilir).</li>
         <li><b>Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre:</b> kişiselleştirilmiş reklamlardan önce Google'ın onay formu gösterilir. Kararınızı oyunda Ayarlar → Gizlilik seçenekleri üzerinden değiştirebilirsiniz.</li>
         <li>Uygulamayı silmek cihazdaki tüm oyun verilerini kaldırır.</li>
       </ul>
@@ -85,6 +86,7 @@ const updatedTR = '15 Kasım 2026';
         <li>Google AdMob: <a href="https://policies.google.com/privacy" rel="noopener">Google Gizlilik Politikası</a></li>
         <li>Google Analytics for Firebase: <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase gizlilik ve güvenlik</a></li>
         <li>Apple (App Store dağıtımı): <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Gizlilik Politikası</a></li>
+        <li>Google Play (Android dağıtımı): <a href="https://policies.google.com/privacy" rel="noopener">Google Gizlilik Politikası</a></li>
       </ul>
 
       <h2>6. Çocuklar</h2>
@@ -103,12 +105,12 @@ const updatedTR = '15 Kasım 2026';
     <!-- ───────────── ENGLISH ───────────── -->
     <article data-l="en">
       <h1>Privacy Policy</h1>
-      <p class="upd">Last updated: {updated} · Snake Grow.io: Battle Arena (iOS)</p>
+      <p class="upd">Last updated: {updated} · Snake Grow.io: Battle Arena (iOS and Android)</p>
       <div class="box">In short: no account needed; we do not collect your name, email, phone number or precise location. We use Google AdMob for ads and Google Analytics for Firebase for anonymous usage statistics. We do not sell your data.</div>
 
       <h2>1. Data we collect</h2>
       <ul>
-        <li><b>Advertising identifier (IDFA):</b> only if you allow it on iOS (App Tracking Transparency). Used by Google AdMob to show and measure ads.</li>
+        <li><b>Advertising identifier:</b> the IDFA on iOS, only if you allow it (App Tracking Transparency); the Google Advertising ID on Android. Used by Google AdMob to show and measure ads, and may be used by Google Analytics for Firebase for analytics.</li>
         <li><b>Ad interactions:</b> ads shown and tapped, processed by Google AdMob.</li>
         <li><b>Usage data (analytics):</b> Google Analytics for Firebase; an app instance ID, in-game events (for example a run starting or ending, mode, score, a skin purchase), device model, OS version, language and approximate location (country or region derived from the IP address). This data is not linked to your identity.</li>
         <li><b>Game progress:</b> coins, skins, scores and settings are stored on your device only and are not sent to our servers.</li>
@@ -125,7 +127,8 @@ const updatedTR = '15 Kasım 2026';
 
       <h2>4. Permissions and your choices</h2>
       <ul>
-        <li><b>Tracking:</b> iOS asks for your permission. You can change it later in Settings → Privacy &amp; Security → Tracking.</li>
+        <li><b>Tracking (iOS):</b> iOS asks for your permission. You can change it later in Settings → Privacy &amp; Security → Tracking.</li>
+        <li><b>Advertising ID (Android):</b> you can reset or delete your advertising ID in Settings → Google → Ads (menu names vary by device).</li>
         <li><b>EEA, UK and Switzerland:</b> Google's consent form appears before personalised ads. You can change your choice in the game under Settings → Privacy options.</li>
         <li>Deleting the app removes all game data from your device.</li>
       </ul>
@@ -135,6 +138,7 @@ const updatedTR = '15 Kasım 2026';
         <li>Google AdMob: <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a></li>
         <li>Google Analytics for Firebase: <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase privacy and security</a></li>
         <li>Apple (App Store distribution): <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a></li>
+        <li>Google Play (Android distribution): <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a></li>
       </ul>
 
       <h2>6. Children</h2>
