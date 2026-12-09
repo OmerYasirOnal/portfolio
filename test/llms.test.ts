@@ -166,3 +166,28 @@ describe('llmsFullTxt phase-2 content', () => {
     expect(out).toContain('## External writing');
   });
 });
+
+describe('games section', () => {
+  const games = [
+    {
+      title: 'Slip Arrows: Arrow Puzzle',
+      url: 'https://omeryasironal.com/slip-arrows/',
+      line: 'free arrow escape puzzle.',
+      facts: ['Support: onalomer44@gmail.com'],
+    },
+  ];
+  it('llms.txt lists games before projects with the product page URL', () => {
+    const out = llmsTxt({ ...data, games });
+    expect(out).toContain('## Games\n- [Slip Arrows: Arrow Puzzle](https://omeryasironal.com/slip-arrows/): free arrow escape puzzle.');
+    expect(out.indexOf('## Games')).toBeLessThan(out.indexOf('## Projects'));
+  });
+  it('llms-full.txt inlines the facts block', () => {
+    const out = llmsFullTxt({ ...data, games });
+    expect(out).toContain('### Slip Arrows: Arrow Puzzle: facts | https://omeryasironal.com/slip-arrows/');
+    expect(out).toContain('- Support: onalomer44@gmail.com');
+  });
+  it('omits the section when there are no games', () => {
+    expect(llmsTxt(data)).not.toContain('## Games');
+    expect(llmsFullTxt(data)).not.toContain('## Games');
+  });
+});

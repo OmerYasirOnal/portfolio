@@ -28,6 +28,7 @@ import { serviceGroups, processSteps } from '../data/services';
 import { reels, type Reel } from '../data/social';
 import { personJsonLd, webSiteJsonLd, faqPageJsonLd, jsonLdScript } from '../lib/seo';
 import { ogHomePath } from '../lib/og';
+import { APP_STORE_LIVE as SLIP_ARROWS_ON_APP_STORE } from '../data/slip-arrows';
 
 interface Props {
   locale: Locale;
@@ -42,6 +43,20 @@ const all = await getCollection('projects', (e) => !e.data.draft);
 const bySlug = (slug: string) => all.find((e) => e.id === slug)!;
 const clients = ['a2reklam', 'ozsaye', 'parladeniz'].map(bySlug);
 const engineering = ['odak', 'unisum', 'akis'].map(bySlug);
+const games = [
+  {
+    name: 'Slip Arrows',
+    href: locale === 'tr' ? '/slip-arrows/tr/' : '/slip-arrows/',
+    text: SLIP_ARROWS_ON_APP_STORE
+      ? L('Ok kaçış bulmacası: tarayıcıda ve iPhone’da ücretsiz', 'Arrow escape puzzle: free in your browser and on iPhone')
+      : L('Ok kaçış bulmacası: tarayıcıda oyna, iPhone uygulaması yakında', 'Arrow escape puzzle: play in your browser, iPhone app coming soon'),
+  },
+  {
+    name: 'Snake Grow.io',
+    href: '/grow-io/',
+    text: L('Neon yılan arenası, iPhone ve iPad için App Store’da', 'Neon snake arena for iPhone and iPad, on the App Store'),
+  },
+];
 
 const heroWidths = [360, 540, 720, 819];
 const heroSizes = '(min-width: 1024px) 26rem, (min-width: 768px) 36vw, min(20rem, 90vw)';
@@ -347,6 +362,31 @@ const serviceLd = {
                     <a href={localizePath(locale, `/projects/${e.id}`)} class="group grid gap-1 py-4 sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-5">
                       <span class="font-semibold text-fg group-hover:text-accent">{e.data.title}</span>
                       <span class="text-sm text-muted">{locale === 'tr' ? e.data.status_tr : e.data.status_en}</span>
+                      <Icon name="arrow" size={15} class="hidden text-accent sm:block" />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        {/* Own games: product pages (playable web version + App Store) */}
+        <div class="card mt-6 p-6 sm:p-8" data-reveal>
+          <div class="grid gap-6 md:grid-cols-[16rem_1fr]">
+            <div>
+              <p class="label">{L('Oyunlar', 'Games')}</p>
+              <p class="mt-3 text-[0.95rem] leading-relaxed text-muted">
+                {L('Tasarlayıp geliştirdiğim mobil oyunlar.', 'Mobile games I designed and built.')}
+              </p>
+            </div>
+            <ul class="-my-4 divide-y divide-border" role="list">
+              {
+                games.map((g) => (
+                  <li>
+                    <a href={g.href} class="group grid gap-1 py-4 sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-5">
+                      <span class="font-semibold text-fg group-hover:text-accent">{g.name}</span>
+                      <span class="text-sm text-muted">{g.text}</span>
                       <Icon name="arrow" size={15} class="hidden text-accent sm:block" />
                     </a>
                   </li>

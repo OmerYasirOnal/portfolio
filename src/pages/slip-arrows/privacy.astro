@@ -5,8 +5,8 @@
 // src/analytics.ts (no analytics SDK in v1.0; update this page before adding one).
 const site = Astro.site ?? new URL('https://omeryasironal.com');
 const url = new URL('/slip-arrows/privacy/', site).toString();
-const effective = '5 December 2026';
-const effectiveTR = '5 Aralık 2026';
+const effective = '9 December 2026';
+const effectiveTR = '9 Aralık 2026';
 ---
 <!doctype html>
 <html lang="en">
@@ -14,7 +14,7 @@ const effectiveTR = '5 Aralık 2026';
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Privacy Policy · Slip Arrows: Arrow Puzzle</title>
-  <meta name="description" content="Slip Arrows privacy policy: what data the iPhone app and the web version use (ads), why, and how to change your choices." />
+  <meta name="description" content="Slip Arrows privacy policy: what data the iPhone app (ads) and the web version (no ads) use, why, and how to change your choices." />
   <link rel="canonical" href={url} />
   <meta name="theme-color" content="#FFF6EA" />
   <link rel="icon" href="/slip-arrows/icon-180.png" />
@@ -63,7 +63,8 @@ const effectiveTR = '5 Aralık 2026';
         <li><b>Advertising identifier (IDFA):</b> only if you allow it when iOS asks (App Tracking Transparency). Used by Google AdMob to show and measure ads. If you do not allow it, ads are not personalised using the IDFA.</li>
         <li><b>Ad data:</b> Google AdMob processes device and ad interaction data (for example IP address, device model, ads shown and tapped) to deliver ads, limit how often they appear and prevent fraud.</li>
         <li><b>Usage statistics:</b> the app has no analytics SDK. Apple may share aggregated, anonymous App Store and app usage statistics with developers from users who chose to share them with app developers in iOS settings.</li>
-        <li><b>Game progress:</b> level, hints, streak and settings are stored on your device only and are not sent to our servers. We do not run servers that store player data.</li>
+        <li><b>Game progress:</b> levels, stars, coins, Shop items, opened chests, Arrow Run progress, hints, streak and settings are stored on your device only and are not sent to our servers. We do not run servers that store player data.</li>
+        <li><b>Feedback email:</b> if you choose to send a bug report or idea from the game, your Mail app opens a prefilled message that includes the app version, iOS version, device model, level and language. Nothing is sent unless you send that email.</li>
       </ul>
 
       <h2>2. The web version</h2>
@@ -75,7 +76,7 @@ const effectiveTR = '5 Aralık 2026';
       <h2>4. Why we use data</h2>
       <ul>
         <li>To show and measure the ads that keep the game free.</li>
-        <li>To improve the game: which levels are too hard, where players get stuck, and what breaks.</li>
+        <li>To improve the game, from feedback you email us and Apple's aggregate App Store statistics.</li>
       </ul>
 
       <h2>5. Your choices</h2>
@@ -117,7 +118,8 @@ const effectiveTR = '5 Aralık 2026';
         <li><b>Reklam kimliği (IDFA):</b> yalnızca iOS sorduğunda izin verirseniz (App Tracking Transparency). Google AdMob tarafından reklam göstermek ve ölçmek için kullanılır. İzin vermezseniz reklamlar IDFA ile kişiselleştirilmez.</li>
         <li><b>Reklam verileri:</b> Google AdMob, reklam sunmak, gösterim sıklığını sınırlamak ve sahtekârlığı önlemek için cihaz ve reklam etkileşimi verilerini (ör. IP adresi, cihaz modeli, gösterilen ve dokunulan reklamlar) işler.</li>
         <li><b>Kullanım istatistikleri:</b> uygulamada analitik yazılımı yoktur. Apple, iOS ayarlarında geliştiricilerle paylaşmayı seçen kullanıcılardan gelen toplu ve anonim App Store ve kullanım istatistiklerini geliştiriciye gösterebilir.</li>
-        <li><b>Oyun ilerlemesi:</b> seviye, ipuçları, seri ve ayarlar yalnızca cihazınızda saklanır; sunucumuza gönderilmez. Oyuncu verisi saklayan bir sunucumuz yoktur.</li>
+        <li><b>Oyun ilerlemesi:</b> seviyeler, yıldızlar, altınlar, Dükkân öğeleri, açılan sandıklar, Ok Koşusu ilerlemesi, ipuçları, seri ve ayarlar yalnızca cihazınızda saklanır; sunucumuza gönderilmez. Oyuncu verisi saklayan bir sunucumuz yoktur.</li>
+        <li><b>Geri bildirim e-postası:</b> oyundan hata bildirimi ya da öneri göndermeyi seçerseniz Mail uygulamanız uygulama sürümü, iOS sürümü, cihaz modeli, seviye ve dil bilgisini içeren hazır bir ileti açar. Siz o e-postayı göndermedikçe hiçbir şey gönderilmez.</li>
       </ul>
 
       <h2>2. Web sürümü</h2>
@@ -129,7 +131,7 @@ const effectiveTR = '5 Aralık 2026';
       <h2>4. Verileri neden kullanıyoruz</h2>
       <ul>
         <li>Oyunu ücretsiz tutan reklamları göstermek ve ölçmek.</li>
-        <li>Oyunu iyileştirmek: hangi seviyelerin fazla zor olduğunu, oyuncuların nerede takıldığını ve hataları anlamak.</li>
+        <li>Oyunu iyileştirmek; bunu bize e-postayla gönderdiğiniz geri bildirimlerden ve Apple'ın toplu App Store istatistiklerinden yaparız.</li>
       </ul>
 
       <h2>5. Tercihleriniz</h2>

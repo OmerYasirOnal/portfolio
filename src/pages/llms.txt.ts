@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { llmsTxt, type LlmsData } from '../lib/llms';
 import { courseSlugOf, lessonSlugOf, sortLessons } from '../lib/courses';
 import { serviceGroups } from '../data/services';
+import { games } from '../data/games';
 
 export const GET: APIRoute = async ({ site }) => {
   const data = await loadLlmsData(site!.toString());
@@ -29,6 +30,7 @@ export async function loadLlmsData(site: string): Promise<LlmsData> {
   const lessons = await getCollection('lessons');
   return {
     site,
+    games,
     projects: projects.map((p) => ({
       slug: p.id,
       title: p.data.title,

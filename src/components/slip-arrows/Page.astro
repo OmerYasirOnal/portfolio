@@ -1,0 +1,312 @@
+---
+// Slip Arrows product page, shared by /slip-arrows/ (EN) and /slip-arrows/tr/ (TR).
+// Standalone look (not the portfolio layout). All copy and facts live in src/data/slip-arrows.ts.
+// The playable web version is public/slip-arrows/play/ (a copy of the game repo's dist/index.html,
+// refreshed with `node scripts/sync-slip-arrows.mjs`). It loads only when the visitor presses Play,
+// so the 600 KB game and its canvas loop never compete with the page on first paint.
+import {
+  type SaLang,
+  APP_STORE_ID, APP_STORE_URL, APP_STORE_LIVE, SUPPORT_EMAIL, DATE_MODIFIED,
+  PATHS, PRIVACY_PATH, PLAY_PATH, PROJECT_PATHS, PROJECTS_INDEX,
+  NAME, ALT_NAMES, LANGUAGES, SHOTS, POSTER, OG, ICON,
+  meta, definition, availability, webBuildNote, howTo, features, different, faq, featureList, abs,
+} from '../../data/slip-arrows';
+import { jsonLdScript, breadcrumbJsonLd, faqPageJsonLd } from '../../lib/seo';
+
+interface Props { lang: SaLang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const L = (e: string, t: string) => (en ? e : t);
+
+const url = abs(PATHS[lang]);
+const og = abs(OG[lang]);
+const icon = abs(ICON);
+const faqs = faq(lang);
+const title = meta.title[lang];
+const description = meta.description[lang];
+
+const crumbs = [
+  { name: 'omeryasironal.com', url: abs(en ? '/en/' : '/') },
+  { name: L('Projects', 'Projeler'), url: abs(PROJECTS_INDEX[lang]) },
+  { name: 'Slip Arrows', url },
+];
+
+// One @graph: WebPage -> VideoGame/MobileApplication (#app), BreadcrumbList, FAQPage, HowTo.
+const strip = (node: Record<string, unknown>) => {
+  const { ['@context']: _c, ...rest } = node;
+  return rest;
+};
+const app: Record<string, unknown> = {
+  '@type': ['VideoGame', 'MobileApplication'],
+  '@id': `${abs(PATHS.en)}#app`,
+  name: NAME,
+  alternateName: ALT_NAMES,
+  url: abs(PATHS.en),
+  description: definition[lang],
+  image: [og, icon],
+  screenshot: SHOTS.map((s) => ({
+    '@type': 'ImageObject',
+    url: abs(s.src),
+    width: s.w,
+    height: s.h,
+    caption: s.alt[lang],
+  })),
+  operatingSystem: 'iOS',
+  gamePlatform: ['iPhone', 'Web browser'],
+  applicationCategory: 'GameApplication',
+  genre: ['Puzzle', 'Logic', 'Casual'],
+  playMode: 'SinglePlayer',
+  inLanguage: LANGUAGES.map((l) => l.code),
+  isAccessibleForFree: true,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    ...(APP_STORE_LIVE ? { availability: 'https://schema.org/InStock', url: APP_STORE_URL } : {}),
+  },
+  featureList: featureList(lang),
+  author: { '@id': 'https://omeryasironal.com/#person' },
+  publisher: { '@id': 'https://omeryasironal.com/#person' },
+};
+if (APP_STORE_LIVE) {
+  app.installUrl = APP_STORE_URL;
+  app.sameAs = [APP_STORE_URL];
+}
+const breadcrumb = { ...strip(breadcrumbJsonLd(crumbs)), '@id': `${url}#breadcrumb` };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { '@id': 'https://omeryasironal.com/#website' },
+      about: { '@id': `${abs(PATHS.en)}#app` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: og, width: OG.w, height: OG.h },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      dateModified: DATE_MODIFIED,
+    },
+    app,
+    breadcrumb,
+    { ...strip(faqPageJsonLd(faqs.map((f) => ({ question: f.q, answer: f.a })))), '@id': `${url}#faq` },
+    {
+      '@type': 'HowTo',
+      '@id': `${url}#howto`,
+      name: L('How to play Slip Arrows', 'Slip Arrows nasıl oynanır'),
+      inLanguage: lang,
+      step: howTo.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s[lang] })),
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="keywords" content={meta.keywords[lang]} />
+  <link rel="canonical" href={url} />
+  <link rel="alternate" hreflang="en" href={abs(PATHS.en)} />
+  <link rel="alternate" hreflang="tr" href={abs(PATHS.tr)} />
+  <link rel="alternate" hreflang="x-default" href={abs(PATHS.en)} />
+  <meta name="theme-color" content="#FFF6EA" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="omeryasironal.com" />
+  <meta property="og:locale" content={en ? 'en_US' : 'tr_TR'} />
+  <meta property="og:locale:alternate" content={en ? 'tr_TR' : 'en_US'} />
+  <meta property="og:title" content={meta.ogTitle[lang]} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content={String(OG.w)} />
+  <meta property="og:image:height" content={String(OG.h)} />
+  <meta property="og:image:alt" content={meta.ogAlt[lang]} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={meta.ogTitle[lang]} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={og} />
+  <meta name="twitter:image:alt" content={meta.ogAlt[lang]} />
+  <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
+  <link rel="icon" href="/slip-arrows/icon-180.png" />
+  <link rel="apple-touch-icon" href="/slip-arrows/icon-180.png" />
+  <script type="application/ld+json" set:html={jsonLdScript(jsonLd)} />
+  <style is:inline>
+    :root{--bg:#FFF6EA;--card:#FFFFFF;--ink:#3B3355;--mute:#6E6688;--coral:#FF7A59;--coral-d:#C4492E;--teal:#15AABF;--line:#EADFCF}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--bg);scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--coral-d)}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+    header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:800}
+    .brand img{width:40px;height:40px;border-radius:10px}
+    .lang{display:flex;gap:6px}
+    .lang a{border:1.5px solid var(--line);color:var(--mute);border-radius:999px;padding:6px 12px;font-weight:700;text-decoration:none;font-size:14px}
+    .lang a[aria-current="page"]{border-color:var(--coral);color:var(--coral-d)}
+    nav.crumbs{font-size:13px;color:var(--mute);margin-bottom:10px}
+    nav.crumbs a{color:var(--mute)}
+    nav.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+    nav.crumbs li+li::before{content:"›";margin-right:6px}
+    .hero{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start;padding:16px 0 36px}
+    .play{position:relative;width:100%;max-width:400px;aspect-ratio:9/17;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(59,51,85,.18);background:var(--bg);margin:0 auto}
+    .play iframe{border:0;width:100%;height:100%;display:block}
+    .play img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+    .play .go{position:absolute;inset:auto 0 0 0;display:flex;justify-content:center;padding:0 0 22%;}
+    .play .go a{background:var(--coral);color:#fff;font-weight:800;font-size:18px;text-decoration:none;padding:16px 26px;border-radius:18px;box-shadow:0 10px 28px rgba(255,122,89,.45)}
+    .webnote{max-width:400px;margin:10px auto 0;color:var(--mute);font-size:13px}
+    h1{font-size:clamp(32px,4.8vw,50px);line-height:1.08;font-weight:900;letter-spacing:-.5px}
+    h1 .c{color:var(--coral)}
+    .lead{margin-top:14px;font-size:18px;max-width:34em}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:16px;font-weight:800;text-decoration:none}
+    .btn.primary{background:var(--coral);color:#fff;box-shadow:0 10px 28px rgba(255,122,89,.35)}
+    .btn.soon{background:#fff;color:var(--mute);border:1.5px dashed #D8CCBA;cursor:default}
+    .btn.ghost{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+    .note{margin-top:10px;color:var(--mute);font-size:15px}
+    section{padding:36px 0}
+    h2{font-size:clamp(24px,3.2vw,32px);font-weight:900;margin-bottom:16px}
+    ol.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+    ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 58px;position:relative}
+    ol.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+    .card h3{font-size:17px;margin-bottom:4px}
+    .card p{color:var(--mute);font-size:15px}
+    .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+    .shots figure{flex:0 0 auto;width:220px;scroll-snap-align:start}
+    .shots img{width:220px;height:auto;border-radius:18px;box-shadow:0 0 0 1px var(--line);display:block}
+    .shots figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+    ul.diff{list-style:none;display:grid;gap:10px}
+    ul.diff li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 44px;position:relative}
+    ul.diff li::before{content:"";position:absolute;left:16px;top:19px;width:14px;height:8px;border-left:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(-45deg)}
+    .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+    .faq summary{cursor:pointer;font-weight:700}
+    .faq p{color:var(--mute);margin-top:8px}
+    footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 40px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+    footer a{color:var(--mute)}
+    @media (max-width:860px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:520px){.grid{grid-template-columns:1fr}.play{max-width:340px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href={PATHS[lang]}><img src="/slip-arrows/icon-180.png" alt={L('Slip Arrows icon', 'Slip Arrows ikonu')} width="40" height="40" />Slip Arrows</a>
+      <nav class="lang" aria-label={L('Language', 'Dil')}>
+        <a href={PATHS.en} hreflang="en" lang="en" aria-current={en ? 'page' : undefined}>EN</a>
+        <a href={PATHS.tr} hreflang="tr" lang="tr" aria-current={en ? undefined : 'page'}>TR</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <nav class="crumbs" aria-label={L('Breadcrumb', 'Konum')}>
+            <ol>
+              {crumbs.map((c, i) => (
+                <li>{i < crumbs.length - 1 ? <a href={new URL(c.url).pathname}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+              ))}
+            </ol>
+          </nav>
+          <h1>{en ? <>Slip Arrows: <span class="c">arrow escape</span> puzzle</> : <>Slip Arrows: <span class="c">ok kaçış</span> bulmacası</>}</h1>
+          <p class="lead">{definition[lang]}</p>
+          <p class="note">{availability[lang]}</p>
+          <div class="cta">
+            <a class="btn primary" href={PLAY_PATH} data-play>{L('Play in your browser', 'Tarayıcıda oyna')}</a>
+            {APP_STORE_LIVE ? (
+              <a class="btn ghost" href={APP_STORE_URL} rel="noopener">{L('Download on the App Store', "App Store'dan indir")}</a>
+            ) : (
+              <span class="btn soon" aria-disabled="true">{L('Coming soon to the App Store', "Yakında App Store'da")}</span>
+            )}
+            <a class="btn ghost" href="#how">{L('How to play', 'Nasıl oynanır')}</a>
+          </div>
+        </div>
+        <div>
+          <div class="play" id="play">
+            <img src={POSTER.src} width={400} height={Math.round((POSTER.h * 400) / POSTER.w)} alt={L('Slip Arrows level board with colored arrows, hearts and a hint button', 'Renkli oklar, canlar ve ipucu düğmesiyle bir Slip Arrows seviye tahtası')} fetchpriority="high" decoding="async" />
+            <div class="go"><a href={PLAY_PATH} data-play>{L('▶ Play in your browser', '▶ Tarayıcıda oyna')}</a></div>
+          </div>
+          {webBuildNote && <p class="webnote">{webBuildNote[lang]}</p>}
+        </div>
+      </div>
+
+      <section id="how">
+        <h2>{L('How to play', 'Nasıl oynanır')}</h2>
+        <ol class="steps">
+          {howTo.map((s) => <li>{s[lang]}</li>)}
+        </ol>
+      </section>
+
+      <section id="features">
+        <h2>{L('Features', 'Özellikler')}</h2>
+        <div class="grid">
+          {features.map((f) => (
+            <div class="card"><h3>{f.h[lang]}</h3><p>{f.p[lang]}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section id="screenshots">
+        <h2>{L('Screenshots', 'Ekran görüntüleri')}</h2>
+        <div class="shots">
+          {SHOTS.map((s) => (
+            <figure>
+              <img src={s.src} width={s.w} height={s.h} alt={s.alt[lang]} loading="lazy" decoding="async" />
+              <figcaption>{s.alt[lang]}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section id="different">
+        <h2>{L('What makes Slip Arrows different', "Slip Arrows'u farklı kılan ne")}</h2>
+        <ul class="diff">
+          {different.map((d) => <li>{d[lang]}</li>)}
+        </ul>
+      </section>
+
+      <section class="faq" id="faq">
+        <h2>{L('Frequently asked questions', 'Sık sorulanlar')}</h2>
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Ömer Yasir Önal</span>
+      <span>
+        <a href={PRIVACY_PATH}>{L('Privacy', 'Gizlilik')}</a> ·
+        <a href={`mailto:${SUPPORT_EMAIL}`}>{L('Support', 'Destek')}: {SUPPORT_EMAIL}</a> ·
+        <a href={PROJECT_PATHS[lang]}>{L('How it was built', 'Nasıl geliştirildi')}</a> ·
+        <a href="/grow-io/">{L('More games: Snake Grow.io', 'Diğer oyun: Snake Grow.io')}</a> ·
+        <a href={en ? '/en/' : '/'}>omeryasironal.com</a>
+      </span>
+    </footer>
+  </div>
+  <script is:inline define:vars={{ playTitle: L('Play Slip Arrows', "Slip Arrows'u oyna"), playPath: PLAY_PATH }}>
+    (function () {
+      var box = document.getElementById('play');
+      function load(e) {
+        if (e) e.preventDefault();
+        if (!box || box.querySelector('iframe')) { box && box.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+        var f = document.createElement('iframe');
+        f.src = playPath; f.title = playTitle;
+        box.innerHTML = ''; box.appendChild(f);
+        box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        try { f.focus(); } catch (_) {}
+      }
+      document.querySelectorAll('[data-play]').forEach(function (a) { a.addEventListener('click', load); });
+      if (location.hash === '#play') load();
+    })();
+  </script>
+</body>
+</html>

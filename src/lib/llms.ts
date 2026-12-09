@@ -59,8 +59,19 @@ export interface LlmsService {
   items: string[];
   note?: string;
 }
+/** A shipped or upcoming game with its own product page (llms.txt "## Games"). */
+export interface LlmsGame {
+  title: string;
+  /** Absolute product page URL. */
+  url: string;
+  /** One-line summary for llms.txt. */
+  line: string;
+  /** Plain facts for llms-full.txt (optional). */
+  facts?: string[];
+}
 export interface LlmsData {
   site: string;
+  games?: LlmsGame[];
   projects: LlmsProject[];
   writing: LlmsWriting[];
   publications: LlmsPublication[];
@@ -88,6 +99,11 @@ export function llmsTxt(data: LlmsData): string {
     lines.push(`- [${sv.name}](${abs(site, sv.path)}) (${sv.group}): ${sv.summary}`);
   }
   lines.push('');
+  if (data.games?.length) {
+    lines.push('## Games');
+    for (const g of data.games) lines.push(`- [${g.title}](${g.url}): ${g.line}`);
+    lines.push('');
+  }
   lines.push('## Projects');
   for (const p of data.projects) {
     lines.push(`- [${p.title}](${abs(site, `/en/projects/${p.slug}/`)}): ${p.tagline}`);
@@ -179,6 +195,15 @@ export function llmsFullTxt(data: LlmsData): string {
     if (sv.items.length) s.push(`Includes: ${sv.items.join('; ')}`);
     if (sv.note) s.push(`Note: ${sv.note}`);
     s.push('');
+  }
+  if (data.games?.length) {
+    s.push('## Games');
+    for (const g of data.games) {
+      s.push(`### ${g.title}: facts | ${g.url}`);
+      s.push(g.line);
+      for (const f of g.facts ?? []) s.push(`- ${f}`);
+      s.push('');
+    }
   }
   s.push('## Projects');
   for (const p of data.projects) {

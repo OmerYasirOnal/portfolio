@@ -4,6 +4,7 @@
  * route across locales.
  */
 import { altLocalePath, t, type Locale } from '../data/i18n';
+import { withTrailingSlash } from '../lib/seo';
 
 interface Props {
   locale: Locale;
@@ -15,8 +16,8 @@ interface Props {
 const { locale, path, class: className = '' } = Astro.props;
 
 const twin = altLocalePath(locale, path);
-const trPath = locale === 'tr' ? path : twin;
-const enPath = locale === 'en' ? path : twin;
+const trPath = withTrailingSlash(locale === 'tr' ? path : twin);
+const enPath = withTrailingSlash(locale === 'en' ? path : twin);
 
 const segments = [
   {
