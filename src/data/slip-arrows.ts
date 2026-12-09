@@ -16,7 +16,7 @@ type T = Record<SaLang, string>;
 export const APP_STORE_ID = '6843277882';
 export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 export const APP_STORE_LIVE = false;
-export const WEB_BUILD_FULL = false;
+export const WEB_BUILD_FULL = true;
 export const SUPPORT_EMAIL = 'onalomer44@gmail.com';
 export const DATE_MODIFIED = '2026-12-09';
 
