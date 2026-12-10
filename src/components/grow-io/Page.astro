@@ -1,0 +1,292 @@
+---
+// Snake Grow.io product page, shared by /grow-io/ (EN) and /grow-io/tr/ (TR).
+// Standalone neon look (not the portfolio layout). All copy and facts live in src/data/grow-io.ts.
+// One language per URL (hreflang en / tr / x-default), no client-side language switching.
+import {
+  type GiLang,
+  APP_STORE_ID, APP_STORE_URL, SUPPORT_EMAIL, VERSION, VERSION_DATE, DATE_MODIFIED, MIN_IOS, AGE_RATING, V16_LIVE,
+  PATHS, PRIVACY_PATH, HOME_PATHS, OTHER_GAME_PATHS,
+  NAME, ALT_NAMES, LANGUAGES, COVER, ICON, SHOTS, SHOT_W, SHOT_H, shotSrc,
+  meta, badge, definition, different, howTo, features, v16, facts, faq, featureList,
+  versionDateText, modifiedDateText, abs,
+} from '../../data/grow-io';
+import { jsonLdScript, breadcrumbJsonLd, faqPageJsonLd } from '../../lib/seo';
+
+interface Props { lang: GiLang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const L = (e: string, t: string) => (en ? e : t);
+
+const url = abs(PATHS[lang]);
+const appId = `${abs(PATHS.en)}#app`;
+const personId = 'https://omeryasironal.com/#person';
+const cover = abs(COVER.src[lang]);
+const faqs = faq(lang);
+const title = meta.title[lang];
+const description = meta.description[lang];
+
+const crumbs = [
+  { name: 'omeryasironal.com', url: abs(HOME_PATHS[lang]) },
+  { name: 'Snake Grow.io', url },
+];
+
+const strip = (node: Record<string, unknown>) => {
+  const { ['@context']: _c, ...rest } = node;
+  return rest;
+};
+// One @graph: WebPage -> VideoGame/MobileApplication (#app), Person, BreadcrumbList, FAQPage.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { '@id': 'https://omeryasironal.com/#website' },
+      about: { '@id': appId },
+      primaryImageOfPage: { '@type': 'ImageObject', url: cover, width: COVER.w, height: COVER.h },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      dateModified: DATE_MODIFIED,
+    },
+    {
+      '@type': ['VideoGame', 'MobileApplication'],
+      '@id': appId,
+      name: NAME,
+      alternateName: ALT_NAMES,
+      url: abs(PATHS.en),
+      description: definition[lang],
+      image: [cover, abs(ICON)],
+      screenshot: SHOTS.map((s) => ({
+        '@type': 'ImageObject',
+        url: abs(shotSrc(lang, s.id)),
+        width: SHOT_W,
+        height: SHOT_H,
+        caption: s.alt[lang],
+      })),
+      operatingSystem: `iOS ${MIN_IOS} or later`,
+      gamePlatform: ['iPhone', 'iPad'],
+      applicationCategory: 'GameApplication',
+      applicationSubCategory: 'Action',
+      genre: ['Action', 'Casual', 'Arcade'],
+      playMode: 'SinglePlayer',
+      numberOfPlayers: { '@type': 'QuantitativeValue', value: 1 },
+      contentRating: `App Store ${AGE_RATING}`,
+      inLanguage: LANGUAGES.map((l) => l.code),
+      softwareVersion: VERSION,
+      dateModified: VERSION_DATE,
+      isAccessibleForFree: true,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: APP_STORE_URL,
+      },
+      featureList: featureList(lang),
+      installUrl: APP_STORE_URL,
+      sameAs: [APP_STORE_URL],
+      author: { '@id': personId },
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Ömer Yasir Önal',
+      url: 'https://omeryasironal.com/',
+    },
+    { ...strip(breadcrumbJsonLd(crumbs)), '@id': `${url}#breadcrumb` },
+    { ...strip(faqPageJsonLd(faqs.map((f) => ({ question: f.q, answer: f.a })))), '@id': `${url}#faq` },
+  ],
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="keywords" content={meta.keywords[lang]} />
+  <link rel="canonical" href={url} />
+  <link rel="alternate" hreflang="en" href={abs(PATHS.en)} />
+  <link rel="alternate" hreflang="tr" href={abs(PATHS.tr)} />
+  <link rel="alternate" hreflang="x-default" href={abs(PATHS.en)} />
+  <meta name="theme-color" content="#070714" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="omeryasironal.com" />
+  <meta property="og:locale" content={en ? 'en_US' : 'tr_TR'} />
+  <meta property="og:locale:alternate" content={en ? 'tr_TR' : 'en_US'} />
+  <meta property="og:title" content={meta.ogTitle[lang]} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={cover} />
+  <meta property="og:image:width" content={String(COVER.w)} />
+  <meta property="og:image:height" content={String(COVER.h)} />
+  <meta property="og:image:alt" content={meta.ogAlt[lang]} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={meta.ogTitle[lang]} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={cover} />
+  <meta name="twitter:image:alt" content={meta.ogAlt[lang]} />
+  <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
+  <link rel="icon" href={ICON} />
+  <link rel="apple-touch-icon" href={ICON} />
+  <script type="application/ld+json" set:html={jsonLdScript(jsonLd)} />
+  <style is:inline>
+    :root{--bg:#070714;--card:#10102a;--cyan:#18e0ff;--lime:#76ff03;--pink:#ff4081;--gold:#ffd600;--text:#e8ecff;--mute:#9aa3c7;--line:#23264d}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--bg);scroll-behavior:smooth}
+    body{background:radial-gradient(ellipse 80% 50% at 50% 0%,#1a1446 0%,var(--bg) 60%) fixed;color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--cyan)}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.3px}
+    .brand img{width:40px;height:40px;border-radius:10px}
+    .lang{display:flex;gap:6px}
+    .lang a{border:1.5px solid #2c2f5a;color:var(--mute);border-radius:999px;padding:6px 12px;font-weight:700;text-decoration:none;font-size:14px}
+    .lang a[aria-current="page"]{border-color:var(--cyan);color:var(--cyan)}
+    nav.crumbs{font-size:13px;color:var(--mute);margin-bottom:12px}
+    nav.crumbs a{color:var(--mute)}
+    nav.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+    nav.crumbs li+li::before{content:"›";margin-right:6px}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:20px 0 40px}
+    h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;font-weight:900;letter-spacing:-.5px}
+    h1 .g{background:linear-gradient(90deg,var(--cyan),#fff 50%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .tag{display:inline-block;margin-bottom:14px;padding:6px 12px;border-radius:999px;background:#ff408122;border:1px solid var(--pink);color:#ffd1e3;font-weight:700;font-size:13px}
+    .lead{margin-top:16px;color:var(--mute);font-size:18px;max-width:34em}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none}
+    .btn.primary{background:var(--cyan);color:#041018;box-shadow:0 0 28px #18e0ff66}
+    .btn.ghost{border:1.5px solid #2c2f5a;color:var(--text)}
+    .heroimg{border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #2a2d58,0 30px 80px #000a,0 0 60px #18e0ff33}
+    .heroimg img{display:block;width:100%;height:auto}
+    section{padding:40px 0}
+    h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+    .card h3{font-size:18px;margin-bottom:6px}
+    .card p{color:var(--mute);font-size:15px}
+    .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:currentColor;box-shadow:0 0 12px currentColor}
+    dl.facts{display:grid;grid-template-columns:max-content 1fr;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+    dl.facts dt,dl.facts dd{padding:11px 18px;border-top:1px solid var(--line)}
+    dl.facts dt:first-of-type,dl.facts dt:first-of-type+dd{border-top:0}
+    dl.facts dt{font-weight:800;color:var(--text)}
+    dl.facts dd{color:var(--mute)}
+    .diff{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:18px;padding:20px 22px;color:var(--mute);font-size:17px}
+    ol.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 56px;position:relative;color:var(--mute)}
+    ol.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--cyan);color:#041018;font-weight:800;display:grid;place-items:center;font-size:15px}
+    ul.new{list-style:none;display:grid;gap:8px;margin-top:6px}
+    .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+    .shots img{flex:0 0 auto;width:220px;height:auto;border-radius:18px;scroll-snap-align:start;box-shadow:0 0 0 1px #2a2d58}
+    .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+    .faq summary{cursor:pointer;font-weight:700}
+    .faq p{color:var(--mute);margin-top:8px}
+    .updated{color:var(--mute);font-size:14px;margin-top:14px}
+    footer{border-top:1px solid #1d2044;margin-top:30px;padding:26px 0 40px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+    footer a{color:var(--mute)}
+    @media (max-width:820px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}ol.steps{grid-template-columns:1fr}}
+    @media (max-width:520px){.grid{grid-template-columns:1fr}.shots img{width:180px}dl.facts{grid-template-columns:1fr}dl.facts dd{border-top:0;padding-top:0}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href={PATHS[lang]}><img src={ICON} alt={L('Snake Grow.io app icon', 'Snake Grow.io uygulama ikonu')} width="40" height="40" />Snake Grow.io</a>
+      <nav class="lang" aria-label={L('Language', 'Dil')}>
+        <a href={PATHS.en} hreflang="en" lang="en" aria-current={en ? 'page' : undefined}>EN</a>
+        <a href={PATHS.tr} hreflang="tr" lang="tr" aria-current={en ? undefined : 'page'}>TR</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <nav class="crumbs" aria-label={L('Breadcrumb', 'Konum')}>
+            <ol>
+              {crumbs.map((c, i) => (
+                <li>{i < crumbs.length - 1 ? <a href={new URL(c.url).pathname}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+              ))}
+            </ol>
+          </nav>
+          <span class="tag">{badge[lang]}</span>
+          <h1>{en ? <>Snake Grow.io: grow into <span class="g">a giant</span> in the neon arena</> : <>Snake Grow.io: neon arenada <span class="g">dev bir yılana dönüş</span></>}</h1>
+          <p class="lead">{definition[lang]}</p>
+          <div class="cta">
+            <a class="btn primary" href={APP_STORE_URL} rel="noopener">{L('Download free on the App Store', "App Store'dan ücretsiz indir")}</a>
+            <a class="btn ghost" href="#facts">{L('Quick facts', 'Kısa bilgiler')}</a>
+          </div>
+        </div>
+        <div class="heroimg">
+          <img src={COVER.src[lang]} width={COVER.w} height={COVER.h} alt={meta.ogAlt[lang]} fetchpriority="high" decoding="async" />
+        </div>
+      </div>
+
+      <section id="facts">
+        <h2>{L('Snake Grow.io at a glance', 'Bir bakışta Snake Grow.io')}</h2>
+        <dl class="facts">
+          {facts(lang).map((f) => (<><dt>{f.k}</dt><dd>{f.v}</dd></>))}
+          <dt>{L('Version', 'Sürüm')}</dt>
+          <dd>{VERSION}, {L('released', 'yayın tarihi')} <time datetime={VERSION_DATE}>{versionDateText(lang)}</time></dd>
+        </dl>
+      </section>
+
+      <section id="different">
+        <h2>{L('What makes Snake Grow.io different', "Snake Grow.io'yu farklı kılan ne")}</h2>
+        <p class="diff">{different[lang]}</p>
+      </section>
+
+      <section id="features">
+        <h2>{L("What's inside", 'Oyunda neler var')}</h2>
+        <div class="grid">
+          {features.map((f) => (
+            <div class="card"><h3><span class="dot" style={`color:${f.color}`}></span>{f.h[lang]}</h3><p>{f.p[lang]}</p></div>
+          ))}
+        </div>
+        {V16_LIVE && (
+          <>
+            <h3 style="margin-top:22px">{L('New in 1.6', "1.6'da yeni")}</h3>
+            <ul class="new">{v16.map((x) => <li>{x[lang]}</li>)}</ul>
+          </>
+        )}
+      </section>
+
+      <section id="how">
+        <h2>{L('How to play', 'Nasıl oynanır')}</h2>
+        <ol class="steps">{howTo.map((s) => <li>{s[lang]}</li>)}</ol>
+      </section>
+
+      <section id="screenshots">
+        <h2>{L('Screenshots', 'Ekran görüntüleri')}</h2>
+        <div class="shots">
+          {SHOTS.map((s) => <img src={shotSrc(lang, s.id)} width={SHOT_W} height={SHOT_H} loading="lazy" decoding="async" alt={s.alt[lang]} />)}
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <h2>{L('Frequently asked questions', 'Sık sorulanlar')}</h2>
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+        <p class="updated">{L('Page updated', 'Sayfa güncellendi')}: <time datetime={DATE_MODIFIED}>{modifiedDateText(lang)}</time></p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 AKIS Games · Ömer Yasir Önal</span>
+      <span>
+        <a href={PRIVACY_PATH}>{L('Privacy', 'Gizlilik')}</a> ·
+        <a href={`mailto:${SUPPORT_EMAIL}`}>{L('Support', 'Destek')}</a> ·
+        <a href={OTHER_GAME_PATHS[lang]}>{L('More games: Slip Arrows', 'Diğer oyun: Slip Arrows')}</a> ·
+        <a href={HOME_PATHS[lang]}>omeryasironal.com</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

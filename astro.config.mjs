@@ -6,7 +6,10 @@ import sitemap from '@astrojs/sitemap';
 // Standalone bilingual product pages outside the /en/ mirror: the sitemap i18n option only pairs
 // "/x" with "/en/x", so these EN/TR pairs get their hreflang links here (EN is x-default).
 const SITE = 'https://omeryasironal.com';
-const PRODUCT_PAIRS = [{ en: `${SITE}/slip-arrows/`, tr: `${SITE}/slip-arrows/tr/` }];
+const PRODUCT_PAIRS = [
+  { en: `${SITE}/slip-arrows/`, tr: `${SITE}/slip-arrows/tr/` },
+  { en: `${SITE}/grow-io/`, tr: `${SITE}/grow-io/tr/` },
+];
 
 export default defineConfig({
   // updated when domain attaches

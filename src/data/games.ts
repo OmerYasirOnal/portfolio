@@ -4,11 +4,13 @@
  */
 import type { LlmsGame } from '../lib/llms';
 import * as sa from './slip-arrows';
+import * as gi from './grow-io';
 
 export const GROW_IO = {
-  title: 'Snake Grow.io: Battle Arena',
-  path: '/grow-io/',
-  appStoreUrl: 'https://apps.apple.com/app/id6762146110',
+  title: gi.NAME,
+  path: gi.PATHS.en,
+  paths: gi.PATHS,
+  appStoreUrl: gi.APP_STORE_URL,
 };
 
 export const games: LlmsGame[] = [
@@ -19,15 +21,9 @@ export const games: LlmsGame[] = [
     facts: sa.factLines,
   },
   {
-    title: GROW_IO.title,
-    url: sa.abs(GROW_IO.path),
-    line: `neon snake arena game for iPhone and iPad: eat, grow, cut off AI rivals, take down the King and the Boss; plays offline. On the App Store: ${GROW_IO.appStoreUrl}`,
-    facts: [
-      `Product page: ${sa.abs(GROW_IO.path)}`,
-      `App Store: ${GROW_IO.appStoreUrl}`,
-      'Platforms: iPhone and iPad',
-      `Privacy policy: ${sa.abs('/grow-io/privacy/')}`,
-      'Developer: Ömer Yasir Önal (Istanbul, Türkiye)',
-    ],
+    title: gi.NAME,
+    url: gi.abs(gi.PATHS.en),
+    line: gi.llmsLine,
+    facts: gi.factLines,
   },
 ];
