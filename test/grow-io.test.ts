@@ -31,12 +31,15 @@ describe('grow.io facts', () => {
   it('never uses em dashes, "best" claims, an ad-free claim or false game claims', () => {
     for (const lang of both) {
       const t = allText(lang);
-      expect(t).not.toMatch(/—/);
+      expect(t).not.toMatch(/[\u2014\u2013]/); // no em or en dashes
       expect(t).not.toMatch(/\bbest\b(?! scores)/i);
       expect(t).not.toMatch(/ad-free|no ads|reklamsız/i);
       expect(t).not.toMatch(/ghost|hayalet/i); // there is no ghost power-up
       expect(t).not.toMatch(/Google Play'de (mevcut|indir)|on Google Play now|available on Google Play/i);
       expect(t).not.toMatch(/Game Center|online leaderboard is|çevrim içi skor tablosu var/i);
+      // the app sends analytics and loads ads when online: "no network calls" would be false
+      expect(t).not.toMatch(/no network calls|ağ bağlantısı kurmaz/i);
+      expect(gi.faq(lang).map((f) => f.a).join(' ')).toMatch(/Google Analytics for Firebase/);
     }
     expect(gi.facts('en').find((f) => f.k === 'Ads')?.v).toMatch(/No banner/);
   });

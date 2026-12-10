@@ -11,7 +11,9 @@
  * - bonus zones x1.2 to x2.5: ZONE_TYPES; combo up to x2: comboMult; pads: PAD_FX
  * - 38 skins, 4 hero skins (Samurai, Orbit, Kraken, Jet) and their powers: SKINS, HERO_POWERS
  * - boost: double-tap and hold or a second finger (guide text); 2x speed on a fuel bar, no length cost
- * - offline: no fetch / XHR / WebSocket in the game; scores saved on the device (localStorage)
+ * - offline: no fetch / XHR / WebSocket in the game; scores saved on the device (localStorage).
+ *   The host app still loads ads and sends Google Analytics for Firebase events when online
+ *   (src/analytics.ts, privacy policy), so never write "makes no network calls".
  * - no in-app purchases; ads: interstitial, rewarded, app open, no banner (src/adService.ts, adPolicy.ts)
  * - iPhone and iPad (app.json supportsTablet); iOS 15.1+, age rating 4+, price free (App Store lookup)
  * Android is in closed testing only: never say it is on Google Play.
@@ -72,7 +74,7 @@ export const ICON = '/grow-io/icon.png';
 export const SHOTS: { id: string; alt: T }[] = [
   { id: '1_cover', alt: { en: 'A long neon snake racing across the arena as the King arrives', tr: 'Kral arenaya gelirken neon arenada hızla ilerleyen uzun bir yılan' } },
   { id: '2_heroes', alt: { en: 'Skins screen with the Kraken hero skin selected and its power explained', tr: 'Kraken kahraman görünümü seçili, gücü açıklanmış görünüm ekranı' } },
-  { id: '3_king', alt: { en: 'The King, the longest rival snake, enters the arena and is worth +500 score', tr: 'En uzun rakip yılan Kral arenaya giriyor, +500 skor değerinde' } },
+  { id: '3_king', alt: { en: 'The King, a giant rival snake, enters the arena and is worth +500 score', tr: 'Dev rakip yılan Kral arenaya giriyor, +500 skor değerinde' } },
   { id: '4_events', alt: { en: 'Treasure and food rain alerts next to blue arrow speed pads', tr: 'Mavi oklu hız pistlerinin yanında hazine ve yem yağmuru uyarıları' } },
   { id: '5_zones', alt: { en: 'A snake grazing inside a bonus zone that multiplies the food it eats', tr: 'Yediği yemi katlayan bir bonus bölgesinde beslenen yılan' } },
   { id: '6_boss', alt: { en: 'Boss incoming: a giant striped boss snake enters the arena', tr: 'Boss geliyor: dev çizgili boss yılanı arenaya giriyor' } },
@@ -114,7 +116,7 @@ export const definition: T = {
 /** The differentiator paragraph ("unlike typical snake .io games"). */
 export const different: T = {
   en: 'Unlike typical snake .io games, Snake Grow.io is built to play alone, anywhere. Every rival is a computer-controlled snake, so there is no lag, no online cheaters and no waiting for a server, and the whole game plays offline. On top of the endless arena it adds 7 chapters with goals (collect eggs or gems, reach a length, take down rivals or the King), 4 hero skins with real powers, bonus zones that multiply what you eat by x1.2 to x2.5, and a King and a Boss to hunt.',
-  tr: "Diğer yılan .io oyunlarından farkı: Snake Grow.io tek başına, her yerde oynamak için yapıldı. Bütün rakipler bilgisayarın yönettiği yılanlar; gecikme, çevrim içi hileci ya da sunucu beklemek yok, oyunun tamamı internetsiz oynanır. Sonsuz arenanın üstüne hedefleri olan 7 bölüm (yumurta ya da mücevher topla, belli bir uzunluğa ulaş, rakipleri ya da Kral'ı devir), gerçek güçleri olan 4 kahraman görünüm, yediğini x1.2 ile x2.5 arası katlayan bonus bölgeler, avlanacak bir Kral ve bir Boss ekler.",
+  tr: "Diğer yılan .io oyunlarından farkı: Snake Grow.io tek başına, her yerde oynamak için yapıldı. Bütün rakipler bilgisayarın yönettiği yılanlar; gecikme, çevrim içi hileci ya da sunucu beklemek yok, oyunun tamamı internetsiz oynanır. Sonsuz arenanın üstüne hedefleri olan 7 bölüm (yumurta ya da elmas topla, belli bir uzunluğa ulaş, rakipleri ya da Kral'ı devir), gerçek güçleri olan 4 kahraman görünüm, yediğini x1.2 ile x2.5 arası katlayan bonus bölgeler, avlanacak bir Kral ve bir Boss ekler.",
 };
 
 /** Short "how to play" steps (the in-game guide). */
@@ -218,7 +220,7 @@ export function faq(lang: GiLang): GiFaq[] {
         { q: 'Is Snake Grow.io free?', a: 'Yes. It is free to download and free to play, and there are no in-app purchases. Coins are earned in the game; nothing is sold. The game shows ads.' },
         { q: 'Does Snake Grow.io have ads?', a: 'Yes. An ad can appear when you leave the end-of-run screen: never on your first run of a session, never after a run in which you chose a rewarded video, and usually only after every second run (or after one long run). Rewarded videos are always optional: continue a run, double the coins from a run, get bonus coins, try a skin for the next run or save your daily streak. An ad may also show when you come back to the app after a while. There are no banner ads.' },
         { q: 'How do you boost in Snake Grow.io?', a: `${boost}Boost doubles your speed and runs on a fuel bar that refills by itself, so it does not cost you length. The Jet hero skin makes the fuel last twice as long.` },
-        { q: 'Can I play Snake Grow.io offline?', a: 'Yes. The game makes no network calls, so it plays on a plane, on the subway or anywhere without Wi-Fi. Only ads need a connection. Your scores and progress are saved on your device.' },
+        { q: 'Can I play Snake Grow.io offline?', a: 'Yes. You do not need a connection to play, so it works on a plane, on the subway or anywhere without Wi-Fi. Only ads need a connection. Your scores and progress are saved on your device.' },
         { q: 'Is Snake Grow.io multiplayer?', a: 'No. It is a single-player game against up to 12 computer-controlled snakes, so there is no lag and no online cheaters. There is no online leaderboard; your best scores are kept on your device.' },
         { q: 'Is Snake Grow.io OK for kids?', a: `It is rated ${AGE_RATING} on the App Store. There are no in-app purchases, no chat and no online players. It does show ads (no banners), and rewarded videos are always optional.` },
         { q: 'What languages does Snake Grow.io support?', a: `12 languages: ${languageList('en')}.` },
@@ -226,21 +228,21 @@ export function faq(lang: GiLang): GiFaq[] {
         { q: 'What do hero skins do?', a: 'Each of the 4 hero skins has a small power. Samurai’s sword slices a rival’s tail every 6 seconds. Orbit’s orbs pull nearby food and absorb one fatal hit, then recharge. Kraken’s claws catch a smaller rival beside your head every 8 seconds. Jet’s boost fuel lasts twice as long and refills faster.' },
         { q: 'How is Snake Grow.io different from other snake .io games?', a: 'Every rival is an AI snake, so it plays offline with no lag or cheaters. It adds 7 chapters with goals, 4 hero skins with powers, bonus zones from x1.2 to x2.5, and a King and a Boss to hunt.' },
         { q: 'Which devices does it run on?', a: `iPhone and iPad with iOS ${MIN_IOS} or later. There is no Android version on Google Play yet.` },
-        { q: 'How is my data used?', a: 'See the privacy policy at omeryasironal.com/grow-io/privacy/. The game uses Google AdMob for ads.' },
+        { q: 'How is my data used?', a: 'See the privacy policy at omeryasironal.com/grow-io/privacy/. The game uses Google AdMob for ads and Google Analytics for Firebase for anonymous usage statistics.' },
       ]
     : [
         { q: 'Snake Grow.io ücretsiz mi?', a: 'Evet. Ücretsiz indirilir, ücretsiz oynanır ve uygulama içi satın alma yoktur. Altın oyunda kazanılır, hiçbir şey satılmaz. Oyunda reklam vardır.' },
         { q: "Snake Grow.io'da reklam var mı?", a: 'Var. Oyun sonu ekranından çıkarken reklam çıkabilir: oturumun ilk oyununda asla, ödüllü video seçtiğin oyunun ardından asla; genellikle iki oyunda bir (ya da uzun bir oyundan sonra). Ödüllü videolar her zaman isteğe bağlıdır: oyuna devam etmek, oyunun altınını ikiye katlamak, bonus altın almak, sıradaki oyunda bir görünümü denemek ya da günlük serini kurtarmak için. Bir süre sonra uygulamaya döndüğünde de reklam çıkabilir. Banner reklam yoktur.' },
-        { q: "Snake Grow.io'da nasıl hızlanılır?", a: `${boost}Hız, hızını ikiye katlar ve kendiliğinden dolan bir yakıt çubuğuyla çalışır; uzunluğundan götürmez. Jet kahraman görünümü yakıtı iki kat uzun dayandırır.` },
-        { q: 'Snake Grow.io internetsiz oynanır mı?', a: 'Evet. Oyun hiçbir ağ bağlantısı kurmaz; uçakta, metroda, Wi-Fi olmayan her yerde oynanır. Yalnızca reklamlar için bağlantı gerekir. Skorların ve ilerlemen cihazında saklanır.' },
+        { q: "Snake Grow.io'da nasıl hızlanılır?", a: `${boost}Hızlanınca hızın ikiye katlanır. Kendiliğinden dolan bir yakıt çubuğuyla çalışır, uzunluğundan götürmez. Jet kahraman görünümü yakıtı iki kat uzun dayandırır.` },
+        { q: 'Snake Grow.io internetsiz oynanır mı?', a: 'Evet. Oynamak için bağlantı gerekmez; uçakta, metroda, Wi-Fi olmayan her yerde oynanır. Yalnızca reklamlar için bağlantı gerekir. Skorların ve ilerlemen cihazında saklanır.' },
         { q: 'Snake Grow.io çok oyunculu mu?', a: "Hayır. 12'ye kadar bilgisayarın yönettiği yılana karşı tek oyunculu bir oyun; bu yüzden gecikme ve çevrim içi hileci yok. Çevrim içi skor tablosu yok; en iyi skorların cihazında tutulur." },
         { q: 'Snake Grow.io çocuklar için uygun mu?', a: `App Store'da ${AGE_RATING} yaş sınırıyla yer alıyor. Uygulama içi satın alma, sohbet ve çevrim içi oyuncu yok. Reklam gösterir (banner yok); ödüllü videolar her zaman isteğe bağlıdır.` },
         { q: 'Snake Grow.io hangi dilleri destekliyor?', a: `12 dil: ${languageList('tr')}.` },
-        { q: 'Oyun modları neler?', a: "Klasik, 12'ye kadar yapay zekâ rakiple sonsuz oynanır. Rush'ta en yüksek skoru yapmak için 90 saniyen var. Boss Rush art arda boss gönderir. Ayrıca her birinin yumurta ya da mücevher toplamak, belli bir uzunluğa ulaşmak ya da rakipleri devirmek gibi hedefleri olan 7 bölüm var: Çayır, Çöl, Buzul, Orman, Volkan, Derinlik ve Galaksi." },
+        { q: 'Oyun modları neler?', a: "Klasik, 12'ye kadar yapay zekâ rakiple sonsuz oynanır. Rush'ta en yüksek skoru yapmak için 90 saniyen var. Boss Rush art arda boss gönderir. Ayrıca her birinin yumurta ya da elmas toplamak, belli bir uzunluğa ulaşmak ya da rakipleri devirmek gibi hedefleri olan 7 bölüm var: Çayır, Çöl, Buzul, Orman, Volkan, Derinlik ve Galaksi." },
         { q: 'Kahraman görünümler ne işe yarar?', a: '4 kahraman görünümün her birinin küçük bir gücü var. Samuray’ın kılıcı 6 saniyede bir rakibin kuyruğunu keser. Yörünge’nin küreleri yakındaki yemi çeker ve bir ölümcül çarpmayı karşılayıp yeniden dolar. Kraken’in pençeleri 8 saniyede bir kafanın yanındaki küçük bir rakibi yakalar. Jet’in hız yakıtı iki kat uzun dayanır ve daha hızlı dolar.' },
         { q: 'Snake Grow.io diğer yılan .io oyunlarından nasıl ayrılıyor?', a: "Bütün rakipler yapay zekâ yılan; bu yüzden internetsiz, gecikmesiz ve hilecisiz oynanır. Hedefleri olan 7 bölüm, güçleri olan 4 kahraman görünüm, x1.2 ile x2.5 arası bonus bölgeler, avlanacak bir Kral ve bir Boss ekler." },
         { q: 'Hangi cihazlarda çalışır?', a: `iOS ${MIN_IOS} ve üstü iPhone ve iPad. Google Play'de Android sürümü henüz yok.` },
-        { q: 'Verilerim nasıl kullanılıyor?', a: 'Ayrıntılar omeryasironal.com/grow-io/privacy/ adresindeki gizlilik politikasında. Oyun reklam için Google AdMob kullanır.' },
+        { q: 'Verilerim nasıl kullanılıyor?', a: 'Ayrıntılar omeryasironal.com/grow-io/privacy/ adresindeki gizlilik politikasında. Oyun reklam için Google AdMob, anonim kullanım istatistikleri için Google Analytics for Firebase kullanır.' },
       ];
 }
 
