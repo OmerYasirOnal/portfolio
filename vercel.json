@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/kagittan-uzaya/:path*",
+      "destination": "/pataplane/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/packages",
       "destination": "/services/",
       "statusCode": 301
