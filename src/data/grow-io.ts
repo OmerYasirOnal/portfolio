@@ -72,12 +72,12 @@ export const ICON = '/grow-io/icon.png';
 
 /** App Store screenshots (540x1170 WebP), with alts that describe what is on screen. */
 export const SHOTS: { id: string; alt: T }[] = [
-  { id: 'giant', alt: { en: 'A giant purple spotted snake looping through the arena past a bonus zone', tr: 'Arenada bir bonus bölgenin yanından kıvrılan dev mor benekli yılan' } },
-  { id: 'king', alt: { en: 'The King, a golden rival snake with a crown, crosses the player’s path', tr: 'Taçlı altın rengi rakip yılan Kral, oyuncunun yolunu kesiyor' } },
-  { id: 'boss', alt: { en: 'Boss Rush: a huge red boss snake circles the player', tr: 'Boss Rush: dev kırmızı boss yılanı oyuncunun etrafını sarıyor' } },
-  { id: 'hero', alt: { en: 'The Samurai hero skin slices the tail of a rival snake', tr: 'Samuray kahraman görünümü rakip yılanın kuyruğunu kesiyor' } },
-  { id: 'chapter', alt: { en: 'A chapter run: the snake heads for a bird nest full of eggs', tr: 'Bölüm oyunu: yılan yumurta dolu bir kuş yuvasına gidiyor' } },
-  { id: 'shop', alt: { en: 'Skins screen with the Kraken hero selected and a grid of snakes', tr: 'Kraken kahramanı seçili, yılanların listelendiği görünüm ekranı' } },
+  { id: 'hello', alt: { en: 'Twirl, a small purple spotted snake, says hi and asks for help to grow', tr: 'Mor benekli küçük yılan Sarmal merhaba diyor ve büyümek için yardım istiyor' } },
+  { id: 'hungry', alt: { en: 'Twirl is always hungry: the snake eating glowing food in the arena', tr: 'Sarmal hep aç: yılan arenada parlayan yemleri yiyor' } },
+  { id: 'scared', alt: { en: 'Twirl looks worried as a huge red Boss snake circles around', tr: 'Dev kırmızı Boss etrafını sararken Sarmal endişeli' } },
+  { id: 'brave', alt: { en: 'Twirl with a crown, ready to face the golden King', tr: 'Taçlı Sarmal altın rengi Kral ile karşılaşmaya hazır' } },
+  { id: 'world', alt: { en: 'Twirl heads for a bird nest full of eggs in a green world', tr: 'Sarmal yeşil bir dünyada yumurta dolu bir kuş yuvasına gidiyor' } },
+  { id: 'look', alt: { en: 'Twirl in a bow tie next to the screen where you choose a snake', tr: 'Papyonlu Sarmal, yılan seçilen ekranın yanında' } },
 ];
 export const shotSrc = (lang: GiLang, id: string) => `/grow-io/shot-${lang}-${id}.webp`;
 export const SHOT_W = 540;
@@ -89,8 +89,8 @@ export const meta = {
     tr: 'Snake Grow.io: iPhone ve iPad için İnternetsiz Yılan Oyunu',
   } as T,
   description: {
-    en: 'Free snake arena game for iPhone and iPad that plays offline: grow, cut off AI rivals, beat the King and the Boss. 7 chapters, hero skins, 12 languages.',
-    tr: "iPhone ve iPad için ücretsiz, internetsiz yılan arenası: büyü, yapay zekâ rakiplerin önünü kes, Kral'ı ve Boss'u devir. 7 bölüm, kahraman görünümler, 12 dil.",
+    en: 'Meet Twirl, a little snake with a big appetite, and help it grow. A free snake game for iPhone and iPad, easy to learn and playable offline.',
+    tr: "Sarmal'la tanış: küçücük ama iştahı kocaman bir yılan. iPhone ve iPad için ücretsiz, öğrenmesi kolay, internetsiz oynanan yılan oyunu.",
   } as T,
   ogTitle: { en: 'Snake Grow.io: Battle Arena', tr: 'Snake Grow.io: Battle Arena' } as T,
   ogAlt: {
@@ -104,59 +104,41 @@ export const meta = {
 };
 
 /** Small badge above the H1 (what is new in the live version). */
-export const badge: T = { en: `Version ${VERSION}: bigger arena, boost button, new look`, tr: `Sürüm ${VERSION}: daha büyük arena, hız düğmesi, yeni görünüm` };
+export const badge: T = { en: 'New: say hi to Twirl', tr: 'Yeni: Sarmal ile tanış' };
 
 /** Answer-first definition right under the H1 (also the JSON-LD description). */
 export const definition: T = {
-  en: 'Snake Grow.io: Battle Arena is a free snake arena game for iPhone and iPad. Eat glowing food to grow longer, cut off up to 16 AI rival snakes, take down the King, chase the Boss in Boss Rush, and unlock hero skins with real powers. It plays offline.',
-  tr: "Snake Grow.io: Battle Arena, iPhone ve iPad için ücretsiz bir yılan arenası oyunu. Parlayan yemleri yiyip uza, 16'ya kadar yapay zekâ rakip yılanın önünü kes, Kral'ı devir, Boss Rush'ta Boss'u avla, gerçek güçleri olan kahraman görünümlerini aç. İnternetsiz oynanır.",
+  en: 'Meet Twirl, a little snake with a big appetite. Feed it, keep it safe from the big ones and help it take the crown. Snake Grow.io: Battle Arena is a free snake game for iPhone and iPad that you learn in seconds and can play without internet.',
+  tr: "Sarmal'la tanış: küçücük ama iştahı kocaman bir yılan. Onu besle, büyüklerden koru, tacı birlikte kapın. Snake Grow.io: Battle Arena, iPhone ve iPad için saniyeler içinde öğrenilen, internetsiz oynanan ücretsiz bir yılan oyunu.",
 };
 
 /** The differentiator paragraph ("unlike typical snake .io games"). */
 export const different: T = {
-  en: 'Unlike typical snake .io games, Snake Grow.io is built to play alone, anywhere. Every rival is a computer-controlled snake, so there is no lag, no online cheaters and no waiting for a server, and the whole game plays offline. On top of the endless arena it adds 7 chapters with goals (collect eggs or gems, reach a length, take down a rival), 4 hero skins with real powers, bonus zones that multiply what you eat by x1.2 to x2.5, and a King and a Boss to hunt.',
-  tr: "Diğer yılan .io oyunlarından farkı: Snake Grow.io tek başına, her yerde oynamak için yapıldı. Bütün rakipler bilgisayarın yönettiği yılanlar; gecikme, çevrim içi hileci ya da sunucu beklemek yok, oyunun tamamı internetsiz oynanır. Sonsuz arenanın üstüne hedefleri olan 7 bölüm (yumurta ya da elmas topla, belli bir uzunluğa ulaş, bir rakibi devir), gerçek güçleri olan 4 kahraman görünüm, yediğini x1.2 ile x2.5 arası katlayan bonus bölgeler, avlanacak bir Kral ve bir Boss ekler.",
+  en: 'Unlike typical snake .io games, your snake here is a character. Twirl gets hungry, gets scared, cheers up and talks to you, so you are not just chasing a score, you are helping someone grow. You can play anywhere, at your own pace. Every rival is played by the game itself, so there is no lag, no chat and no waiting for a server. And there is more to do than grow: worlds with goals to explore, heroes with special powers, hidden treasure, and a small goal in every classic game that is always within reach.',
+  tr: 'Diğer yılan .io oyunlarından farkı: buradaki yılan bir karakter. Sarmal acıkır, korkar, sevinir ve seninle konuşur; yalnız skor kovalamaz, birinin büyümesine yardım edersin. Her yerde, kendi temponda oynarsın. Bütün rakiplerini oyun yönetir; gecikme, sohbet ya da sunucu beklemek yok. Üstelik yapacak şey yalnız büyümek değil: hedefleriyle keşfedilecek dünyalar, özel güçleri olan kahramanlar, gizli hazineler ve her klasik oyunda ulaşabileceğin küçük bir hedef var.',
 };
 
 /** Short "how to play" steps (the in-game guide). */
 export const howTo: T[] = [
   { en: 'Drag your finger: the snake turns that way.', tr: 'Parmağını sürükle: yılan o yöne döner.' },
   { en: 'Boost: hold the boost button, or put a second finger down.', tr: 'Hızlan: hız düğmesine basılı tut ya da ikinci parmağını koy.' },
-  { en: 'Eat to grow, score and earn coins. Keep eating to fill the combo bar for up to x2 growth.', tr: 'Ye: uzarsın, skorun ve altının artar. Arka arkaya yedikçe kombo dolar, büyümeyi x2’ye kadar katlar.' },
+  { en: 'Eat to grow. The more you eat in a row, the faster you grow.', tr: 'Yedikçe uzarsın. Arka arkaya yedikçe daha hızlı büyürsün.' },
   { en: 'Make a rival’s head hit your body to knock it out. Head-on, the bigger snake wins.', tr: 'Rakibin kafası gövdene çarparsa elenir. Kafa kafaya çarpışmada büyük olan kazanır.' },
 ];
 
 export const features: { h: T; p: T; color: string }[] = [
-  {
-    color: 'var(--cyan)',
-    h: { en: '3 modes and 7 chapters', tr: '3 mod ve 7 bölüm' },
-    p: { en: 'Classic (endless), Rush (90 seconds) and Boss Rush, plus 7 chapters from Meadow to Galaxy, each with its own goals.', tr: 'Klasik (sonsuz), Rush (90 saniye) ve Boss Rush; ayrıca Çayır’dan Galaksi’ye her birinin kendi hedefleri olan 7 bölüm.' },
-  },
-  {
-    color: 'var(--gold)',
-    h: { en: 'King and Boss', tr: 'Kral ve Boss' },
-    p: { en: 'The King pays +500 score and 75 coins, the Boss in Boss Rush +1000 score and 100 coins.', tr: 'Kral +500 skor ve 75 altın, Boss Rush’taki Boss +1000 skor ve 100 altın verir.' },
-  },
-  {
-    color: 'var(--pink)',
-    h: { en: 'Hero skins with powers', tr: 'Güçleri olan kahraman görünümler' },
-    p: { en: 'Samurai, Orbit, Kraken and Jet each have a power, among 39 skins and 5 trails.', tr: 'Samuray, Yörünge, Kraken ve Jet’in her birinin bir gücü var; toplam 39 görünüm ve 5 iz.' },
-  },
-  {
-    color: 'var(--lime)',
-    h: { en: 'Smart AI rivals', tr: 'Akıllı rakipler' },
-    p: { en: 'Up to 16 AI snakes that cut you off, surround you and race you for power-ups.', tr: 'Önünü kesen, seni kuşatan ve güçler için yarışan 16’ya kadar yapay zekâ yılan.' },
-  },
-  {
-    color: '#40c4ff',
-    h: { en: 'Map events and power-ups', tr: 'Harita olayları ve güçler' },
-    p: { en: 'Treasure, food rain, arrow speed pads, bonus zones up to x2.5, and speed, shield and magnet power-ups.', tr: "Hazine, yem yağmuru, oklu hız pistleri, x2.5'e kadar bonus bölgeler; hız, kalkan ve mıknatıs güçleri." },
-  },
-  {
-    color: '#b388ff',
-    h: { en: 'Offline, 12 languages', tr: 'İnternetsiz, 12 dil' },
-    p: { en: 'On a plane, on the subway, anywhere. No account needed.', tr: 'Uçakta, metroda, her yerde. Hesap gerekmez.' },
-  },
+  { color: 'var(--lime)', h: { en: 'Easy to start', tr: 'Başlaması kolay' },
+    p: { en: 'Slide to steer, hold to speed up. That is all you need to know.', tr: 'Kaydır yön ver, basılı tut hızlan. Bilmen gereken bu kadar.' } },
+  { color: 'var(--cyan)', h: { en: 'Play anywhere', tr: 'Her yerde oyna' },
+    p: { en: 'On the bus, on a plane, in a waiting room. No internet and no account needed.', tr: 'Otobüste, uçakta, sıra beklerken. İnternet ve hesap gerekmez.' } },
+  { color: 'var(--gold)', h: { en: 'Made for short breaks', tr: 'Kısa molalar için' },
+    p: { en: 'Jump in, have fun and come back whenever you like.', tr: 'Gir, eğlen, ne zaman istersen geri gel.' } },
+  { color: '#40c4ff', h: { en: 'Never quite the same', tr: 'Hiçbir oyun aynı değil' },
+    p: { en: 'New scenery, hidden treasure, food rain and a King to chase keep every game fresh.', tr: 'Yeni manzaralar, gizli hazineler, yem yağmuru ve kovalanacak bir Kral her oyunu taze tutar.' } },
+  { color: '#ff80ab', h: { en: 'A snake of your own', tr: 'Kendi yılanın' },
+    p: { en: 'Collect colorful looks or pick a hero with a special power.', tr: 'Rengârenk kostümler topla ya da özel gücü olan bir kahraman seç.' } },
+  { color: '#b388ff', h: { en: 'Worlds to explore', tr: 'Keşfedilecek dünyalar' },
+    p: { en: 'From a quiet meadow to the stars: reach the goals and open the next world.', tr: 'Sakin bir çayırdan yıldızlara: hedeflere ulaş, sıradaki dünyayı aç.' } },
 ];
 
 /** Upcoming 1.6 changes. Shown (and claimed) only when V16_LIVE is true. */
@@ -270,7 +252,7 @@ export const factLines: string[] = [
 ];
 
 /** One-line llms.txt entry. */
-export const llmsLine = `free snake arena game for iPhone and iPad (free with ads, no in-app purchases, rated ${AGE_RATING}); grow, cut off up to 16 AI rivals, beat the King and the Boss; 7 chapters, hero skins with powers, 12 languages, plays offline. Turkish page: ${abs(PATHS.tr)}. On the App Store: ${APP_STORE_URL}`;
+export const llmsLine = `free snake game for iPhone and iPad, easy to learn (free with ads, no in-app purchases, rated ${AGE_RATING}); grow, cut off up to 16 AI rivals, beat the King and the Boss; 7 chapters, hero skins with powers, 12 languages, plays offline. Turkish page: ${abs(PATHS.tr)}. On the App Store: ${APP_STORE_URL}`;
 
 /** featureList for JSON-LD, per language. */
 export const featureList = (lang: GiLang) => features.map((f) => `${f.h[lang]}: ${f.p[lang]}`);

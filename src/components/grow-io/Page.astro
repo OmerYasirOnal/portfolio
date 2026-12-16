@@ -213,7 +213,7 @@ const jsonLd = {
             </ol>
           </nav>
           <span class="tag">{badge[lang]}</span>
-          <h1>{en ? <>Snake Grow.io: grow into <span class="g">a giant</span> in the neon arena</> : <>Snake Grow.io: neon arenada <span class="g">dev bir yılana dönüş</span></>}</h1>
+          <h1>{en ? <>Snake Grow.io: <span class="g">will you help Twirl grow?</span></> : <>Snake Grow.io: <span class="g">Sarmal’ı büyütür müsün?</span></>}</h1>
           <p class="lead">{definition[lang]}</p>
           <div class="cta">
             <a class="btn primary" href={APP_STORE_URL} rel="noopener">{L('Download free on the App Store', "App Store'dan ücretsiz indir")}</a>
@@ -240,7 +240,7 @@ const jsonLd = {
       </section>
 
       <section id="features">
-        <h2>{L("What's inside", 'Oyunda neler var')}</h2>
+        <h2>{L('Why you will like it', 'Neden seveceksin')}</h2>
         <div class="grid">
           {features.map((f) => (
             <div class="card"><h3><span class="dot" style={`color:${f.color}`}></span>{f.h[lang]}</h3><p>{f.p[lang]}</p></div>
@@ -248,7 +248,7 @@ const jsonLd = {
         </div>
         {V16_LIVE && (
           <>
-            <h3 style="margin-top:22px">{L('New in 1.6', "1.6'da yeni")}</h3>
+            <h3 style="margin-top:22px">{L('What is new', 'Yenilikler')}</h3>
             <ul class="new">{v16.map((x) => <li>{x[lang]}</li>)}</ul>
           </>
         )}
