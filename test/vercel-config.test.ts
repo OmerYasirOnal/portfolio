@@ -5,8 +5,8 @@ const raw = readFileSync(new URL('../vercel.json', import.meta.url), 'utf8');
 const config = JSON.parse(raw);
 type HeaderRule = { source: string; headers: { key: string; value: string }[] };
 const rules: HeaderRule[] = config.headers;
-const ALL = '/((?!slip-arrows/play/).*)';
-const PLAY = '/slip-arrows/play/(.*)';
+const ALL = '/((?!skyflock/play/).*)';
+const PLAY = '/skyflock/play/(.*)';
 
 describe('vercel.json', () => {
   it('contains only redirects and headers (no functions/rewrites)', () => {
@@ -21,11 +21,13 @@ describe('vercel.json', () => {
     expect(to('/packages/')?.destination).toBe('/services/');
     expect(to('/en/packages/')?.destination).toBe('/en/services/');
     expect(to('/tr/:path*')?.destination).toBe('/:path*');
+    // The game was announced as Slip Arrows; its privacy URL is registered in AdMob.
+    expect(to('/slip-arrows/:path*')?.destination).toBe('/skyflock/:path*');
     for (const r of redirects) expect(r.statusCode).toBe(301);
   });
 
   it('applies the full security header set to every route', () => {
-    // Every route except the embeddable Slip Arrows web game (see the next test).
+    // Every route except the embeddable Skyflock sample (see the next test).
     const all = rules.find((r) => r.source === ALL);
     expect(all).toBeDefined();
     const byKey = Object.fromEntries(all!.headers.map((h) => [h.key, h.value]));
@@ -36,7 +38,7 @@ describe('vercel.json', () => {
     expect(byKey['Permissions-Policy']).toBe('camera=(), microphone=(), geolocation=()');
   });
 
-  it('lets only the site itself frame the Slip Arrows web game (/slip-arrows/ embeds it)', () => {
+  it('lets only the site itself frame the Skyflock sample (/skyflock/ embeds it)', () => {
     const play = rules.find((r) => r.source === PLAY);
     expect(play).toBeDefined();
     const byKey = Object.fromEntries(play!.headers.map((h) => [h.key, h.value]));
@@ -47,8 +49,8 @@ describe('vercel.json', () => {
     expect(byKey['Permissions-Policy']).toBe('camera=(), microphone=(), geolocation=()');
     // The catch-all must skip exactly this path, or both frame policies would be sent.
     const all = new RegExp('^' + ALL.replace('/(', '/(?:') + '$');
-    expect(all.test('/slip-arrows/play/')).toBe(false);
-    expect(all.test('/slip-arrows/')).toBe(true);
+    expect(all.test('/skyflock/play/')).toBe(false);
+    expect(all.test('/skyflock/')).toBe(true);
     expect(all.test('/')).toBe(true);
   });
 

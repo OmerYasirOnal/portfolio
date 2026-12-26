@@ -1,7 +1,7 @@
 /**
  * Pings IndexNow (Bing, Yandex, Seznam, Naver; Bing also feeds ChatGPT search
  * and Copilot). Run after a deploy, either with the changed URLs (paths or absolute):
- *   node scripts/indexnow.mjs /slip-arrows/ /slip-arrows/tr/ /llms.txt /llms-full.txt
+ *   node scripts/indexnow.mjs /skyflock/ /skyflock/tr/ /llms.txt /llms-full.txt
  * or with no arguments to send every URL in the live sitemap:
  *   node scripts/indexnow.mjs
  * Google does not use IndexNow: resubmit the sitemap in Search Console instead.

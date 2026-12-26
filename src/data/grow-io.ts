@@ -41,7 +41,7 @@ export const SITE = 'https://omeryasironal.com';
 export const PATHS: Record<GiLang, string> = { en: '/grow-io/', tr: '/grow-io/tr/' };
 export const PRIVACY_PATH = '/grow-io/privacy/';
 export const HOME_PATHS: Record<GiLang, string> = { en: '/en/', tr: '/' };
-export const OTHER_GAME_PATHS: Record<GiLang, string> = { en: '/slip-arrows/', tr: '/slip-arrows/tr/' };
+export const OTHER_GAME_PATHS: Record<GiLang, string> = { en: '/skyflock/', tr: '/skyflock/tr/' };
 
 export const NAME = 'Snake Grow.io: Battle Arena';
 export const ALT_NAMES = ['Snake Grow.io', 'Grow.io'];

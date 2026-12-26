@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 // "/x" with "/en/x", so these EN/TR pairs get their hreflang links here (EN is x-default).
 const SITE = 'https://omeryasironal.com';
 const PRODUCT_PAIRS = [
-  { en: `${SITE}/slip-arrows/`, tr: `${SITE}/slip-arrows/tr/` },
+  { en: `${SITE}/skyflock/`, tr: `${SITE}/skyflock/tr/` },
   { en: `${SITE}/grow-io/`, tr: `${SITE}/grow-io/tr/` },
 ];
 

@@ -3,7 +3,7 @@
  * Only released or announced titles with a public page. Sky Quarry is not released: do not add it.
  */
 import type { LlmsGame } from '../lib/llms';
-import * as sa from './slip-arrows';
+import * as sf from './skyflock';
 import * as gi from './grow-io';
 
 export const GROW_IO = {
@@ -15,10 +15,10 @@ export const GROW_IO = {
 
 export const games: LlmsGame[] = [
   {
-    title: sa.NAME,
-    url: sa.abs(sa.PATHS.en),
-    line: sa.llmsLine,
-    facts: sa.factLines,
+    title: sf.NAME,
+    url: sf.abs(sf.PATHS.en),
+    line: sf.llmsLine,
+    facts: sf.factLines,
   },
   {
     title: gi.NAME,

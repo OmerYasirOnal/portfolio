@@ -170,20 +170,20 @@ describe('llmsFullTxt phase-2 content', () => {
 describe('games section', () => {
   const games = [
     {
-      title: 'Slip Arrows: Arrow Puzzle',
-      url: 'https://omeryasironal.com/slip-arrows/',
-      line: 'free arrow escape puzzle.',
+      title: 'Skyflock: Bird Match Puzzle',
+      url: 'https://omeryasironal.com/skyflock/',
+      line: 'free bird puzzle.',
       facts: ['Support: onalomer44@gmail.com'],
     },
   ];
   it('llms.txt lists games before projects with the product page URL', () => {
     const out = llmsTxt({ ...data, games });
-    expect(out).toContain('## Games\n- [Slip Arrows: Arrow Puzzle](https://omeryasironal.com/slip-arrows/): free arrow escape puzzle.');
+    expect(out).toContain('## Games\n- [Skyflock: Bird Match Puzzle](https://omeryasironal.com/skyflock/): free bird puzzle.');
     expect(out.indexOf('## Games')).toBeLessThan(out.indexOf('## Projects'));
   });
   it('llms-full.txt inlines the facts block', () => {
     const out = llmsFullTxt({ ...data, games });
-    expect(out).toContain('### Slip Arrows: Arrow Puzzle: facts | https://omeryasironal.com/slip-arrows/');
+    expect(out).toContain('### Skyflock: Bird Match Puzzle: facts | https://omeryasironal.com/skyflock/');
     expect(out).toContain('- Support: onalomer44@gmail.com');
   });
   it('omits the section when there are no games', () => {
