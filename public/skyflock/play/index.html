@@ -81,7 +81,7 @@ svg{display:block}
 #ortu.tam{padding:0}
 @keyframes belir{from{opacity:0}}
 .kart{position:relative;width:100%;max-width:400px;max-height:100%;display:flex;flex-direction:column;animation:gel .38s cubic-bezier(.2,1.35,.4,1)}
-.kart.gidiyor{animation:git .16s forwards}
+.kart.gidiyor{animation:git .16s forwards;pointer-events:none}
 @keyframes gel{from{transform:translateY(60px) scale(.9);opacity:0}}
 @keyframes git{to{transform:translateY(40px) scale(.95);opacity:0}}
 .govde{background:var(--kagit);border-radius:20px;padding:42px 18px 20px;box-shadow:0 24px 50px rgba(8,14,20,.45),inset 0 0 0 1.5px #E4D8BB;text-align:center;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
@@ -253,6 +253,8 @@ svg{display:block}
 .dugum .yy{position:absolute;left:50%;top:-14px;width:58px;margin-left:-29px;height:20px}
 .dugum.simdi{width:78px;height:78px;margin:-39px;font-size:30px;z-index:3}
 .dugum.simdi::before{background:var(--yesil);box-shadow:0 3px 0 var(--yesil2),0 9px 14px rgba(20,30,30,.3),inset 0 0 0 4px var(--kagit);animation:nabiz 1.3s ease-in-out infinite}
+/* iOS, canlandırılan ::before katmanını sayının üstüne çiziyordu: sayı kendi katmanında durur */
+.dugum.simdi>span{z-index:1;transform:translateZ(0)}
 .dugum.simdi::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;border:3px solid var(--kagit);animation:dalga 1.9s ease-out infinite;opacity:0}
 @keyframes dalga{0%{transform:scale(.95);opacity:.9}80%,100%{transform:scale(1.75);opacity:0}}
 .dugum.salla{animation:salla .35s}
@@ -301,6 +303,8 @@ svg{display:block}
 .ucan svg{width:34px;height:34px}
 
 @media (max-height:700px){.govde{padding:38px 16px 18px}.satirlar{gap:4px}.kart h3{margin:10px 0 6px}.dugme{min-height:54px}.buyuk{height:116px}.yildizlar svg{width:64px;height:64px}.yildizlar svg:nth-child(2){width:80px;height:80px}.gunkutu{min-height:90px}.satir{min-height:50px}.takv{min-height:90px}}
+/* 320 genişlik: eski SE ve ekranı büyütülmüş telefonlar. Üç hedef ve harita düğmeleri sığsın */
+@media (max-width:350px){#ust{grid-template-columns:44px minmax(0,1fr) 56px;gap:6px;left:7px;right:7px}#orta{padding:6px 5px 9px}#hedefler{gap:2px 6px}.hedef{font-size:17px;gap:1px}.hedef canvas{width:27px!important;height:27px!important}#hust{padding-left:7px;padding-right:7px;gap:5px}#hust .cip{font-size:16px;padding:0 8px 0 4px;gap:4px}#hust .cip svg{width:27px;height:27px}.yildizlar svg{width:52px;height:52px}.yildizlar svg:nth-child(2){width:66px;height:66px}.dugme .ad{font-size:19px}.anahtar{transform:scale(.88)}}
 /* az hareket: konum değişmez, yalnız belirme kalır */
 .az *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
 .guc .dugum.simdi::after{animation:none!important}
@@ -2251,12 +2255,12 @@ K.on('eve',v=>{if(oyun)for(const i of A.defterEkle(k,v.c,v.n)){oyun.bilgi.push([
 K.on('azKaldi',()=>{if(oyun)K.titre('press')});
 K.on('ilk',()=>{if(oyun)kaydet()});
 
-async function oyunBasla(no,sec,gunluk){if(geciste)return;const L=gunluk?BOLUM.gunluk(bugun()):BOLUM.al(no),y=A.yer(gunluk?k.level:no),ilk=!gunluk&&no===k.level;
+async function oyunBasla(no,sec,gunluk){if(geciste)return;const tarih=bugun(),L=gunluk?BOLUM.gunluk(tarih):BOLUM.al(no),y=A.yer(gunluk?k.level:no),ilk=!gunluk&&no===k.level;
   const yn=gosAd(L.yeni);if(!gunluk&&yn&&!k.yeni[yn]&&!(no===1)){await yeniKart(yn);k.yeni[yn]=1}
   // günün uçuşu bölümlerden önce açılıyor: tahtada henüz tanıtılmamış parça varsa önce o gösterilir
   if(gunluk){const h=L.harita.join('');for(const[ad,re,no]of[['yaprak',/[lL]/,12],['balon',/o/,23]])if(k.level<=no&&!k.yeni[ad]&&re.test(h)){await yeniKart(ad);k.yeni[ad]=1}}
   const tak=A.baslat(k,no,sec,gunluk);k.screen='play';kaydet();
-  oyun={no,L,gunluk:!!gunluk,ilk,devam:0,video:false,hamleYapildi:false,bilgi:[],t0:performance.now()};
+  oyun={no,L,tarih,gunluk:!!gunluk,ilk,devam:0,video:false,hamleYapildi:false,bilgi:[],t0:performance.now()};
   B.iz(gunluk?'daily_start':'level_start',{level:no,streak:k.seri,boosts:tak.join('+')});
   await gecis(()=>{if(pen)pen.sok();H.kapat();hudKur(L,no,gunluk);const n=ilk?y.i-1:A.dunyaHali(k,y.w).n;K.basla(L,{onTakviye:tak,sahne:[y.sahne,n,y.goc>0],uyan:ilk?y.i:0})})}
 
@@ -2284,13 +2288,12 @@ function cikis(tekrar){const git=()=>{const o=oyun;A.birak(k,o.no,{gunluk:o.gunl
 function yenidenBasla(o){if(o.gunluk)oyunBasla(o.no,[],true);else if(o.no>=10||k.level>=A.ACILIS.ok)bolumKarti(o.no,true);else oyunBasla(o.no,[])}
 
 /* ---------- kazanma ---------- */
-K.on('kazandi',v=>{if(!oyun)return;const o=oyun,tarih=bugun();let s;
+K.on('kazandi',v=>{if(!oyun)return;const o=oyun,tarih=o.tarih;let s;
   if(o.gunluk){const od=A.gunlukKazan(k,tarih,v.yildiz)||{altin:0,cep:{}};s={gunluk:true,altin:od.altin,cep:od.cep,yildiz:v.yildiz,parca:null};B.iz('daily_complete',{stars:v.yildiz})}
   else{s=A.kazan(k,{no:o.no,yildiz:v.yildiz,puan:v.puan,kalan:v.kalan});if(!s)return;B.iz('level_complete',{level:o.no,stars:v.yildiz,left:v.kalan,first:s.ilk?1:0,cont:o.devam});if(s.ilk)B.gonder({type:'LEVEL_COMPLETE',level:o.no,mistakes:3-v.yildiz,ms:Math.round((v.sn||0)*1000),perfect:v.yildiz===3,quiet:false})}
   kaydet();kazanKart(o,v,s)});
 function kazanKart(o,v,s){secimGoster(null);$('#hud').hidden=true;
   const ust=el('div','yildizlar',[0,1,2].map(i=>yildizSvg(i<v.yildiz)).join(''));ust.querySelectorAll('.dolu').forEach((e,i)=>{e.style.animationDelay=.25+i*.28+'s';setTimeout(()=>{if(pen&&pen.o.ad==='kazan'){K.ses('tik1',K.perde(3+i*2),.5);K.titre('collect')}},270+i*280)});
-  const tarihGun=bugun();
   const p=pencere({ad:'kazan',alttan:true,ust,serit:o.gunluk?T('gunluk'):T('bolum',o.no),renk:'alt'}),g=p.govde,altinMi=v.yildiz===3&&!o.gunluk,yeniKus=!o.gunluk&&(s.ilk||s.altinKus);
   if(yeniKus){const e=el('div','evkus',altinMi?I.isik:'');const ks=H.kusTuval(H.kusNo(o.no),1,altinMi,72);ks.classList.add('kus');e.append(ks);e.insertAdjacentHTML('beforeend',I.yuva);g.append(e);setTimeout(()=>{if(pen===p){K.ses('yumusak0',1.3,.4);K.titre('success')}},900)}
   g.append(yaz('h2','',yeniKus?T(altinMi?'kusAltin':'kusDondu'):T('iyiUcus')));if(s.rekor)g.append(yaz('div','rekor',T('rekor')));
@@ -2300,7 +2303,7 @@ function kazanKart(o,v,s){secimGoster(null);$('#hud').hidden=true;
   hu(T('puan'),'',v.puan);const ab=hu(T('aAltin'),I.altin,s.altin);if(s.cep)for(const t in s.cep){const h=el('div','hucre');h.append(yaz('small','',T('t_'+t)));const x=el('span');x.append(tk(t,30),yaz('b','','x'+s.cep[t]));h.append(x);c.append(h)}g.append(c);c.querySelectorAll('small').forEach(e=>sigdir(e,10));
   const d=el('div','dugmeler');let bitti=false;const son=()=>{if(bitti)return;bitti=true;kazanCik(o,s)};
   if(!B.ORNEK&&s.altin>=20&&(o.gunluk||k.level>4)){const iki=dug(T('ikiKat'),'altin',b=>{if(bitti)return;b.disabled=true;if(!B.odul('double',ok=>{b.disabled=false;if(!ok){bildir(T('reklamYok'));return}const a=A.ikiyeKatla(k);if(!a)return;kaydet();b.remove();say(ab,a,a*2,.9);ab.parentNode.classList.add('zip');K.ses('odul',1,.5);K.titre('success')}))b.disabled=false},'',`<span class="fiyat">${I.altin}+${s.altin}</span>`);iki.insertAdjacentHTML('afterbegin',I.video.replace('#1C8549','#FFC93C'));d.append(iki)}
-  d.append(dug(T('devam'),'',son));if(o.gunluk&&K.iz.length)d.append(dug(T('paylas'),'sade',()=>izPaylas(v.yildiz,tarihGun),I.paylas));g.append(d)}
+  d.append(dug(T('devam'),'',son));if(o.gunluk&&K.iz.length)d.append(dug(T('paylas'),'sade',()=>izPaylas(v.yildiz,o.tarih),I.paylas));g.append(d)}
 // günün uçuşunun izi: her hamle bir renk ve son yönü. Aynı tahtayı oynayan herkes kendi yolunu karşılaştırır, çözümü bozmaz
 const OKLAR={'1,0':'➡️','1,1':'↘️','0,1':'⬇️','-1,1':'↙️','-1,0':'⬅️','-1,-1':'↖️','0,-1':'⬆️','1,-1':'↗️'},RENKLI=['🔴','🟡','🔵','🟢','🟣'];
 const izMetni=()=>{const l=K.iz.map(([c,x,y])=>(RENKLI[c]||'🌈')+OKLAR[x+','+y]),o=[];for(let i=0;i<l.length;i+=5)o.push(l.slice(i,i+5).join(' '));return o.join('\n')};
@@ -2327,9 +2330,9 @@ function kayipKart(v){const o=oyun;secimGoster(null);const bir=v.pay>=.8;const b
   g.append(yaz('h3','',T('kaldi')));g.lastChild.style.marginTop='0';const l=el('div','tahta hedefliste');for(const x in v.eksik){const e=el('div'),r=K.hedefResmi(x);e.append(K.simge(r[0],r[1],52),yaz('span','',v.eksik[x]));l.append(e)}g.append(l);
   const q=Math.max(.04,Math.min(.97,v.pay)),pd=el('div','payda','<i></i>');pd.append(K.simge('kus',10,44));pd.insertAdjacentHTML('beforeend',I.bayrak);g.append(pd);requestAnimationFrame(()=>requestAnimationFrame(()=>{pd.querySelector('i').style.width=q*100+'%';pd.querySelector('canvas').style.left=q*100+'%'}));
   if(!o.gunluk&&o.no===k.level&&A.seriVar(k)&&k.seri>0)g.append(uyari(T('seriBiter',k.seri)));
-  const devam=async()=>{o.devam++;kaydet();await p.kapat();K.ses('para',1,.45);K.titre('success');K.devam(A.DEVAM_HAMLE)};
+  let gitti=false;const devam=async()=>{if(gitti)return;gitti=true;o.devam++;kaydet();await p.kapat();K.ses('para',1,.45);K.titre('success');K.devam(A.DEVAM_HAMLE)};
   const b=A.devamBedeli(o.devam),d=el('div','dugmeler'),yeter=k.altin>=b;
-  const al=dug(T('artiHamle'),'altin'+(yeter?'':' yok'),()=>{if(!A.devamAl(k,o.devam)){bildir(T('altinYok'));K.titre('warning');K.ses('olmaz',1,.4);return}B.iz('coins_spend',{what:'devam',n:b});devam()},'',fiyat(b));
+  const al=dug(T('artiHamle'),'altin'+(yeter?'':' yok'),()=>{if(gitti)return;if(!A.devamAl(k,o.devam)){bildir(T('altinYok'));K.titre('warning');K.ses('olmaz',1,.4);return}B.iz('coins_spend',{what:'devam',n:b});devam()},'',fiyat(b));
   const vd=o.video||B.ORNEK?null:dug(T('artiHamle'),'',btn=>{btn.disabled=true;if(!B.odul('continue',ok=>{btn.disabled=false;if(!ok){bildir(T('reklamYok'));return}o.video=true;devam()}))btn.disabled=false},I.video);
   if(yeter||!vd)d.append(al);if(vd)d.append(vd);if(!yeter&&vd)d.append(al);
   d.append(dug(T('tekrar'),'sade',()=>{birak();yenidenBasla(o)},I.bastan));g.append(d)}
