@@ -22,7 +22,16 @@ describe('vercel.json', () => {
     expect(to('/en/packages/')?.destination).toBe('/en/services/');
     expect(to('/tr/:path*')?.destination).toBe('/:path*');
     // The game was announced as Slip Arrows; its privacy URL is registered in AdMob.
-    expect(to('/slip-arrows/:path*')?.destination).toBe('/skyflock/:path*');
+    // Vercel does not match a trailing slash with ':path*', and every page URL here ends
+    // with one, so each old page needs its own literal rule.
+    for (const [from, dest] of [
+      ['/slip-arrows/', '/skyflock/'],
+      ['/slip-arrows/tr/', '/skyflock/tr/'],
+      ['/slip-arrows/privacy/', '/skyflock/privacy/'],
+      ['/slip-arrows/play/', '/skyflock/play/'],
+      ['/projects/slip-arrows/', '/projects/skyflock/'],
+      ['/en/projects/slip-arrows/', '/en/projects/skyflock/'],
+    ]) expect(to(from)?.destination, from).toBe(dest);
     for (const r of redirects) expect(r.statusCode).toBe(301);
   });
 

@@ -2,6 +2,41 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/slip-arrows/",
+      "destination": "/skyflock/",
+      "statusCode": 301
+    },
+    {
+      "source": "/slip-arrows/tr/",
+      "destination": "/skyflock/tr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/slip-arrows/privacy/",
+      "destination": "/skyflock/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/slip-arrows/privacy",
+      "destination": "/skyflock/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/slip-arrows/play/",
+      "destination": "/skyflock/play/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/slip-arrows/",
+      "destination": "/projects/skyflock/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/slip-arrows/",
+      "destination": "/en/projects/skyflock/",
+      "statusCode": 301
+    },
+    {
       "source": "/slip-arrows/:path*",
       "destination": "/skyflock/:path*",
       "statusCode": 301
