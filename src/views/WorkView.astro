@@ -1,5 +1,5 @@
 ---
-import RecentGames from '../components/RecentGames.astro';
+import RecentProjects from '../components/RecentProjects.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -25,7 +25,7 @@ const all = (await getCollection('projects', (e) => !e.data.draft)).sort((a, b) 
 const client = all.filter((e) => e.data.group === 'client');
 const apps = all.filter((e) => e.data.group === 'product' && e.data.category === 'Mobile' && e.data.links?.appstore);
 const ownContent = all.filter((e) => e.data.group !== 'client' && e.data.category === 'Content');
-const engineering = all.filter((e) => e.data.group !== 'client' && !['yanlama','hoppala'].includes(e.id) && !apps.includes(e) && !ownContent.includes(e));
+const engineering = all.filter((e) => e.data.group !== 'client' && !['yanlama','hoppala','agentses','akis','newbrain'].includes(e.id) && !apps.includes(e) && !ownContent.includes(e));
 
 const crumbs = breadcrumbJsonLd([
   { name: t(locale, 'nav.home'), url: canonicalHref(localizePath(locale, '/'), Astro.site!) },
@@ -35,7 +35,7 @@ const crumbs = breadcrumbJsonLd([
 
 <Base
   title={L('Çalışmalar | Ömer Yasir Önal','Projects | Ömer Yasir Önal')}
-  description={L('Oyunlarım, mobil uygulamalarım, açık kaynak katkılarım, araştırmalarım ve web projelerim.', 'My games, mobile apps, open source contributions, research and web projects.')}
+  description={L('Yapay zekâ çalışmalarım, oyunlarım, mobil uygulamalarım, açık kaynak katkılarım, araştırmalarım ve web projelerim.', 'My AI projects, games, mobile apps, open source contributions, research and web projects.')}
   path={path}
   lang={locale}
   ogImage={ogProjectsPath(locale)}
@@ -47,11 +47,11 @@ const crumbs = breadcrumbJsonLd([
     <div class="container-page pt-12 sm:pt-16">
       <h1 class="h-display">{t(locale,'nav.work')}</h1>
       <nav class="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-accent" aria-label={L('Çalışma alanları','Project categories')}>
-        {[[ 'games', L('Oyunlar','Games') ],['apps-h',L('Uygulamalar','Apps')],['eng-h',L('Mühendislik','Engineering')],['content-h',L('Video','Video')],['client-h',L('İş birlikleri','Collaborations')],['concept-h',L('Konseptler','Concepts')]].map(([id,label]) => <a href={'#'+id} class="hover:underline">{label}</a>)}
+        {[[ 'recent', L('Yapay zekâ ve oyunlar','AI and games') ],['apps-h',L('Uygulamalar','Apps')],['eng-h',L('Mühendislik','Engineering')],['content-h',L('Video','Video')],['client-h',L('İş birlikleri','Collaborations')],['concept-h',L('Konseptler','Concepts')]].map(([id,label]) => <a href={'#'+id} class="hover:underline">{label}</a>)}
       </nav>
       <section class="py-12">
-        <h2 class="h-section mb-7" id="games">{L('Oyunlar','Games')}</h2>
-        <RecentGames locale={locale}/>
+        <h2 class="h-section mb-7" id="recent">{L('Yapay zekâ ve oyunlar','AI and games')}</h2>
+        <RecentProjects locale={locale}/>
         <a href={localizePath(locale,'/projects/hoppala/')} class="link-arrow mt-8">{L('Hoppala · Tarayıcıda çalışan platform oyunum','Hoppala · My browser platformer')} →</a>
       </section>
     </div>

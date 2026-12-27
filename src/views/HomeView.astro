@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import RecentGames from '../components/RecentGames.astro';
+import RecentProjects from '../components/RecentProjects.astro';
 import WritingList from '../components/WritingList.astro';
 import Icon from '../components/Icon.astro';
 import portrait from '../assets/omer-yasir-onal.jpg';
@@ -18,11 +18,10 @@ const L = (tr: string, en: string) => locale === 'tr' ? tr : en;
 const url = (path: string) => localizePath(locale, path);
 const path = url('/');
 const title = L('Ömer Yasir Önal · Bilgisayar Mühendisi', 'Ömer Yasir Önal · Computer Engineer');
-const description = L('İstanbul’da oyunlar, mobil uygulamalar ve geliştirici araçları üretiyorum. Güncel projelerim, açık kaynak çalışmalarım ve yazılarım.', 'I build games, mobile apps and developer tools in Istanbul. Current projects, open source work and writing.');
+const description = L('İstanbul’da yapay zekâ araçları, oyunlar, mobil uygulamalar ve geliştirici araçları üretiyorum. Güncel projelerim, açık kaynak çalışmalarım ve yazılarım.', 'I build AI tools, games, mobile apps and developer tools in Istanbul. Current projects, open source work and writing.');
 const work = [
   ['usagemeter','UsageMeter', L('Açık kaynak','Open source'), L('Claude kullanımını Mac’in menü çubuğundan takip etmek için yazdığım araç. Veriler cihazda kalıyor.', 'A Mac menu bar tool I built to track Claude usage. The data stays on the device.')],
   ['odak','Odak','SwiftUI', L('Görevleri ve odak seanslarını iPhone, iPad ve Mac arasında iCloud ile eşitledim.', 'I used iCloud to keep tasks and focus sessions in sync across iPhone, iPad and Mac.')],
-  ['akis','AKIS', L('Bitirme projesi','Capstone'), L('Birden fazla yapay zekâ ajanının adımlarını izleyip onaylayabileceğiniz bir platform geliştirdim.', 'I built a platform for reviewing and approving the steps taken by multiple AI agents.')],
   ['a2reklam','A2 Reklam', L('Web ve arama','Web and search'), L('Üç dilde çalışan siteyi geliştirdim. Google Ads kampanyalarını yönetiyor, arama ve form dönüşümlerini ölçüyorum.', 'I built the site in three languages. I manage Google Ads campaigns and measure calls and form submissions.')],
 ];
 ---
@@ -36,7 +35,7 @@ const work = [
       <div>
         <p class="eyebrow">{L('Bilgisayar mühendisi','Computer engineer')} · {L('İstanbul','Istanbul')}</p>
         <h1 class="mt-3">{profile.name}</h1>
-        <p class="lead mt-4">{L('Oyunlar, mobil uygulamalar ve geliştirici araçları yapıyorum. Burada üzerinde çalıştığım projeleri ve geliştirirken öğrendiklerimi paylaşıyorum.', 'I make games, mobile apps and developer tools. This is where I share what I’m building and what I learn along the way.')}</p>
+        <p class="lead mt-4">{L('Yapay zekâ araçları ve oyunlar geliştiriyorum. Son projelerimden biri Mac için sesli asistan AgentSes, diğeri ise bir mahallede geçen drift oyunu Yanlama.', 'I build AI tools and games. Right now I’m working on AgentSes, a voice assistant for Mac, and Yanlama, a drifting game.')}</p>
         <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
           {[profile.links.github,profile.links.linkedin].map(link => <a class="link-arrow" href={link.url}>{link.label}<Icon name="arrow-up-right" size={14}/></a>)}
           <a class="link-arrow" href={url('/about/')}>{L('Hakkımda','About me')} <Icon name="arrow" size={14}/></a>
@@ -45,7 +44,7 @@ const work = [
     </section>
     <section class="chapter">
       <h2>{L('Güncel projeler','Recent work')}</h2>
-      <RecentGames locale={locale}/>
+      <RecentProjects locale={locale}/>
     </section>
     <section class="chapter">
       <h2>{L('Seçili çalışmalar','Selected projects')}</h2>

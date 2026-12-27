@@ -55,13 +55,13 @@ export interface Education {
 
 const aboutParagraphs: { tr: string[]; en: string[] } = {
   tr: [
-    'İstanbul’da yaşayan bir bilgisayar mühendisiyim. Son dönemde oyun geliştiriyorum. Yanlama’da sürüş fiziği, Skyflock’ta ise tek bir parmak hareketiyle bir kuş sürüsünü yönlendirme fikri üzerine çalışıyorum.',
+    'İstanbul’da yaşayan bir bilgisayar mühendisiyim. AgentSes ile Mac’i Türkçe ve İngilizce konuşarak yönetmenin yollarını araştırıyorum. Yanlama’da sürüş fiziği, Skyflock’ta ise tek bir parmak hareketiyle bir kuş sürüsünü yönlendirme fikri üzerine çalışıyorum.',
     'Odak ve UniSum’u geliştirip App Store’da yayımladım. Mac’te Claude kullanımımı izlemek için yazdığım UsageMeter’ın kaynak kodunu da paylaştım.',
     'Fatih Sultan Mehmet Vakıf Üniversitesi Bilgisayar Mühendisliği bölümünden 2026’da mezun oldum. Bitirme projem AKIS’te yapay zekâ ajanlarının hangi adımlarda insan onayı alacağını belirleyen bir sistem geliştirdim.',
     'TÜBİTAK 2209-A kapsamında bir araştırma projesi yürüttüm. Riskli binalardaki beton performansını makine öğrenmesiyle değerlendirdiğimiz çalışma IEEE SIU 2025’te yayımlandı.',
   ],
   en: [
-    'I’m a computer engineer based in Istanbul. Lately I’ve been working on games, from the driving physics in Yanlama to guiding a flock of birds with a single gesture in Skyflock.',
+    'I’m a computer engineer based in Istanbul. I’m building AgentSes to control a Mac by voice in Turkish and English. I also work on games, from the driving physics in Yanlama to guiding a flock of birds with a single gesture in Skyflock.',
     'I built and published Odak and UniSum on the App Store. I also open-sourced UsageMeter, a Mac tool I wrote to track my Claude usage.',
     'I graduated in computer engineering from Fatih Sultan Mehmet Vakıf University in 2026. For my capstone project, AKIS, I built a system for deciding when AI agents need human approval.',
     'I led a TÜBİTAK 2209-A research project and co-authored a paper on using machine learning to evaluate concrete performance in at-risk buildings, published at IEEE SIU 2025.',
@@ -71,8 +71,8 @@ const aboutParagraphs: { tr: string[]; en: string[] } = {
 export const profile = {
   name: 'Ömer Yasir Önal',
   role: {
-    en: 'Computer Engineer · Games, apps and developer tools',
-    tr: 'Bilgisayar Mühendisi · Oyunlar, uygulamalar ve geliştirici araçları',
+    en: 'Computer Engineer · AI tools, games and apps',
+    tr: 'Bilgisayar Mühendisi · Yapay zekâ, oyunlar ve uygulamalar',
   },
   location: {
     en: 'Istanbul, Türkiye',
@@ -124,8 +124,8 @@ export const profile = {
    * Hero one-liners. Index 0 is the default.
    */
   taglines: {
-    en: ['Game development, mobile applications and open source tools.'],
-    tr: ['Oyun geliştirme, mobil uygulamalar ve açık kaynak araçlar.'],
+    en: ['AI agents, game development, mobile applications and open source tools.'],
+    tr: ['Yapay zekâ ajanları, oyun geliştirme, mobil uygulamalar ve açık kaynak araçlar.'],
   },
 
   /** About page paragraphs; `about` joins them for JSON-LD, OG and llms.txt. */
@@ -134,7 +134,7 @@ export const profile = {
   // entity statement names the person explicitly.
   about: {
     tr: aboutParagraphs.tr.join(' '),
-    en: 'Ömer Yasir Önal is a Computer Engineer in Istanbul. His projects include Yanlama, Skyflock, Snake Grow.io, Odak, UniSum and the open source macOS utility UsageMeter. He co-authored a paper published at IEEE SIU 2025.',
+    en: 'Ömer Yasir Önal is a Computer Engineer in Istanbul. His projects include AgentSes, AKIS, newBrain, Yanlama, Skyflock, Snake Grow.io, Odak, UniSum and the open source macOS utility UsageMeter. He co-authored a paper published at IEEE SIU 2025.',
   },
 
   /** Signal badges for the About section. */

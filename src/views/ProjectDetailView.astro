@@ -8,6 +8,7 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import AgentSesArt from '../components/AgentSesArt.astro';
 import ProjectCaseStudy from '../components/ProjectCaseStudy.astro';
 import { Image } from 'astro:assets';
 import garage from '../assets/garaj.jpg';
@@ -151,6 +152,7 @@ const crumbs = breadcrumbJsonLd([
         )
       }
 
+      {entry.id === 'agentses' && <div class="mt-8 mx-auto max-w-xl"><AgentSesArt locale={locale}/></div>}
       <ProjectCaseStudy entry={entry} locale={locale} showImage={data.videos.length === 0 || data.category !== 'Content'} />
 
       {
