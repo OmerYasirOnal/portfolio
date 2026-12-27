@@ -1,6 +1,5 @@
 /**
- * Brand kit generator. The ÖY mark: an "O" ring with two square umlaut dots and
- * a node-graph "Y" inside (engineering + networks/AI). Writes:
+ * Brand kit generator. The ÖY artwork is shared with Logo.astro. Writes:
  *   public/favicon.svg, public/favicon.ico, public/apple-touch-icon.png,
  *   public/brand/logo-mark.svg, logo-mark-dark.svg, logo-lockup.svg,
  *   logo-512.png, instagram-avatar-1080.png, instagram-highlight-*.png
@@ -8,6 +7,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
+import { markBody } from '../src/components/logo-mark.mjs';
 
 const INK = '#07110d';
 const PAPER = '#f7f6f2';
@@ -21,46 +21,32 @@ const defs = (id) => `<defs>
   </linearGradient>
 </defs>`;
 
-/** The mark drawn on a 64x64 grid. `ring` is the O colour. */
-const markBody = (ring, grad) => `
-  <circle cx="32" cy="36" r="18" fill="none" stroke="${ring}" stroke-width="5"/>
-  <rect x="21.5" y="5.5" width="6" height="6" rx="1.4" fill="url(#${grad})"/>
-  <rect x="36.5" y="5.5" width="6" height="6" rx="1.4" fill="url(#${grad})"/>
-  <path d="M24.5 27.5 L32 36 L39.5 27.5 M32 36 V46" fill="none" stroke="url(#${grad})" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="24.5" cy="27.5" r="2.6" fill="${A1}"/>
-  <circle cx="39.5" cy="27.5" r="2.6" fill="${A2}"/>
-  <circle cx="32" cy="46" r="2.6" fill="${A3}"/>`;
-
 const tile = (size, pad = 0.16) => {
   const s = 64 * (1 - pad * 2);
   const o = 64 * pad;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">
-${defs('g')}
 <rect width="64" height="64" rx="14" fill="${INK}"/>
-<g transform="translate(${o} ${o}) scale(${s / 64})">${markBody(PAPER, 'g')}</g>
+<g transform="translate(${o} ${o}) scale(${s / 64})">${markBody(PAPER, A2)}</g>
 </svg>`;
 };
 
 const round = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">
-${defs('g')}
-<radialGradient id="bg" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#0f2a20"/><stop offset="1" stop-color="${INK}"/></radialGradient>
-<rect width="64" height="64" fill="url(#bg)"/>
-<g transform="translate(11 10) scale(${42 / 64})">${markBody(PAPER, 'g')}</g>
+<rect width="64" height="64" fill="${INK}"/>
+<g transform="translate(11 10) scale(${42 / 64})">${markBody(PAPER, A2)}</g>
 </svg>`;
 
 const mark = (ring) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ömer Yasir Önal logo">
-${defs('g')}${markBody(ring, 'g')}
+${markBody(ring, ring === PAPER ? A2 : '#00855f')}
 </svg>`;
 
 const lockup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-label="Ömer Yasir Önal">
-${defs('g')}
-<g transform="translate(10 10) scale(1.5625)">${markBody(INK, 'g')}</g>
+<g transform="translate(10 10) scale(1.5625)">${markBody(INK, '#00855f')}</g>
 <text x="128" y="66" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.2" fill="${INK}">ömer yasir önal</text>
 <text x="130" y="96" font-family="'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="500" letter-spacing="2.4" fill="${A3}">ENGINEER · WEB · ADS · AI CONTENT</text>
 </svg>`;
 
 mkdirSync('public/brand', { recursive: true });
-writeFileSync('public/favicon.svg', tile(64, 0.14));
+writeFileSync('public/favicon.svg', tile(64, 0.0625));
 writeFileSync('public/brand/logo-mark.svg', mark(INK));
 writeFileSync('public/brand/logo-mark-dark.svg', mark(PAPER));
 writeFileSync('public/brand/logo-lockup.svg', lockup);
@@ -70,20 +56,7 @@ writeFileSync('public/apple-touch-icon.png', await png(tile(180, 0.16), 180));
 writeFileSync('public/brand/logo-512.png', await png(tile(512, 0.16), 512));
 writeFileSync('public/brand/instagram-avatar-1080.png', await png(round(1080), 1080));
 
-// favicon.ico: single 32x32 PNG entry.
-const ico = await png(tile(32, 0.12), 32);
-const header = Buffer.alloc(6);
-header.writeUInt16LE(0, 0);
-header.writeUInt16LE(1, 2);
-header.writeUInt16LE(1, 4);
-const entry = Buffer.alloc(16);
-entry.writeUInt8(32, 0);
-entry.writeUInt8(32, 1);
-entry.writeUInt16LE(1, 4);
-entry.writeUInt16LE(32, 6);
-entry.writeUInt32LE(ico.length, 8);
-entry.writeUInt32LE(22, 12);
-writeFileSync('public/favicon.ico', Buffer.concat([header, entry, ico]));
+await import('./build-favicon.mjs');
 
 // Instagram story-highlight covers (1080x1920, icon centred in safe circle).
 const highlight = (label, glyph) => `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
