@@ -42,8 +42,8 @@ const crumbs = breadcrumbJsonLd([
 <Base
   title={L('Hakkımda: Bilgisayar Mühendisi Ömer Yasir Önal', 'About: Computer Engineer Ömer Yasir Önal')}
   description={L(
-    'Ömer Yasir Önal: FSMVÜ Bilgisayar Mühendisliği mezunu, TÜBİTAK 2209-A proje yürütücüsü, IEEE SIU 2025 ortak yazarı, App Store’da iki uygulamanın geliştiricisi. Eğitim, deneyim ve yetkinlikler.',
-    'Ömer Yasir Önal: Computer Engineering graduate (FSMVU), TÜBİTAK 2209-A project lead, IEEE SIU 2025 co-author and developer of two App Store apps. Education, experience and skills.',
+    'Ömer Yasir Önal: FSMVÜ Bilgisayar Mühendisliği mezunu, TÜBİTAK 2209-A proje yürütücüsü, IEEE SIU 2025 ortak yazarı, oyun ve uygulama geliştiricisi. Eğitim, deneyim ve yetkinlikler.',
+    'Ömer Yasir Önal: Computer Engineering graduate (FSMVU), TÜBİTAK 2209-A project lead, IEEE SIU 2025 co-author and game and app developer. Education, experience and skills.',
   )}
   path={path}
   lang={locale}
@@ -145,9 +145,6 @@ const crumbs = breadcrumbJsonLd([
       </div>
       <div>
         <h2 class="h-card">{L('Profiller', 'Profiles')}</h2>
-        <p class="mt-4 text-[0.95rem] leading-relaxed text-muted">
-          {L('İşverenler ve teknik ekipler için kod, yazılar ve proje geçmişi:', 'Code, writing and project history for employers and technical teams:')}
-        </p>
         <SocialLinks locale={locale} platforms={['github', 'linkedin', 'medium', 'youtube', 'hackerrank']} class="-ml-2 mt-3" />
         <p class="mt-4 text-sm text-muted">{profile.availability[locale]}</p>
       </div>

@@ -1,14 +1,8 @@
 ---
-/**
- * SiteHeader - sticky, solid top bar with a hairline. Logo + name on the left,
- * five primary links, language/theme switches and one primary CTA on desktop.
- * On mobile the CTA lives in the sticky bottom bar instead.
- */
 import { profile } from '../data/profile';
 import { t, localizePath, type Locale } from '../data/i18n';
 import LangToggle from './LangToggle.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import WhatsAppButton from './WhatsAppButton.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import type { ContactTopic } from '../lib/contact';
@@ -20,11 +14,10 @@ interface Props {
   contactTopic?: ContactTopic;
 }
 
-const { locale, path, contactTopic = 'general' } = Astro.props;
+const { locale, path } = Astro.props;
 
 const home = localizePath(locale, '/');
 const navLinks = [
-  { key: 'nav.services', href: localizePath(locale, '/services') },
   { key: 'nav.work', href: localizePath(locale, '/projects') },
   { key: 'nav.about', href: localizePath(locale, '/about') },
   { key: 'nav.writing', href: localizePath(locale, '/writing') },
@@ -44,14 +37,11 @@ const isActive = (href: string) => current.startsWith(norm(href));
         <span class="text-sm min-[360px]:text-[0.95rem] font-bold tracking-tight text-fg">
           {profile.name}
         </span>
-        <span class="hidden text-xs text-muted min-[360px]:block">
-          {locale === 'tr' ? 'Bilgisayar Mühendisi' : 'Computer Engineer'}
-        </span>
       </span>
     </a>
 
     <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-      <ul class="mr-3 hidden items-center gap-1 lg:flex" role="list">
+      <ul class="mr-3 hidden items-center gap-1 md:flex" role="list">
         {
           navLinks.map((item) => (
             <li>
@@ -73,10 +63,6 @@ const isActive = (href: string) => current.startsWith(norm(href));
       <LangToggle locale={locale} path={path} />
       <ThemeToggle locale={locale} />
 
-      <span class="ml-1 hidden md:block">
-        <WhatsAppButton locale={locale} topic={contactTopic} location="header" label={t(locale, 'cta.quoteShort')} size="sm" />
-      </span>
-
       <button
         type="button"
         data-menu-btn
@@ -85,7 +71,7 @@ const isActive = (href: string) => current.startsWith(norm(href));
         aria-label={t(locale, 'nav.openMenu')}
         data-label-open={t(locale, 'nav.openMenu')}
         data-label-close={t(locale, 'nav.closeMenu')}
-        class="grid h-10 w-10 place-items-center rounded-lg border border-border text-fg hover:bg-surface aria-expanded:bg-accent-soft aria-expanded:text-accent lg:hidden"
+        class="grid h-10 w-10 place-items-center rounded-lg border border-border text-fg hover:bg-surface aria-expanded:bg-accent-soft aria-expanded:text-accent md:hidden"
       >
         <span data-icon-open><Icon name="menu" size={20} /></span>
         <span data-icon-close class="hidden"><Icon name="close" size={20} /></span>
@@ -94,7 +80,7 @@ const isActive = (href: string) => current.startsWith(norm(href));
   </nav>
 
   <nav id="mobile-nav" aria-label={t(locale, 'nav.menu')} data-menu hidden
-    class="absolute inset-x-0 top-full max-h-[calc(100dvh-9.5rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain border-y border-border bg-bg shadow-lg md:max-h-[calc(100dvh-4.5rem)] lg:hidden">
+    class="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain border-y border-border bg-bg shadow-lg md:max-h-[calc(100dvh-4.5rem)] md:hidden">
     <ul class="container-page flex flex-col py-2" role="list">
       {
         navLinks.map((item) => (
@@ -147,7 +133,7 @@ const isActive = (href: string) => current.startsWith(norm(href));
     };
     document.addEventListener('focusin', dismissOutside);
     document.addEventListener('click', dismissOutside);
-    window.matchMedia('(min-width: 64rem)').addEventListener('change', () => set(false));
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', () => set(false));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.hidden) {
         set(false);

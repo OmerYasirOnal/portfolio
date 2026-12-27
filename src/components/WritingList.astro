@@ -68,99 +68,25 @@ const publications = (await getCollection('publications')).sort(
 
 const hint = t(locale, 'social.opensNewTab');
 
-const EXTERNAL_ICON = [
-  'M15 3h6v6',
-  'M10 14 21 3',
-  'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6',
-];
 ---
-
 <div class="space-y-12">
-  {
-    home && (
-      <p class="max-w-3xl text-base leading-relaxed text-muted">
-        {t(locale, 'writing.intro')}
-      </p>
-    )
-  }
-
-  {/* Articles & Personal Essays */}
-  {
-    articles.length > 0 && (
-      <section aria-labelledby="writing-articles">
-        <h2
-          id="writing-articles"
-          class="eyebrow mb-4"
-        >
-          {t(locale, 'writing.articles')}
-        </h2>
-        <ul class="grid gap-5 sm:grid-cols-2" role="list">
-          {articles.map((row) => (
-            <li>
-              <a
-                href={row.href}
-                target={row.external ? '_blank' : undefined}
-                rel={row.external ? 'noopener noreferrer' : undefined}
-                aria-label={row.external ? `${row.title} - ${row.source} (${hint})` : undefined}
-               
-                class="card card-link group relative flex h-full flex-col justify-between overflow-hidden p-6"
-              >
-                <div class="relative z-10">
-                  <div class="flex items-center justify-between gap-2 text-xs font-medium text-muted">
-                    <time datetime={row.date}>{formatDate(row.date)}</time>
-                    <span class="chip gap-1">
-                      {row.source}
-                      {row.external && (
-                        <svg
-                          width="11"
-                          height="11"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          class="text-accent"
-                          aria-hidden="true"
-                          focusable="false"
-                        >
-                          {EXTERNAL_ICON.map((d) => (
-                            <path d={d} />
-                          ))}
-                        </svg>
-                      )}
-                    </span>
-                  </div>
-
-                  <p class="mt-3 text-base font-bold leading-snug text-fg transition-colors group-hover:text-accent">
-                    {row.title}
-                  </p>
-                </div>
-
-                <div class="relative z-10 mt-4 flex items-center justify-between border-t border-border pt-3 text-xs font-semibold text-accent">
-                  <span>{row.lang === 'tr' ? 'Türkçe Makale' : 'English Article'}</span>
-                  <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
-        {truncated && (
-          <a
-            href={seeAllHref}
-            class="btn btn-secondary btn-sm group mt-6"
-          >
-            {t(locale, 'writing.seeAll')}
-            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">
-              →
-            </span>
-          </a>
-        )}
-      </section>
-    )
-  }
+  {articles.length > 0 && (
+    <div>
+      <ul role="list" class="divide-y divide-border border-b border-border">
+        {articles.map(row => (
+          <li>
+            <a href={row.href} class="group grid items-baseline gap-2 py-5 sm:grid-cols-[9rem_1fr_auto] sm:gap-5"
+              target={row.external ? '_blank' : undefined} rel={row.external ? 'noopener noreferrer' : undefined}>
+              <time datetime={row.date} class="text-sm text-muted">{formatDate(row.date)}</time>
+              <span lang={row.lang} class="font-medium leading-relaxed group-hover:text-accent group-hover:underline">{row.title}</span>
+              <span class="text-xs text-muted">{row.lang.toUpperCase()} · {row.source} {row.external && <span aria-label={hint}>↗</span>}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {truncated && <a href={seeAllHref} class="link-arrow mt-7">{t(locale,'writing.seeAll')} →</a>}
+    </div>
+  )}
 
   {/* Academic Publications */}
   {
@@ -186,8 +112,8 @@ const EXTERNAL_ICON = [
             );
             return (
               <li
-               
-                class="card card-link relative overflow-hidden p-6"
+
+                class="relative border-l-2 border-accent pl-5"
               >
                 {entry.data.url ? (
                   <a

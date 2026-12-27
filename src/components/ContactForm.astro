@@ -18,7 +18,7 @@ interface Props {
   location: string;
 }
 
-const { locale, service = '', location } = Astro.props;
+const { locale, service = 'other', location } = Astro.props;
 const L = (tr: string, en: string) => pick(locale, { tr, en });
 
 const services = [
@@ -29,7 +29,7 @@ const services = [
   { value: 'seo', label: L('SEO ve yapay zekâ araması', 'SEO and AI search') },
   { value: 'content', label: L('Reels, video ve Instagram içerik', 'Reels, video and Instagram content') },
   { value: 'automation', label: L('Yapay zekâ ve otomasyon', 'AI and automation') },
-  { value: 'other', label: L('Diğer / emin değilim', 'Other / not sure') },
+  { value: 'other', label: L('Genel', 'General') },
 ];
 
 const field =
@@ -76,14 +76,14 @@ const field =
   </div>
 
   <div>
-    <label for={`${location}-service`} class="text-sm font-medium text-fg">{L('İlgilendiğiniz hizmet', 'Service you need')}</label>
+    <label for={`${location}-service`} class="text-sm font-medium text-fg">{L('Konu', 'Topic')}</label>
     <select id={`${location}-service`} name="service" class={field}>
       {services.map((s) => <option value={s.value} selected={s.value === service}>{s.label}</option>)}
     </select>
   </div>
 
   <div>
-    <label for={`${location}-message`} class="text-sm font-medium text-fg">{L('Kısaca projeniz', 'About your project')}</label>
+    <label for={`${location}-message`} class="text-sm font-medium text-fg">{L('Mesajınız', 'Message')}</label>
     <textarea
       id={`${location}-message`}
       name="message"
@@ -91,9 +91,8 @@ const field =
       minlength="10"
       maxlength="3000"
       rows="4"
-      placeholder={L('Ne yapıyorsunuz, neye ihtiyacınız var?', 'What do you do and what do you need?')}
       class={field}></textarea>
-    <p id={`${location}-message-error`} hidden class="mt-1.5 text-sm text-red-700 dark:text-red-400">{L('Projenizi en az 10 karakterle anlatın.', 'Describe your project in at least 10 characters.')}</p>
+    <p id={`${location}-message-error`} hidden class="mt-1.5 text-sm text-red-700 dark:text-red-400">{L('En az 10 karakter yazın.', 'Enter at least 10 characters.')}</p>
   </div>
 
   <p class="text-xs leading-relaxed text-muted">
@@ -107,7 +106,7 @@ const field =
       data-submit
       class="btn btn-primary disabled:opacity-60"
     >
-      <span data-submit-label>{L('Talebi gönder', 'Send request')}</span>
+      <span data-submit-label>{L('Mesajı gönder', 'Send message')}</span>
     </button>
     <p data-status role="status" aria-live="polite" class="text-sm font-medium"></p>
     <a data-fallback hidden class="text-sm font-semibold text-accent underline underline-offset-4">

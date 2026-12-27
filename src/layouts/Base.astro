@@ -38,7 +38,7 @@ const {
   robots = 'index, follow',
   canonicalUrl,
   contactTopic = 'general',
-  hideContactBar = false,
+  hideContactBar = true,
   pageEvent,
 } = Astro.props;
 const canonical = canonicalUrl ?? canonicalHref(path, Astro.site!);

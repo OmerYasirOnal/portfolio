@@ -55,24 +55,24 @@ export interface Education {
 
 const aboutParagraphs: { tr: string[]; en: string[] } = {
   tr: [
-    'İstanbul’da çalışan bir bilgisayar mühendisiyim. İşletmeler için web sitesi ve yönetim paneli kuruyor, Google Ads reklamlarını yönetiyor, sosyal medya için kısa videolar hazırlıyorum. Öz & Saye Psikoloji, A2 Reklam ve Parla Deniz projelerinde işi ihtiyaç analizinden yayına kadar kendim yürütüyor, teslimden sonra bakım ve desteği sürdürüyorum.',
-    'UniSum ve Odak uygulamalarını (iPhone, iPad, Mac) sıfırdan geliştirip App Store’da yayımladım. Bitirme projem AKIS, birden fazla yapay zekâ ajanını insan onayıyla yöneten bir platform.',
-    'Fatih Sultan Mehmet Vakıf Üniversitesi Bilgisayar Mühendisliği bölümünden Haziran 2026’da mezun oldum. TÜBİTAK 2209-A kapsamında proje yürütücüsü ve araştırmacı olarak çalıştım; IEEE SIU 2025’te yayımlanan bir bildirinin ortak yazarıyım.',
-    'A2 Reklam ve Öz & Saye Psikoloji gibi müşteriler için sosyal medya yönetimi, yapay zekâ destekli Instagram Reels, tanıtım videosu ve sanal sunucu içerikleri üretiyorum.',
+    'İstanbul’da yaşayan bir bilgisayar mühendisiyim. Son dönemde oyun geliştiriyorum. Yanlama’da sürüş fiziği, Skyflock’ta ise tek bir parmak hareketiyle bir kuş sürüsünü yönlendirme fikri üzerine çalışıyorum.',
+    'Odak ve UniSum’u geliştirip App Store’da yayımladım. Mac’te Claude kullanımımı izlemek için yazdığım UsageMeter’ın kaynak kodunu da paylaştım.',
+    'Fatih Sultan Mehmet Vakıf Üniversitesi Bilgisayar Mühendisliği bölümünden 2026’da mezun oldum. Bitirme projem AKIS’te yapay zekâ ajanlarının hangi adımlarda insan onayı alacağını belirleyen bir sistem geliştirdim.',
+    'TÜBİTAK 2209-A kapsamında bir araştırma projesi yürüttüm. Riskli binalardaki beton performansını makine öğrenmesiyle değerlendirdiğimiz çalışma IEEE SIU 2025’te yayımlandı.',
   ],
   en: [
-    'I’m a computer engineer based in Istanbul. I build websites and admin panels for businesses, manage Google Ads campaigns and make short videos for social media. For Öz & Saye Psikoloji, A2 Reklam and Parla Deniz I run the whole job myself, from working out what is needed to launch, and I keep supporting the sites after delivery.',
-    'I built UniSum and Odak (iPhone, iPad, Mac) from scratch and published them on the App Store. My graduation project, AKIS, is a platform that coordinates several AI agents with human approval built in.',
-    'I graduated in Computer Engineering from Fatih Sultan Mehmet Vakıf University in June 2026. I was project lead and researcher on a TÜBİTAK 2209-A project and co-authored a paper published at IEEE SIU 2025.',
-    'I also manage social media and produce AI-assisted Instagram Reels, promo videos and virtual-presenter content for clients such as A2 Reklam and Öz & Saye Psikoloji.',
+    'I’m a computer engineer based in Istanbul. Lately I’ve been working on games, from the driving physics in Yanlama to guiding a flock of birds with a single gesture in Skyflock.',
+    'I built and published Odak and UniSum on the App Store. I also open-sourced UsageMeter, a Mac tool I wrote to track my Claude usage.',
+    'I graduated in computer engineering from Fatih Sultan Mehmet Vakıf University in 2026. For my capstone project, AKIS, I built a system for deciding when AI agents need human approval.',
+    'I led a TÜBİTAK 2209-A research project and co-authored a paper on using machine learning to evaluate concrete performance in at-risk buildings, published at IEEE SIU 2025.',
   ],
 };
 
 export const profile = {
   name: 'Ömer Yasir Önal',
   role: {
-    en: 'Computer Engineer · Websites, Ads and Video Content',
-    tr: 'Bilgisayar Mühendisi · Web Sitesi, Reklam ve Video İçerik',
+    en: 'Computer Engineer · Games, apps and developer tools',
+    tr: 'Bilgisayar Mühendisi · Oyunlar, uygulamalar ve geliştirici araçları',
   },
   location: {
     en: 'Istanbul, Türkiye',
@@ -124,16 +124,8 @@ export const profile = {
    * Hero one-liners. Index 0 is the default.
    */
   taglines: {
-    en: [
-      'Computer Engineer building end-to-end mobile apps (App Store), high-performance corporate web platforms, digital brand infrastructure, SEO and AI search visibility, and backend & AI systems.',
-      'From App Store products like Odak and UniSum to complete corporate websites with SEO and AI search visibility for clients like Öz & Saye Psikoloji, A2 Reklam, and Parla Deniz.',
-      'Computer Engineer in Istanbul delivering mobile applications, modern web platforms, SEO and AI search visibility, and applied AI engineering.',
-    ],
-    tr: [
-      'Müşteri ihtiyaçlarının analizinden teknik planlama, geliştirme ve yayına almaya kadar; mobil uygulama, kurumsal web sitesi, dijital marka kurulumu, SEO ve yapay zekâ aramalarında görünürlük ile backend & yapay zekâ süreçlerini uçtan uca yöneten Bilgisayar Mühendisi.',
-      'App Store’da yayında olan Odak ve UniSum ürünlerimden; Öz & Saye Psikoloji, A2 Reklam ve Parla Deniz gibi kurumsal web ve marka sistemlerine kadar doğrulanmış teslimat.',
-      'İstanbul merkezli Bilgisayar Mühendisi: mobil uygulama, kurumsal web, dijital marka altyapısı, SEO ve yapay zekâ aramalarında görünürlük, yapay zekâ çözümleri.',
-    ],
+    en: ['Game development, mobile applications and open source tools.'],
+    tr: ['Oyun geliştirme, mobil uygulamalar ve açık kaynak araçlar.'],
   },
 
   /** About page paragraphs; `about` joins them for JSON-LD, OG and llms.txt. */
@@ -142,7 +134,7 @@ export const profile = {
   // entity statement names the person explicitly.
   about: {
     tr: aboutParagraphs.tr.join(' '),
-    en: 'Ömer Yasir Önal is a Computer Engineer based in Istanbul. He builds websites and admin panels for businesses, manages Google Ads campaigns and makes short videos for social media. For Öz & Saye Psikoloji, A2 Reklam and Parla Deniz he runs the whole job himself, from working out what is needed to launch, and keeps supporting the sites after delivery. He built UniSum and Odak (iPhone, iPad, Mac) from scratch and published them on the App Store; his graduation project, AKIS, is a platform that coordinates several AI agents with human approval built in. He graduated in Computer Engineering from Fatih Sultan Mehmet Vakıf University in June 2026, was project lead and researcher on a TÜBİTAK 2209-A project and co-authored a paper published at IEEE SIU 2025. He also manages social media and produces AI-assisted Instagram Reels, promo videos and virtual-presenter content for clients such as A2 Reklam and Öz & Saye Psikoloji.',
+    en: 'Ömer Yasir Önal is a Computer Engineer in Istanbul. His projects include Yanlama, Skyflock, Snake Grow.io, Odak, UniSum and the open source macOS utility UsageMeter. He co-authored a paper published at IEEE SIU 2025.',
   },
 
   /** Signal badges for the About section. */
@@ -290,8 +282,8 @@ export const profile = {
   ] satisfies SkillGroup[],
 
   availability: {
-    en: 'Available for corporate web, mobile app, backend/AI projects, and engineering collaborations (open to relocation).',
-    tr: 'Kurumsal web, mobil uygulama, backend/yapay zekâ projeleri ve mühendislik iş birlikleri için uygun (şehir değişikliğine açık).',
+    en: 'Contact me with questions or ideas for collaboration.',
+    tr: 'Sorularınız veya iş birliği fikirleriniz için bana yazabilirsiniz.',
   },
 
   education: {
@@ -299,8 +291,8 @@ export const profile = {
     degree_tr: 'Bilgisayar Mühendisliği Lisans',
     school_en: 'Fatih Sultan Mehmet Vakıf University',
     school_tr: 'Fatih Sultan Mehmet Vakıf Üniversitesi',
-    graduation_en: 'June 2026',
-    graduation_tr: 'Haziran 2026',
+    graduation_en: 'July 2026',
+    graduation_tr: 'Temmuz 2026',
   } satisfies Education,
 
   certifications: [

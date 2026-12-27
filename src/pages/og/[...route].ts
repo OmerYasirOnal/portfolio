@@ -98,7 +98,7 @@ for (const locale of locales) {
   };
   pages[ogPageKey('contact', locale)] = {
     heading: tr ? 'İletişim' : 'Contact',
-    sub: tr ? 'WhatsApp, e-posta veya kısa teklif formu' : 'WhatsApp, email or a short quote form',
+    sub: tr ? 'WhatsApp, e-posta veya mesaj formu' : 'WhatsApp, email or a contact form',
   };
 
   // Per-project: title + localized tagline.
