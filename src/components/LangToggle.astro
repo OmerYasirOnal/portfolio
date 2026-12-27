@@ -50,13 +50,14 @@ const segments = [
       <a
         href={seg.href}
         hreflang={seg.code}
+        title={seg.active ? undefined : seg.aria}
         aria-current={seg.active ? 'true' : undefined}
         aria-label={seg.active ? undefined : seg.aria}
         class:list={[
-          'rounded-md px-2 py-2 text-xs leading-none transition-colors sm:px-2.5',
+          'min-w-8 rounded-md px-2 py-[11px] text-center text-xs leading-none transition-colors sm:px-2.5',
           seg.active
-            ? 'bg-accent-soft font-semibold text-accent'
-            : 'text-muted hover:text-fg',
+            ? 'hidden bg-accent-soft font-semibold text-accent sm:block'
+            : 'text-fg hover:bg-surface hover:text-accent',
         ]}
       >
         {seg.label}

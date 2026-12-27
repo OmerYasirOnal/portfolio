@@ -1,0 +1,31 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Locale } from '../data/i18n';
+import history from '../assets/agentses/serit-genis-koyu.png';
+import approval from '../assets/agentses/serit-onay-acik.png';
+import pointer from '../assets/agentses/katman-halka.png';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = (tr: string, en: string) => locale === 'tr' ? tr : en;
+const screens = [
+  [history, L('Komutlar ve yanıtlar', 'Commands and responses'), L('AgentSes’in genişletilmiş konuşma geçmişi', 'Expanded AgentSes conversation history')],
+  [approval, L('Takvim için izin isteği', 'Calendar permission request'), L('Takvim uygulamasına erişim seçenekleri', 'Options for granting access to Calendar')],
+  [pointer, L('Ekranda yönlendirme', 'On-screen guidance'), L('Ajanın imleci, vurguladığı satır ve açıklamaları', 'The assistant’s pointer, highlighted line and annotations')],
+] as const;
+---
+<section class="mt-9" aria-label={L('AgentSes ekran görüntüleri','AgentSes screenshots')}>
+  <div class="grid gap-5 sm:grid-cols-2">
+    {screens.map(async ([src, title, alt], i) => {
+      const full = await getImage({ src, format:'webp', quality:92 });
+      return (
+        <a href={full.src} target="_blank" rel="noopener noreferrer" class:list={['group',i === 0 && 'sm:col-span-2']}>
+          <Image src={src} alt={alt} widths={[480,800,1200,1600]} quality={88} sizes={i === 0 ? '(min-width: 896px) 832px, 92vw' : '(min-width: 640px) 410px, 92vw'} loading={i === 0 ? 'eager' : 'lazy'} class="w-full rounded-xl"/>
+          <span class="link-arrow mt-2 group-hover:underline">{title} ↗</span>
+          <span class="sr-only">{L('Yeni sekmede büyüt','Enlarge in new tab')}</span>
+        </a>
+      );
+    })}
+  </div>
+  <p class="mt-4 text-sm text-muted">{L('AgentSes 0.2.0 arayüzünden örnek komutlarla alınan ekran görüntüleri.', 'Screenshots of AgentSes 0.2.0 using sample commands.')}</p>
+</section>

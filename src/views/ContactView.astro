@@ -1,16 +1,10 @@
 ---
-/**
- * ContactView - /contact: four topic WhatsApp shortcuts, direct channels
- * and the short quote form.
- */
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ContactChannels from '../components/ContactChannels.astro';
 import ContactForm from '../components/ContactForm.astro';
-import Icon from '../components/Icon.astro';
 import { localizePath, pick, t, type Locale } from '../data/i18n';
-import { whatsappHref, type ContactTopic } from '../lib/contact';
 import { breadcrumbJsonLd, canonicalHref, jsonLdScript } from '../lib/seo';
 import { ogPagePath } from '../lib/og';
 
@@ -21,13 +15,6 @@ interface Props {
 const { locale } = Astro.props;
 const L = (tr: string, en: string) => pick(locale, { tr, en });
 const path = localizePath(locale, '/contact');
-
-const shortcuts: { topic: ContactTopic; label: string }[] = [
-  { topic: 'web', label: L('Web sitesi yaptırmak istiyorum', 'I need a website') },
-  { topic: 'google-ads', label: L('Google Ads desteği istiyorum', 'I need help with Google Ads') },
-  { topic: 'meta-ads', label: L('Instagram / Facebook reklamı istiyorum', 'I need Instagram / Facebook ads') },
-  { topic: 'content', label: L('Instagram içeriği istiyorum', 'I need Instagram content') },
-];
 
 const contactLd = {
   '@context': 'https://schema.org',
@@ -43,11 +30,8 @@ const crumbs = breadcrumbJsonLd([
 ---
 
 <Base
-  title={L('İletişim ve Teklif | Ömer Yasir Önal', 'Contact and Quotes | Ömer Yasir Önal')}
-  description={L(
-    'Web sitesi, reklam yönetimi, SEO, Reels veya video için WhatsApp’tan yazın, e-posta gönderin ya da kısa teklif formunu doldurun.',
-    'Message me on WhatsApp, send an email or fill in the short quote form for websites, ads, SEO, Reels or video.',
-  )}
+  title={L('İletişim | Ömer Yasir Önal','Contact | Ömer Yasir Önal')}
+  description={L('Projelerim, yazılarım veya bir iş birliği hakkında bana ulaşın.', 'Get in touch about my projects, writing or a collaboration.')}
   path={path}
   lang={locale}
   ogImage={ogPagePath('contact', locale)}
@@ -58,51 +42,15 @@ const crumbs = breadcrumbJsonLd([
   <SiteHeader locale={locale} path={path} />
 
   <main id="main" class="container-page pb-20 pt-16 md:pb-24 md:pt-20">
-    <p class="eyebrow">{t(locale, 'nav.contact')}</p>
-    <h1 class="h-display mt-3 max-w-3xl">
-      {L('Projenizi konuşalım.', 'Let’s talk about your project.')}
-    </h1>
-    <p class="lead mt-5">
-      {L(
-        'En hızlı yol WhatsApp. Aşağıdan konunuza uygun mesajı seçin, hazır metinle açılsın. Yazmayı tercih ederseniz e-posta ya da form da olur.',
-        'WhatsApp is the fastest way. Pick your topic below and the chat opens with a ready message. Email or the form work too.',
-      )}
-    </p>
-
-    <section class="mt-12" aria-labelledby="wa-h">
-      <h2 id="wa-h" class="h-card">{L('Konuya göre WhatsApp', 'WhatsApp by topic')}</h2>
-      <ul class="mt-4 grid max-w-3xl gap-3 sm:grid-cols-2" role="list">
-        {
-          shortcuts.map((s) => (
-            <li>
-              <a
-                href={whatsappHref(locale, s.topic)}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track="whatsapp_click"
-                data-track-location="contact_shortcut"
-                data-track-topic={s.topic}
-                class="card card-link flex h-full items-center justify-between gap-3 p-4 text-[0.95rem] font-medium text-fg"
-              >
-                {s.label}
-                <Icon name="whatsapp" size={18} class="shrink-0 text-accent" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
+    <h1 class="h-display">{t(locale,'nav.contact')}</h1>
+    <p class="lead mt-4">{L('Bir projeyle ilgili sorunuz varsa, bir yazıya katkı yapmak ya da birlikte çalışmak isterseniz bana yazabilirsiniz.', 'Get in touch if you have a question about a project, a suggestion for an article or an idea for working together.')}</p>
     <section class="mt-16 grid gap-10 border-t border-border pt-12 md:grid-cols-[1fr_1.15fr] md:gap-16">
       <div>
         <h2 class="h-section">{L('Doğrudan iletişim', 'Direct contact')}</h2>
         <div class="mt-6"><ContactChannels locale={locale} location="contact_page" tone="light" /></div>
-        <p class="mt-6 text-sm leading-relaxed text-muted">
-          {L('İstanbul’dayım; Türkiye’nin her yerinden ve yurt dışından uzaktan çalışıyorum.', 'Based in Istanbul, working remotely with clients across Türkiye and abroad.')}
-        </p>
       </div>
       <div class="card p-6 sm:p-8">
-        <h2 class="h-section">{L('Kısa teklif formu', 'Short quote form')}</h2>
+        <h2 class="h-section">{L('Mesaj yazın', 'Send a message')}</h2>
         <div class="mt-6"><ContactForm locale={locale} location="contact_page" /></div>
       </div>
     </section>

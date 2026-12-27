@@ -1,0 +1,45 @@
+---
+import agent from '../assets/agentses/serit-genis-koyu.png';
+import { Image } from 'astro:assets';
+import { PATHS as sky } from '../data/skyflock';
+import { PATHS as grow } from '../data/grow-io';
+import { type Locale, localizePath } from '../data/i18n';
+import car from '../assets/showcase/yanlama.jpg';
+import Icon from './Icon.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = (tr:string,en:string) => locale === 'tr' ? tr : en;
+const projects = [
+  { slug:'agentses', name:'AgentSes', area:L('Yapay zekâ · macOS','AI · macOS'),
+    text:L('Mac’i Türkçe ve İngilizce sesli komutlarla yönetmek için bir asistan geliştiriyorum. AgentSes’in hangi düğmeye yöneldiğini kendi imlecinden takip edebiliyorum.', 'I’m building a voice assistant for controlling a Mac in Turkish and English. Its own pointer shows me which control it’s about to use.') },
+  { slug:'yanlama', name:'Yanlama', area:L('Oyun · Unity 6','Game · Unity 6'),
+    text:L('Bir Türk mahallesinde geçen drift oyunum. Her parçanın ağırlığını ve konumunu ayrı ayrı hesaplıyorum. Garajda arka koltukları söktüğünüzde arabanın virajdaki tepkisi değişiyor.', 'My drifting game set in a Turkish neighbourhood. I model each part’s mass and position, so even removing the rear seats changes how the car corners.') },
+];
+const related = [
+  { name:'AKIS', href:localizePath(locale,'/projects/akis/'), text:L('Birden fazla yapay zekâ ajanının adımlarını izlemek ve gerektiğinde insan onayı almak için geliştirdiğim platform.', 'A platform I built to track multiple AI agents and request human approval at specific steps.') },
+  { name:'Skyflock', href:sky[locale], text:L('Tek çizgiyle aynı renkteki kuşları yuvalarına yönlendirdiğiniz bulmaca. İlk bölümü tarayıcıda deneyebilirsiniz.', 'Guide birds of the same colour home with a single stroke. Try the first area in your browser.') },
+  { name:'newBrain', href:localizePath(locale,'/projects/newbrain/'), text:L('Türkçe bir dil modelini PyTorch ile sıfırdan yazdım. Metni parçalara ayıran koddan modelin eğitimine kadar her adımı denedim.', 'I built a Turkish language model from scratch in PyTorch, from implementing the tokenizer to training the model.') },
+  { name:'Snake Grow.io', href:grow[locale], text:L('Klasik yılan oyununa bilgisayar kontrollü rakipler ve süreye karşı yarış ekledim. iPhone ve iPad için yayında.', 'I added computer-controlled rivals and timed runs to the classic snake game. Available on iPhone and iPad.') },
+];
+---
+<div class="grid gap-x-10 gap-y-8 md:grid-cols-2">
+  {projects.map(project => (
+    <a href={localizePath(locale,'/projects/'+project.slug+'/')} class="group">
+      <div class="mb-5 aspect-video overflow-hidden rounded-xl">
+        {project.slug === 'agentses' ? <Image src={agent} alt={L('AgentSes konuşma geçmişi','AgentSes conversation history')} widths={[480,768,1200]} quality={88} sizes="(min-width: 768px) 470px, 94vw" loading="eager" class="size-full object-cover object-top"/> :
+          <Image src={car} alt={L('Yanlama’da drift alanından bir kare','Drifting in Yanlama')} widths={[480,768,1200]} sizes="(min-width: 768px) 470px, 94vw" loading="eager" class="size-full object-cover"/>}
+      </div>
+      <p class="eyebrow">{project.area}</p>
+      <h3 class="mt-2 flex items-center justify-between text-3xl font-semibold tracking-tight group-hover:text-accent">
+        {project.name}<Icon name="arrow" size={20} class="text-accent"/>
+      </h3>
+      <p class="mt-3 leading-relaxed text-muted">{project.text}</p>
+    </a>
+  ))}
+  {related.map(item => (
+    <a href={item.href} class="group border-t border-border pt-6">
+      <h3 class="flex items-center gap-2 text-lg font-semibold group-hover:text-accent">{item.name}<Icon name="arrow" size={16} class="text-accent"/></h3>
+      <p class="mt-2 text-[.95rem] leading-relaxed text-muted">{item.text}</p>
+    </a>
+  ))}
+</div>

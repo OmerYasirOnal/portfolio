@@ -1,9 +1,5 @@
 ---
-/**
- * WorkView - /projects: client work first, then concept designs (clearly
- * labelled as concepts), own content, own apps, and engineering / AI /
- * research projects. Plain sections with real h2 headings.
- */
+import RecentProjects from '../components/RecentProjects.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -29,7 +25,7 @@ const all = (await getCollection('projects', (e) => !e.data.draft)).sort((a, b) 
 const client = all.filter((e) => e.data.group === 'client');
 const apps = all.filter((e) => e.data.group === 'product' && e.data.category === 'Mobile' && e.data.links?.appstore);
 const ownContent = all.filter((e) => e.data.group !== 'client' && e.data.category === 'Content');
-const engineering = all.filter((e) => e.data.group !== 'client' && !apps.includes(e) && !ownContent.includes(e));
+const engineering = all.filter((e) => e.data.group !== 'client' && !['yanlama','hoppala','agentses','akis','newbrain'].includes(e.id) && !apps.includes(e) && !ownContent.includes(e));
 
 const crumbs = breadcrumbJsonLd([
   { name: t(locale, 'nav.home'), url: canonicalHref(localizePath(locale, '/'), Astro.site!) },
@@ -38,11 +34,8 @@ const crumbs = breadcrumbJsonLd([
 ---
 
 <Base
-  title={L('Çalışmalar: Müşteri Projeleri, Uygulamalar ve AI | Ömer Yasir Önal', 'Work: Client Projects, Apps and AI | Ömer Yasir Önal')}
-  description={L(
-    'A2 Reklam, Öz & Saye Psikoloji ve Parla Deniz için kurulan siteler, reklam ve video işleri; App Store’daki Odak ve UniSum; AKIS ve newBrain gibi yapay zekâ projeleri.',
-    'Websites, ads and video for A2 Reklam, Öz & Saye Psikoloji and Parla Deniz; Odak and UniSum on the App Store; AI projects such as AKIS and newBrain.',
-  )}
+  title={L('Çalışmalar | Ömer Yasir Önal','Projects | Ömer Yasir Önal')}
+  description={L('Yapay zekâ çalışmalarım, oyunlarım, mobil uygulamalarım, açık kaynak katkılarım, araştırmalarım ve web projelerim.', 'My AI projects, games, mobile apps, open source contributions, research and web projects.')}
   path={path}
   lang={locale}
   ogImage={ogProjectsPath(locale)}
@@ -51,28 +44,78 @@ const crumbs = breadcrumbJsonLd([
   <SiteHeader locale={locale} path={path} />
 
   <main id="main">
-    <div class="container-page pt-14 md:pt-20">
-      <SectionHead
-        as="h1"
-        class="mb-0 md:mb-0"
-        label={t(locale, 'nav.work')}
-        title={L('Yaptığım işler', 'Work')}
-        intro={L(
-          'Önce müşteriler için yaptıklarım, sonra kendi ürünlerim ve mühendislik çalışmalarım. Her kartın arkasında ne problemi çözdüğünü ve neyi nasıl yaptığımı anlatan bir sayfa var.',
-          'Client work first, then my own products and engineering projects. Each card opens a page on the problem, what I did and how.',
-        )}
-      />
+    <div class="container-page pt-12 sm:pt-16">
+      <h1 class="h-display">{t(locale,'nav.work')}</h1>
+      <nav class="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-accent" aria-label={L('Çalışma alanları','Project categories')}>
+        {[[ 'recent', L('Yapay zekâ ve oyunlar','AI and games') ],['apps-h',L('Uygulamalar','Apps')],['eng-h',L('Mühendislik','Engineering')],['content-h',L('Video','Video')],['client-h',L('İş birlikleri','Collaborations')],['concept-h',L('Konseptler','Concepts')]].map(([id,label]) => <a href={'#'+id} class="hover:underline">{label}</a>)}
+      </nav>
+      <section class="py-12">
+        <h2 class="h-section mb-7" id="recent">{L('Yapay zekâ ve oyunlar','AI and games')}</h2>
+        <RecentProjects locale={locale}/>
+        <a href={localizePath(locale,'/projects/hoppala/')} class="link-arrow mt-8">{L('Hoppala · Tarayıcıda çalışan platform oyunum','Hoppala · My browser platformer')} →</a>
+      </section>
     </div>
+
+    <section class:list={['section', ownContent.length > 0 && 'border-t border-border']} aria-labelledby="apps-h">
+      <div class="container-page">
+        <SectionHead
+          id="apps-h"
+          label={L('Kendi ürünlerim', 'My own products')}
+          title={L('Mobil uygulamalar', 'Mobile apps')}
+        />
+        <div class="grid gap-6 md:grid-cols-2">
+          {apps.map((entry) => <ProjectCard locale={locale} entry={entry} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section border-t border-border" aria-labelledby="eng-h">
+      <div class="container-page">
+        <SectionHead
+          id="eng-h"
+          label={L('Mühendislik ve araştırma', 'Engineering and research')}
+          title={L('Yapay zekâ, açık kaynak ve akademik projeler', 'AI, open-source and academic projects')}
+          link={{ href: localizePath(locale, '/about'), text: L('Akademik geçmiş', 'Academic background') }}
+        />
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {engineering.map((entry) => <ProjectCard locale={locale} entry={entry} />)}
+        </div>
+      </div>
+    </section>
+    {
+      ownContent.length > 0 && (
+        <section class="section" aria-labelledby="content-h">
+          <div class="container-page">
+            <SectionHead
+              id="content-h"
+              label={L('Kendi içeriklerim', 'My own content')}
+              title={L('Instagram’da ürettiğim seri', 'The series I produce on Instagram')}
+            />
+            <div class:list={['grid gap-6', ownContent.length === 1 ? 'max-w-3xl' : 'md:grid-cols-2']}>
+              {ownContent.map((entry) => <ProjectCard locale={locale} entry={entry} size="lg" />)}
+            </div>
+            {ownContent.some((e) => e.id === 'kuran-reels') && (
+              <p class="mt-6">
+                <a href={localizePath(locale, '/kuran-reels/')} class="link-arrow">
+                  {L('Kur’an Reels: tüm bölümler', 'Qur’an Reels: all episodes')}
+                  <Icon name="arrow" size={15} />
+                </a>
+              </p>
+            )}
+          </div>
+        </section>
+      )
+    }
 
     <section class="section pt-12 md:pt-14" aria-labelledby="client-h">
       <div class="container-page">
         <SectionHead
           id="client-h"
           label={`${client.length} ${L('proje', client.length === 1 ? 'project' : 'projects')}`}
-          title={L('Müşteri işleri', 'Client work')}
+          title={L('İş birlikleri', 'Collaborations')}
         />
         <div class="grid gap-6 md:grid-cols-2">
-          {client.map((entry, i) => <div><ProjectCard locale={locale} entry={entry} size={i === 0 ? 'lg' : 'md'} eager={i === 0} /></div>)}
+          {client.map((entry, i) => <div><ProjectCard locale={locale} entry={entry} size={i === 0 ? 'lg' : 'md'} /></div>)}
         </div>
       </div>
     </section>
@@ -94,62 +137,11 @@ const crumbs = breadcrumbJsonLd([
       </div>
     </section>
 
-    {
-      ownContent.length > 0 && (
-        <section class="section" aria-labelledby="content-h">
-          <div class="container-page">
-            <SectionHead
-              id="content-h"
-              label={L('Kendi içeriklerim', 'My own content')}
-              title={L('Instagram’da ürettiğim seri', 'The series I produce on Instagram')}
-              intro={L(
-                'Müşterilere sunduğum Reels kurgu ve video hattını önce kendi hesabımda kullanıyorum.',
-                'I run the same Reels and video pipeline I offer clients on my own account first.',
-              )}
-            />
-            <div class:list={['grid gap-6', ownContent.length === 1 ? 'max-w-3xl' : 'md:grid-cols-2']}>
-              {ownContent.map((entry) => <ProjectCard locale={locale} entry={entry} size="lg" />)}
-            </div>
-            {ownContent.some((e) => e.id === 'kuran-reels') && (
-              <p class="mt-6">
-                <a href={localizePath(locale, '/kuran-reels/')} class="link-arrow">
-                  {L('Kur’an Reels: tüm bölümler', 'Qur’an Reels: all episodes')}
-                  <Icon name="arrow" size={15} />
-                </a>
-              </p>
-            )}
-          </div>
-        </section>
-      )
-    }
-
-    <section class:list={['section', ownContent.length > 0 && 'border-t border-border']} aria-labelledby="apps-h">
-      <div class="container-page">
-        <SectionHead
-          id="apps-h"
-          label={L('Kendi ürünlerim', 'My own products')}
-          title={L('App Store’da yayında', 'Live on the App Store')}
-        />
-        <div class="grid gap-6 md:grid-cols-2">
-          {apps.map((entry) => <ProjectCard locale={locale} entry={entry} />)}
-        </div>
-      </div>
-    </section>
-
-    <section class="section border-t border-border" aria-labelledby="eng-h">
-      <div class="container-page">
-        <SectionHead
-          id="eng-h"
-          label={L('Mühendislik ve araştırma', 'Engineering and research')}
-          title={L('Yapay zekâ, açık kaynak ve akademik projeler', 'AI, open-source and academic projects')}
-          link={{ href: localizePath(locale, '/about'), text: L('Akademik geçmiş', 'Academic background') }}
-        />
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {engineering.map((entry) => <ProjectCard locale={locale} entry={entry} />)}
-        </div>
-      </div>
-    </section>
   </main>
 
   <SiteFooter locale={locale} />
 </Base>
+
+<style>
+  main :global(h2[id]) {scroll-margin-top:6rem}
+</style>

@@ -18,7 +18,7 @@ interface Props {
   location: string;
 }
 
-const { locale, service = '', location } = Astro.props;
+const { locale, service = 'other', location } = Astro.props;
 const L = (tr: string, en: string) => pick(locale, { tr, en });
 
 const services = [
@@ -29,11 +29,11 @@ const services = [
   { value: 'seo', label: L('SEO ve yapay zekâ araması', 'SEO and AI search') },
   { value: 'content', label: L('Reels, video ve Instagram içerik', 'Reels, video and Instagram content') },
   { value: 'automation', label: L('Yapay zekâ ve otomasyon', 'AI and automation') },
-  { value: 'other', label: L('Diğer / emin değilim', 'Other / not sure') },
+  { value: 'other', label: L('Genel', 'General') },
 ];
 
 const field =
-  'mt-1.5 w-full rounded-lg border border-border-strong bg-card px-3.5 py-3 text-[0.95rem] text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20';
+  'mt-1.5 w-full rounded-lg border border-border-strong bg-card px-3.5 py-3 text-base text-fg placeholder:text-muted aria-invalid:border-red-600 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20';
 ---
 
 <form
@@ -42,10 +42,10 @@ const field =
   data-target-email={profile.email}
   data-msg-sending={L('Gönderiliyor…', 'Sending…')}
   data-msg-success={L('Teşekkürler, mesajınız ulaştı. En kısa sürede dönüş yapacağım.', 'Thanks, your message arrived. I will get back to you soon.')}
-  data-msg-fallback={L('Form şu an gönderilemedi; mesajınız e-posta uygulamanızda hazır, göndermeniz yeterli.', 'The form could not be sent; your message is ready in your email app, just press send.')}
+  data-msg-fallback={L('Gönderim doğrulanamadı. Bilgileriniz formda duruyor. E-postayla gönderebilirsiniz.', 'Delivery could not be confirmed. Your details are still in the form. You can send them by email.')}
   data-msg-invalid={L('Lütfen işaretli alanları kontrol edin.', 'Please check the highlighted fields.')}
   class="space-y-4"
-  novalidate
+  method="post" action="/api/contact"
 >
   <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
     <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
@@ -56,6 +56,7 @@ const field =
     <div>
       <label for={`${location}-name`} class="text-sm font-medium text-fg">{L('Ad veya şirket adı', 'Name or company')}</label>
       <input id={`${location}-name`} name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" class={field} />
+      <p id={`${location}-name-error`} hidden class="mt-1.5 text-sm text-red-700 dark:text-red-400">{L('En az 2 karakter yazın.', 'Enter at least 2 characters.')}</p>
     </div>
     <div>
       <label for={`${location}-contact`} class="text-sm font-medium text-fg">{L('E-posta veya telefon', 'Email or phone')}</label>
@@ -70,18 +71,19 @@ const field =
         placeholder={L('ornek@firma.com veya 05xx…', 'name@company.com or phone')}
         class={field}
       />
+      <p id={`${location}-contact-error`} hidden class="mt-1.5 text-sm text-red-700 dark:text-red-400">{L('Geçerli bir e-posta adresi veya telefon numarası girin.', 'Enter a valid email address or phone number.')}</p>
     </div>
   </div>
 
   <div>
-    <label for={`${location}-service`} class="text-sm font-medium text-fg">{L('İlgilendiğiniz hizmet', 'Service you need')}</label>
+    <label for={`${location}-service`} class="text-sm font-medium text-fg">{L('Konu', 'Topic')}</label>
     <select id={`${location}-service`} name="service" class={field}>
       {services.map((s) => <option value={s.value} selected={s.value === service}>{s.label}</option>)}
     </select>
   </div>
 
   <div>
-    <label for={`${location}-message`} class="text-sm font-medium text-fg">{L('Kısaca projeniz', 'About your project')}</label>
+    <label for={`${location}-message`} class="text-sm font-medium text-fg">{L('Mesajınız', 'Message')}</label>
     <textarea
       id={`${location}-message`}
       name="message"
@@ -89,8 +91,8 @@ const field =
       minlength="10"
       maxlength="3000"
       rows="4"
-      placeholder={L('Ne yapıyorsunuz, neye ihtiyacınız var?', 'What do you do and what do you need?')}
       class={field}></textarea>
+    <p id={`${location}-message-error`} hidden class="mt-1.5 text-sm text-red-700 dark:text-red-400">{L('En az 10 karakter yazın.', 'Enter at least 10 characters.')}</p>
   </div>
 
   <p class="text-xs leading-relaxed text-muted">
@@ -104,9 +106,12 @@ const field =
       data-submit
       class="btn btn-primary disabled:opacity-60"
     >
-      <span data-submit-label>{L('Talebi gönder', 'Send request')}</span>
+      <span data-submit-label>{L('Mesajı gönder', 'Send message')}</span>
     </button>
     <p data-status role="status" aria-live="polite" class="text-sm font-medium"></p>
+    <a data-fallback hidden class="text-sm font-semibold text-accent underline underline-offset-4">
+      {L('E-posta uygulamasını aç', 'Open email app')}
+    </a>
   </div>
 </form>
 
@@ -117,10 +122,12 @@ const field =
   const PHONE_RE = /^\+?[\d\s()-]{10,20}$/;
 
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    form.noValidate = true;
     const started = form.querySelector<HTMLInputElement>('input[name="started"]')!;
     const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
     const btnLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
     const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const emailLink = form.querySelector<HTMLAnchorElement>('[data-fallback]')!;
     const defaultLabel = btnLabel.textContent ?? '';
     const location = form.dataset.location ?? 'form';
 
@@ -132,13 +139,24 @@ const field =
           track('quote_start', { location });
         }
       },
-      { once: true },
     );
 
     const setStatus = (msg: string, ok: boolean) => {
       status.textContent = msg;
       status.className = `text-sm font-medium ${ok ? 'text-accent' : 'text-red-700 dark:text-red-400'}`;
     };
+
+    form.addEventListener('input', (e) => {
+      const field = e.target;
+      if (field instanceof HTMLElement && field.getAttribute('aria-invalid') === 'true') {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+        document.getElementById(field.id + '-error')!.hidden = true;
+      }
+      status.textContent = '';
+      emailLink.hidden = true;
+      emailLink.removeAttribute('href');
+    });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -159,7 +177,10 @@ const field =
       for (const [key, valid] of fields) {
         const el = form.querySelector<HTMLElement>(`[name="${key}"]`)!;
         el.setAttribute('aria-invalid', String(!valid));
-        el.classList.toggle('!border-red-600', !valid);
+        const error = document.getElementById(el.id + '-error')!;
+        error.hidden = valid;
+        if (valid) el.removeAttribute('aria-describedby');
+        else el.setAttribute('aria-describedby', error.id);
         if (!valid && !firstInvalid) firstInvalid = el;
       }
       if (firstInvalid) {
@@ -168,6 +189,7 @@ const field =
         return;
       }
 
+      emailLink.hidden = true;
       btn.disabled = true;
       btnLabel.textContent = form.dataset.msgSending ?? '';
       status.textContent = '';
@@ -175,13 +197,15 @@ const field =
       const fallback = () => {
         const subject = `[omeryasironal.com] ${serviceLabel} - ${name}`;
         const body = `${name}\n${contact}\n${serviceLabel}\n\n${message}`;
-        window.location.href = `mailto:${form.dataset.targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        setStatus(form.dataset.msgFallback ?? '', true);
+        emailLink.href = `mailto:${form.dataset.targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        emailLink.hidden = false;
+        setStatus(form.dataset.msgFallback ?? '', false);
       };
 
       try {
         const res = await fetch('/api/contact', {
           method: 'POST',
+          signal: AbortSignal.timeout?.(15000),
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             name,

@@ -120,8 +120,8 @@ const dict: Record<string, Record<Locale, string>> = {
 
   'projects.title': { en: 'Projects & Case Studies', tr: 'Projeler ve Vaka Analizleri' },
   'projects.intro': {
-    en: 'A selection of mobile applications live on the App Store, corporate websites and brand platforms built for businesses, and applied AI systems.',
-    tr: 'App Store’da yayında olan mobil uygulamalarım, işletmeler için uçtan uca kurduğum kurumsal web ve marka platformları ile yapay zeka projelerim.',
+    en: 'Games, mobile apps, open source tools and research.',
+    tr: 'Oyunlar, mobil uygulamalar, açık kaynak araçlar ve araştırmalar.',
   },
   'projects.backToAll': { en: 'Back to all projects', tr: 'Tüm projelere dön' },
   'project.overview': { en: 'Overview', tr: 'Genel Bakış' },
@@ -326,6 +326,7 @@ const dict: Record<string, Record<Locale, string>> = {
   'category.AI-Agents': { en: 'AI & Automation Platform', tr: 'Yapay Zekâ ve Otomasyon' },
   'category.Applied-AI': { en: 'Applied AI Solution', tr: 'Uygulamalı Yapay Zekâ' },
   'category.ML-Research': { en: 'Scientific Research', tr: 'Bilimsel Araştırma' },
+  'category.Game': { en: 'Game', tr: 'Oyun' },
   'category.Mobile': { en: 'Mobile Application', tr: 'Mobil Uygulama' },
   'category.Web': { en: 'Corporate Web & Brand', tr: 'Kurumsal Web ve Marka' },
   'category.DevTool': { en: 'Software Tool', tr: 'Yazılım Aracı' },

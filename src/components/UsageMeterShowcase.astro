@@ -1,0 +1,58 @@
+---
+/**
+ * UsageMeter showcase: one picture. The dashboard with the menu-bar
+ * popover beside it; theme-aware. Screenshots use the app's sample data.
+ */
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { pick, type Locale } from '../data/i18n';
+import dashboard from '../assets/showcase/usagemeter.webp';
+import dashboardDark from '../assets/usagemeter/dashboard-dark.webp';
+import popover from '../assets/usagemeter/popover.webp';
+import popoverDark from '../assets/usagemeter/popover-dark.webp';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const L = (tr: string, en: string) => pick(locale, { tr, en });
+const dashAlt = L(
+  'UsageMeter paneli: projeye göre günlük token grafiği',
+  'UsageMeter dashboard: tokens per day by project',
+);
+const popAlt = L(
+  'UsageMeter menü çubuğu penceresi: Claude, ChatGPT ve AGY limitleri',
+  'UsageMeter menu-bar popover: Claude, ChatGPT and AGY limits',
+);
+const dashSizes = '(min-width: 896px) 680px, 92vw';
+const popSizes = '(min-width: 896px) 220px, 60vw';
+const large = async (src: ImageMetadata) => (await getImage({src, format:'webp', quality:94})).src;
+const frame = 'w-full rounded-lg border border-border';
+---
+
+<figure class="mt-10">
+  <div class="grid items-center gap-4 sm:grid-cols-[minmax(0,3.1fr)_minmax(0,1fr)]">
+    <div>
+      <a href={await large(dashboard)} target="_blank" rel="noopener noreferrer" class="block dark:hidden">
+        <Image src={dashboard} alt={dashAlt} widths={[640, 960, 1360, 1800]} sizes={dashSizes} loading="eager" class={frame} />
+        <span class="sr-only">{L('Yeni sekmede büyüt','Enlarge in new tab')}</span>
+      </a>
+      <a href={await large(dashboardDark)} target="_blank" rel="noopener noreferrer" class="hidden dark:block">
+        <Image src={dashboardDark} alt={dashAlt} widths={[640, 960, 1360, 1800]} sizes={dashSizes} class={frame} />
+        <span class="sr-only">{L('Yeni sekmede büyüt','Enlarge in new tab')}</span>
+      </a>
+    </div>
+    <div class="mx-auto w-3/5 sm:w-full">
+      <a href={await large(popover)} target="_blank" rel="noopener noreferrer" class="block dark:hidden">
+        <Image src={popover} alt={popAlt} widths={[240, 440, 640]} sizes={popSizes} loading="eager" class={frame} />
+        <span class="sr-only">{L('Yeni sekmede büyüt','Enlarge in new tab')}</span>
+      </a>
+      <a href={await large(popoverDark)} target="_blank" rel="noopener noreferrer" class="hidden dark:block">
+        <Image src={popoverDark} alt={popAlt} widths={[240, 440, 640]} sizes={popSizes} class={frame} />
+        <span class="sr-only">{L('Yeni sekmede büyüt','Enlarge in new tab')}</span>
+      </a>
+    </div>
+  </div>
+  <figcaption class="mt-3 text-xs text-muted">{L('Görsellerde örnek veriler kullanıldı. Büyütmek için bir görsel seçin.', 'Screenshots use sample data. Select an image to enlarge it.')}</figcaption>
+</figure>
