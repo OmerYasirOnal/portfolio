@@ -8,7 +8,8 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import AgentSesArt from '../components/AgentSesArt.astro';
+import UsageMeterShowcase from '../components/UsageMeterShowcase.astro';
+import AgentSesScreens from '../components/AgentSesScreens.astro';
 import ProjectCaseStudy from '../components/ProjectCaseStudy.astro';
 import { Image } from 'astro:assets';
 import garage from '../assets/garaj.jpg';
@@ -69,6 +70,19 @@ const videoLd = data.videos.map((v) => ({
   creator: { '@id': `${new URL(Astro.site!).origin}/#person` },
   ...(v.url ? { url: v.url } : {}),
 }));
+// The app itself, under the same @id as on its product site.
+const appLd = entry.id === 'usagemeter' && {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': 'https://omeryasironal.github.io/UsageMeter/#app',
+  name: data.title,
+  description: tagline,
+  url: 'https://omeryasironal.github.io/UsageMeter/',
+  operatingSystem: 'macOS 15.0 or later',
+  applicationCategory: 'DeveloperApplication',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@id': `${new URL(Astro.site!).origin}/#person` },
+};
 const crumbs = breadcrumbJsonLd([
   { name: t(locale, 'nav.work'), url: canonicalHref(localizePath(locale, '/projects'), Astro.site!) },
   { name: data.title, url },
@@ -86,6 +100,7 @@ const crumbs = breadcrumbJsonLd([
 >
   <script slot="head" type="application/ld+json" is:inline set:html={jsonLdScript(workLd)} />
   <script slot="head" type="application/ld+json" is:inline set:html={jsonLdScript(crumbs)} />
+  {appLd && <script slot="head" type="application/ld+json" is:inline set:html={jsonLdScript(appLd)} />}
   {videoLd.length > 0 && <script slot="head" type="application/ld+json" is:inline set:html={jsonLdScript(videoLd)} />}
   <SiteHeader locale={locale} path={path} contactTopic={topic} />
 
@@ -101,6 +116,11 @@ const crumbs = breadcrumbJsonLd([
         <p class="label">{t(locale, `category.${data.category}`)} · {status}</p>
         <h1 class="h-display mt-3">{data.title}</h1>
         <p class="lead mt-4">{tagline}</p>
+        {entry.id === 'usagemeter' && (
+          <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+            {L('Görseller GitHub ve Homebrew’deki 1.4.0 sürümüne ait. Mac App Store’da önceki sürüm yayında.', 'These screenshots show version 1.4.0, available on GitHub and Homebrew. The Mac App Store still lists an earlier version.')}
+          </p>
+        )}
         {
           links.length > 0 && (
             <div class="mt-8 flex flex-wrap gap-3">
@@ -152,8 +172,9 @@ const crumbs = breadcrumbJsonLd([
         )
       }
 
-      {entry.id === 'agentses' && <div class="mt-8 mx-auto max-w-xl"><AgentSesArt locale={locale}/></div>}
-      <ProjectCaseStudy entry={entry} locale={locale} showImage={data.videos.length === 0 || data.category !== 'Content'} />
+      {entry.id === 'agentses' && <AgentSesScreens locale={locale}/>}
+      {entry.id === 'usagemeter' && <UsageMeterShowcase locale={locale}/>}
+      <ProjectCaseStudy entry={entry} locale={locale} showImage={entry.id !== 'usagemeter' && (data.videos.length === 0 || data.category !== 'Content')} />
 
       {
         episodes.length > 0 && (

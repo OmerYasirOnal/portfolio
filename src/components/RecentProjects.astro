@@ -1,5 +1,5 @@
 ---
-import AgentSesArt from './AgentSesArt.astro';
+import agent from '../assets/agentses/serit-genis-koyu.png';
 import { Image } from 'astro:assets';
 import { PATHS as sky } from '../data/skyflock';
 import { PATHS as grow } from '../data/grow-io';
@@ -26,7 +26,7 @@ const related = [
   {projects.map(project => (
     <a href={localizePath(locale,'/projects/'+project.slug+'/')} class="group">
       <div class="mb-5 aspect-video overflow-hidden rounded-xl">
-        {project.slug === 'agentses' ? <AgentSesArt locale={locale}/> :
+        {project.slug === 'agentses' ? <Image src={agent} alt={L('AgentSes konuşma geçmişi','AgentSes conversation history')} widths={[480,768,1200]} quality={88} sizes="(min-width: 768px) 470px, 94vw" loading="eager" class="size-full object-cover object-top"/> :
           <Image src={car} alt={L('Yanlama’da drift alanından bir kare','Drifting in Yanlama')} widths={[480,768,1200]} sizes="(min-width: 768px) 470px, 94vw" loading="eager" class="size-full object-cover"/>}
       </div>
       <p class="eyebrow">{project.area}</p>
