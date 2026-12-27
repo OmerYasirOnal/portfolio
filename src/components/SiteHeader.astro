@@ -37,14 +37,14 @@ const isActive = (href: string) => current.startsWith(norm(href));
 ---
 
 <header id="top" class="site-header sticky top-0 z-40">
-  <nav class="container-page flex h-16 items-center justify-between gap-2 sm:gap-4 md:h-[4.25rem]" aria-label="Primary">
+  <nav class="container-page flex h-16 items-center justify-between gap-2 sm:gap-4 md:h-[4.25rem]" aria-label={locale === 'tr' ? 'Ana menü' : 'Main menu'}>
     <a href={home} class="flex min-w-0 items-center gap-2.5 sm:gap-3">
       <Logo size={36} class="h-8 w-8 shrink-0 text-fg sm:h-9 sm:w-9" />
       <span class="flex min-w-0 flex-col leading-tight">
-        <span class="truncate text-[0.95rem] font-semibold tracking-tight text-fg">
+        <span class="text-sm min-[360px]:text-[0.95rem] font-bold tracking-tight text-fg">
           {profile.name}
         </span>
-        <span class="truncate text-xs text-muted">
+        <span class="hidden text-xs text-muted min-[360px]:block">
           {locale === 'tr' ? 'Bilgisayar Mühendisi' : 'Computer Engineer'}
         </span>
       </span>
@@ -57,10 +57,10 @@ const isActive = (href: string) => current.startsWith(norm(href));
             <li>
               <a
                 href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
+                aria-current={current === norm(item.href) ? 'page' : isActive(item.href) ? 'location' : undefined}
                 class:list={[
-                  'rounded-md px-3 py-2 text-[0.92rem] font-medium transition-colors hover:text-fg',
-                  isActive(item.href) ? 'text-fg underline decoration-accent decoration-2 underline-offset-[8px]' : 'text-muted',
+                  'inline-flex rounded-lg px-2 py-2 text-[0.92rem] font-medium transition-colors hover:bg-surface hover:text-fg min-[1100px]:px-3',
+                  isActive(item.href) ? 'bg-accent-soft text-accent' : 'text-muted',
                 ]}
               >
                 {t(locale, item.key)}
@@ -85,7 +85,7 @@ const isActive = (href: string) => current.startsWith(norm(href));
         aria-label={t(locale, 'nav.openMenu')}
         data-label-open={t(locale, 'nav.openMenu')}
         data-label-close={t(locale, 'nav.closeMenu')}
-        class="grid h-10 w-10 place-items-center rounded-lg border border-border text-fg lg:hidden"
+        class="grid h-10 w-10 place-items-center rounded-lg border border-border text-fg hover:bg-surface aria-expanded:bg-accent-soft aria-expanded:text-accent lg:hidden"
       >
         <span data-icon-open><Icon name="menu" size={20} /></span>
         <span data-icon-close class="hidden"><Icon name="close" size={20} /></span>
@@ -93,15 +93,16 @@ const isActive = (href: string) => current.startsWith(norm(href));
     </div>
   </nav>
 
-  <div id="mobile-nav" data-menu hidden class="border-t border-border bg-bg lg:hidden">
+  <nav id="mobile-nav" aria-label={t(locale, 'nav.menu')} data-menu hidden
+    class="absolute inset-x-0 top-full max-h-[calc(100dvh-9.5rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain border-y border-border bg-bg shadow-lg md:max-h-[calc(100dvh-4.5rem)] lg:hidden">
     <ul class="container-page flex flex-col py-2" role="list">
       {
         navLinks.map((item) => (
           <li>
             <a
               href={item.href}
-              aria-current={isActive(item.href) ? 'page' : undefined}
-              class="flex items-center justify-between border-b border-border py-3.5 text-base font-medium text-fg"
+              aria-current={current === norm(item.href) ? 'page' : isActive(item.href) ? 'location' : undefined}
+              class="flex items-center justify-between border-b border-border py-3.5 text-base font-medium text-fg hover:text-accent aria-[current]:font-bold aria-[current]:text-accent"
             >
               {t(locale, item.key)}
               <Icon name="arrow" size={16} class="text-muted" />
@@ -111,20 +112,20 @@ const isActive = (href: string) => current.startsWith(norm(href));
       }
       {profile.instagram.url && (
         <li>
-          <a href={profile.instagram.url} target="_blank" rel="noopener noreferrer" data-track="instagram_click" data-track-location="mobile_menu" class="flex items-center justify-between border-b border-border py-3.5 text-base font-medium text-fg">
+          <a href={profile.instagram.url} target="_blank" rel="noopener noreferrer" data-track="instagram_click" data-track-location="mobile_menu" class="flex items-center justify-between border-b border-border py-3.5 text-base font-medium text-fg hover:text-accent aria-[current]:font-bold aria-[current]:text-accent">
             <span class="inline-flex items-center gap-2"><Icon name="instagram" size={18} /> Instagram @{profile.instagram.handle}</span>
             <Icon name="arrow-up-right" size={16} class="text-muted" />
           </a>
         </li>
       )}
       <li>
-        <a href={localizePath(locale, '/cv')} class="flex items-center justify-between py-3.5 text-base font-medium text-fg">
+        <a href={localizePath(locale, '/cv')} class="flex items-center justify-between py-3.5 text-base font-medium text-fg hover:text-accent aria-[current]:font-bold aria-[current]:text-accent">
           {t(locale, 'nav.cv')}
           <Icon name="arrow" size={16} class="text-muted" />
         </a>
       </li>
     </ul>
-  </div>
+  </nav>
 </header>
 
 <script>
@@ -139,6 +140,14 @@ const isActive = (href: string) => current.startsWith(norm(href));
       btn.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
     };
     btn.addEventListener('click', () => set(Boolean(menu.hidden)));
+    const dismissOutside = (event: Event) => {
+      if (!menu.hidden && !event.composedPath().includes(menu) && !event.composedPath().includes(btn)) {
+        set(false);
+      }
+    };
+    document.addEventListener('focusin', dismissOutside);
+    document.addEventListener('click', dismissOutside);
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', () => set(false));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.hidden) {
         set(false);
