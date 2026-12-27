@@ -58,8 +58,8 @@ const games = [
   },
 ];
 
-const heroWidths = [360, 540, 720, 819];
-const heroSizes = '(min-width: 1024px) 26rem, (min-width: 768px) 36vw, min(20rem, 90vw)';
+const heroWidths = [96, 192, 360, 540, 720, 819];
+const heroSizes = '(min-width: 1024px) 24rem, (min-width: 768px) 36vw, 72px';
 const heroImg = await getImage({ src: portrait, widths: heroWidths, sizes: heroSizes });
 
 const groupIcon = { 'web-software': 'code', 'ads-growth': 'megaphone', 'content-video': 'film' } as const;
@@ -190,57 +190,55 @@ const serviceLd = {
   <main id="main">
     {/* ---------- Hero ---------- */}
     <section class="bg-bg" aria-labelledby="hero-title">
-      <div class="container-page grid items-center gap-8 pb-16 pt-12 md:grid-cols-[1.4fr_1fr] md:gap-14 md:pb-20 md:pt-20">
-        <div>
-          <p class="eyebrow">{L('Bilgisayar Mühendisi · İstanbul', 'Computer Engineer · Istanbul')}</p>
-          <h1 id="hero-title" class="h-display mt-4 max-w-2xl">
-            {L('İşletmeniz için web sitesi, Google’da görünürlük ve reklam yönetimi.', 'Websites, Google visibility and ad management for your business.')}
+      <div class="container-page grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-6 py-8 md:grid-cols-[1.5fr_1fr] md:gap-x-12 md:gap-y-5 md:py-14 lg:gap-x-20 lg:py-16">
+        <figure class="size-[72px] overflow-hidden rounded-full bg-surface md:col-start-2 md:row-span-2 md:row-start-1 md:aspect-[4/5] md:h-auto md:w-full md:max-w-sm md:justify-self-end md:rounded-3xl">
+          <Image src={portrait} alt="Ömer Yasir Önal" widths={heroWidths} sizes={heroSizes}
+            loading="eager" fetchpriority="high" class="h-full w-full object-cover object-top" />
+        </figure>
+        <div class="md:self-end">
+          <p class="eyebrow flex items-center gap-2">
+            <span aria-hidden="true" class="inline-flex gap-1"><i class="size-2 rounded-full bg-accent"></i><i class="size-2 rounded-full bg-accent"></i></span>
+            Freelance
+          </p>
+          <p class="mt-1 text-sm font-medium text-muted">{L('Bilgisayar mühendisi · İstanbul', 'Computer engineer · Istanbul')}</p>
+        </div>
+        <div class="col-span-2 md:col-span-1 md:self-start">
+          <h1 id="hero-title" class="h-display">
+            {L('Web tasarım, SEO ve', 'Web design, SEO and')}
+            <span class="text-accent">{L('Google Ads yönetimi', 'Google Ads management')}</span>
           </h1>
-          <p class="lead mt-6">
+          <p class="lead mt-5">
             {L(
-              'Serbest çalışan bir bilgisayar mühendisiyim. Web sitenizi kuruyor, Google ve Instagram reklamlarınızı yönetiyor, sosyal medyanız için kısa videolar hazırlıyorum. İşi baştan sona kendim yapıyorum; doğrudan benimle görüşürsünüz.',
-              'I’m a freelance computer engineer. I build your website, manage your Google and Instagram ads and make short videos for your social media. I do the work myself, so you deal directly with me.',
+              'İşletmeniz için web sitesi geliştiriyor, Google ve Instagram reklamlarınızı yönetiyor, sosyal medya için kısa videolar hazırlıyorum.',
+              'I build websites for businesses, manage Google and Instagram ads and produce short videos for social media.',
             )}
           </p>
-
-          <div class="mt-8 flex flex-wrap items-center gap-3">
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <WhatsAppButton locale={locale} location="hero" size="lg" />
-            <a href={localizePath(locale, '/services')} class="btn btn-secondary btn-lg">
-              {L('Hizmetleri İnceleyin', 'View services')}
+            <a href="#work" class="btn btn-secondary btn-lg">
+              {L('Çalışmalarım', 'View my work')} <Icon name="arrow" size={16} class="rotate-90" />
             </a>
           </div>
-
-          <ul class="mt-12 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4" role="list">
-            {facts.map((f) => (
-              <li class="bg-bg px-4 py-4">
-                <p class="text-xl font-semibold tracking-tight text-fg">{f.value}</p>
-                <p class="mt-1 text-xs leading-snug text-muted">{f.text}</p>
-              </li>
-            ))}
-          </ul>
         </div>
-
-        <figure class="mx-auto w-full max-w-[13rem] overflow-hidden rounded-xl border border-border bg-surface md:max-w-none">
-          <Image
-            src={portrait}
-            alt={L('Ömer Yasir Önal, Bilgisayar Mühendisi', 'Ömer Yasir Önal, Computer Engineer')}
-            widths={heroWidths}
-            sizes={heroSizes}
-            loading="eager"
-            class="aspect-[4/5] h-full w-full object-cover object-top"
-          />
-        </figure>
+        <ul class="col-span-2 mt-3 grid grid-cols-2 gap-y-6 border-t border-border pt-7 sm:grid-cols-4 md:mt-9" role="list">
+          {facts.map((f) => (
+            <li class="pr-3 even:border-l even:border-border even:pl-5 sm:not-first:border-l sm:not-first:border-border sm:not-first:pl-7">
+              <p class="text-2xl font-semibold tracking-tight text-fg">{f.value}</p>
+              <p class="mt-1 text-sm leading-snug text-muted">{f.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Client strip: text only */}
       <div class="border-t border-border">
         <div class="container-page flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:gap-6">
-          <p class="label shrink-0">{L('Yayındaki işlerden', 'From live work')}</p>
+          <p class="label shrink-0">{L('Müşteri projeleri', 'Client projects')}</p>
           <ul class="flex flex-col gap-1 text-[0.95rem] font-medium text-fg sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1" role="list">
             {clients.map((c, i) => (
               <li class="flex items-center gap-3">
                 {i > 0 && <span class="hidden text-muted sm:inline" aria-hidden="true">·</span>}
-                <a href={localizePath(locale, `/projects/${c.id}`)} class="hover:text-accent hover:underline">{c.data.title}</a>
+                <a href={localizePath(locale, `/projects/${c.id}`)} class="inline-flex items-center gap-1 py-2 hover:text-accent hover:underline">{c.data.title} <Icon name="arrow" size={14} class="text-accent" /></a>
               </li>
             ))}
           </ul>

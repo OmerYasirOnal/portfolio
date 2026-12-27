@@ -56,3 +56,15 @@ const { locale, topic = 'general' } = Astro.props;
     }
   }
 </style>
+
+<script>
+  // Keep the persistent actions out of the way until the main CTA scrolls past.
+  const heroAction = document.querySelector('[data-track-location="hero"]');
+  const bar = document.querySelector<HTMLElement>('.quick-contact');
+  if (heroAction && bar && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      bar.hidden = entry.isIntersecting || entry.boundingClientRect.bottom > 64;
+    }, { rootMargin: '-64px 0px 0px' });
+    observer.observe(heroAction);
+  }
+</script>
