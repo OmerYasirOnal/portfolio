@@ -2,7 +2,7 @@
 title: Hoppala
 tagline_en: Endless vertical jumper PWA with zero runtime dependencies, under 5 KB gzip.
 tagline_tr: Oyun motorsuz, sıfır runtime bağımlılığına sahip, 5 KB altında sonsuz dikey zıplama oyunu (PWA).
-category: Web
+category: Game
 group: product
 stack:
   - TypeScript

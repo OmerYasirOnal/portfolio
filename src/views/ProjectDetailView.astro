@@ -9,7 +9,10 @@ import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ProjectCaseStudy from '../components/ProjectCaseStudy.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { Image } from 'astro:assets';
+import garage from '../assets/garaj.jpg';
+import street from '../assets/carsi.jpg';
+import night from '../assets/gece.jpg';
 import Icon from '../components/Icon.astro';
 import { t, localizePath, pick, type Locale } from '../data/i18n';
 import { ogProjectPath } from '../lib/og';
@@ -179,13 +182,18 @@ const crumbs = breadcrumbJsonLd([
         </ul>
       </section>
 
-      <aside class="card mt-14 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-        <div>
-          <p class="h-card">{L('Benzer bir işe mi ihtiyacınız var?', 'Need something similar?')}</p>
-          <p class="mt-1.5 text-sm text-muted">{L('Kısaca anlatın, kapsamı birlikte netleştirelim.', 'Tell me briefly and we can pin down the scope together.')}</p>
-        </div>
-        <WhatsAppButton locale={locale} topic={topic} location="project_detail" class="shrink-0" />
-      </aside>
+      {entry.id === 'yanlama' && (
+        <section class="mt-12">
+          <h2 class="h-section">{L('Oyundan kareler','In-game screenshots')}</h2>
+          {[garage,street,night].map((src,i) => (
+            <figure class="mt-7">
+              <Image src={src} widths={[480,800,1200]} sizes="(min-width: 800px) 760px, 94vw" loading="lazy" alt="" class="w-full rounded-xl"/>
+              <figcaption class="mt-2 text-sm text-muted">{[L('Garajda araç ayarları','Car settings in the garage'),L('Çarşıdan geçiş','Driving through the neighbourhood'),L('Gece ışıklandırması altında drift alanı','The drift course at night')][i]}</figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
+      <a class="link-arrow mt-12" href={localizePath(locale,'/projects/')}>← {L('Tüm çalışmalar','All projects')}</a>
     </article>
   </main>
 

@@ -23,6 +23,7 @@ export const projectSchema = z.object({
   tagline_en: z.string(),
   tagline_tr: z.string(),
   category: z.enum([
+    'Game',
     'AI-Agents',
     'Applied-AI',
     'ML-Research',
